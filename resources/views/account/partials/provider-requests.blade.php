@@ -16,6 +16,9 @@
 <section class="provider-panel provider-list-panel" aria-label="{{ $heading }}">
     <nav class="provider-tabs" aria-label="Filter by status">
         <a href="{{ $listUrl(['reference' => $reference]) }}" @if ($status === '') aria-current="true" @endif>All ({{ $statuses->sum() }})</a>
+        @if ($section === 'matches')
+            <a href="{{ $listUrl(['reference' => $reference, 'status' => 'Saved']) }}" @if ($status === 'Saved') aria-current="true" @endif>Saved</a>
+        @endif
         @foreach ($statuses as $label => $count)
             <a href="{{ $listUrl(['status' => $label, 'reference' => $reference]) }}" @if ($status === $label) aria-current="true" @endif>{{ $label }} ({{ $count }})</a>
         @endforeach
@@ -23,7 +26,7 @@
 
     <form class="provider-filter provider-form" action="{{ $listUrl() }}" method="GET">
         @if ($status !== '')<input type="hidden" name="status" value="{{ $status }}">@endif
-        <label>Request reference<input type="search" name="reference" value="{{ $reference }}" placeholder="Search by request number" maxlength="24"></label>
+        <label>{{ $section === 'engagements' || $section === 'matches' ? 'Reference or client' : 'Request reference' }}<input type="search" name="reference" value="{{ $reference }}" maxlength="100"></label>
         <button class="provider-action secondary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
         @if ($reference !== '')<a class="provider-text-link" href="{{ $listUrl(['status' => $status]) }}">Clear search</a>@endif
     </form>
@@ -31,8 +34,21 @@
     @forelse ($connections as $connection)
         <article class="provider-record">
             <span class="provider-request-icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
-            <div><h3>Connection request #{{ $connection->id }}</h3><p>{{ $profile?->service ?: 'Provider connection request' }} @if ($user->location) <span>· {{ $user->location }}</span> @endif</p><small>Received {{ $connection->created_at->format('j M Y') }}</small></div>
+            <div><h3>Connection request #{{ $connection->id }}</h3><p>{{ $connection->match_evidence['service'] ?? $profile?->service ?? 'Provider connection request' }} @if ($location = ($connection->match_evidence['location'] ?? $user->location)) <span>· {{ $location }}</span> @endif</p>
+                @if ($section !== 'opportunities' && in_array($connection->status, \App\Models\DevelopmentConnection::ENGAGEMENT_STATES, true) && $connection->client)
+                    <p>{{ $connection->client->name }}</p>
+                @endif
+                @if ($section === 'engagements')
+                    <small>Started {{ $connection->engagement_started_at?->timezone('Africa/Nairobi')->format('j M Y') ?? '—' }} · {{ $connection->completed_sessions_count }} sessions delivered
+                        @if ($next = $connection->appointments->first()) · Next {{ $next->starts_at->timezone('Africa/Nairobi')->format('j M, H:i') }} EAT @endif
+                    </small>
+                @else
+                    <small>Received {{ $connection->created_at->timezone('Africa/Nairobi')->format('j M Y') }}
+                        @if ($section === 'matches') · Score {{ isset($connection->match_evidence['score']) ? $connection->match_evidence['score'].'/'.$connection->match_evidence['maximum'] : 'not recorded' }} @endif
+                    </small>
+                @endif</div>
             <span class="provider-status-pill {{ str($connection->status)->slug() }}">{{ $connection->status }}</span>
+            @if ($section === 'engagements')<a class="provider-action" href="{{ route('account.provider.engagements.show', $connection) }}">Open engagement</a>@endif
             <a class="provider-action secondary" href="{{ route('account.provider.evidence', $connection) }}">View Evidence</a>
         </article>
     @empty

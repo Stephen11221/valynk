@@ -3,7 +3,6 @@
     <div class="account-ready-layout">
         <aside class="account-ready-story">
             <img class="account-ready-photo" src="{{ asset('images/about/family.png') }}" alt="A family learning together">
-            <img class="account-ready-logo" src="{{ asset('logo/logo.jpeg') }}" alt="VALYNK">
             <div class="account-ready-story-copy"><span><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><h2>Next Step:<br>Your Personalised Assessment</h2><p>This short assessment helps us understand your specific needs so we can connect you with relevant support, providers and programmes.</p></div>
         </aside>
         <section class="account-ready-content">
@@ -16,7 +15,7 @@
                     <li><span>{{ $loop->iteration }}</span><div><h3>{{ $title }}</h3><p>{{ $description }}</p></div></li>
                 @endforeach
             </ol></section>
-            <div class="account-ready-actions"><a href="{{ ($continueUrl ?? route('development.child.details', $child)) }}" data-account-ready-continue autofocus>Start Assessment Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="{{ ($dashboardUrl ?? route('dashboard')) }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Go to Dashboard</a></div>
+            <div class="account-ready-actions"><a href="{{ ($dashboardUrl ?? route('dashboard')) }}" autofocus><i class="fa-solid fa-house" aria-hidden="true"></i> Go to Dashboard</a></div>
             <p class="account-ready-later">You can continue your assessment later from your dashboard.</p>
         </section>
     </div>

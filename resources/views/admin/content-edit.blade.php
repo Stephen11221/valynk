@@ -24,6 +24,36 @@
         @error('heading') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
         <label class="grid gap-1 text-sm font-semibold">Introduction <textarea name="intro" required maxlength="2000" rows="4" class="rounded-lg border border-slate-300 p-2 font-normal">{{ old('intro', data_get($sitePage, 'content.intro')) }}</textarea></label>
         @error('intro') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
+        @error('copy') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
+        @foreach ($copy as $section => $fields)
+            <details class="rounded-lg border border-slate-200 p-3" @if($errors->has('copy.'.$section) || $errors->has('copy.'.$section.'.*')) open @endif>
+                <summary class="cursor-pointer text-sm font-semibold">{{ \Illuminate\Support\Str::headline($section) }}</summary>
+                <div class="mt-3 grid gap-3">
+                    @error('copy.'.$section) <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
+                    @foreach ($fields as $field => $value)
+                        @php
+                            $inputName = "copy[$section][$field]";
+                            $errorKey = "copy.$section.$field";
+                            $oldValue = old($errorKey, $value);
+                            $inputValue = is_string($oldValue) ? $oldValue : $value;
+                        @endphp
+                        <label class="grid gap-1 text-sm font-semibold">
+                            {{ \Illuminate\Support\Str::headline($field) }}
+                            @if (str_ends_with($field, '_path'))
+                                <input name="{{ $inputName }}" value="{{ $inputValue }}" maxlength="255" required class="rounded-lg border border-slate-300 p-2 font-normal">
+                                <span class="text-xs font-normal text-slate-500">Enter a public image path such as images/home-hero.webp.</span>
+                            @elseif ($section === 'contact_details' && $field === 'email_address')
+                                <input type="email" name="{{ $inputName }}" value="{{ $inputValue }}" maxlength="254" class="rounded-lg border border-slate-300 p-2 font-normal">
+                                <span class="text-xs font-normal text-slate-500">Leave blank to use the configured contact address.</span>
+                            @else
+                                <textarea name="{{ $inputName }}" maxlength="2000" rows="{{ strlen($value ?? '') > 80 ? 3 : 1 }}" required class="rounded-lg border border-slate-300 p-2 font-normal">{{ $inputValue }}</textarea>
+                            @endif
+                        </label>
+                        @error($errorKey) <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
+                    @endforeach
+                </div>
+            </details>
+        @endforeach
         <label class="flex items-center gap-2 text-sm"><input type="hidden" name="is_published" value="0"><input type="checkbox" name="is_published" value="1" {{ old('is_published', $sitePage->is_published) ? 'checked' : '' }}> Published</label>
         <button class="w-fit rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white" type="submit">Save page</button>
     </form>

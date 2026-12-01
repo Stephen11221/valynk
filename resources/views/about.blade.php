@@ -26,30 +26,30 @@
                 <h1 id="about-title">{{ data_get($page, 'content.heading', 'The Link That Delivers') }}</h1>
                 <span class="about-rule" aria-hidden="true"></span>
                 <p>{{ data_get($page, 'content.intro', 'VALYNK was founded with a simple belief: every connection should create opportunity, drive impact, and deliver better outcomes.') }}</p>
-                <p>We saw too many families struggling to find the right support for their children, too many providers working in silos, and too many institutions lacking the tools to make confident, data-informed decisions. VALYNK was built to change that by connecting the right people, at the right time, with the right expertise.</p>
-                <a class="about-button" href="#our-story">Our Story</a>
+                <p>{{ $copy['hero']['secondary_introduction'] }}</p>
+                <a class="about-button" href="#our-story">{{ $copy['hero']['our_story'] }}</a>
             </div>
-            <img class="about-family" src="{{ asset('images/about/family.png') }}" alt="A family sharing a tablet together at home" width="1536" height="640" fetchpriority="high">
+            <img class="about-family" src="{{ asset($copy['hero']['image_path']) }}" alt="{{ $copy['hero']['image_description'] }}" width="1536" height="640" fetchpriority="high">
         </section>
         <section class="about-wrap about-story" id="our-story" aria-labelledby="story-title">
             <div class="about-story-copy">
                 <span class="about-circle" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
-                <div><h2 id="story-title">Our Story</h2><span class="about-rule" aria-hidden="true"></span>
-                    <p>VALYNK was created to solve a real and growing challenge—finding trusted support that truly meets each child’s needs. What started as a vision to bring clarity to a fragmented ecosystem has grown into a platform that connects families, providers, and institutions through evidence, technology, and human expertise.</p>
-                    <p>Our commitment remains the same: to build meaningful connections that empower children, strengthen communities, and shape a better future for all.</p>
+                <div><h2 id="story-title">{{ $copy['story']['our_story'] }}</h2><span class="about-rule" aria-hidden="true"></span>
+                    <p>{{ $copy['story']['our_story_description'] }}</p>
+                    <p>{{ $copy['story']['our_commitment'] }}</p>
                 </div>
             </div>
-            <img class="about-team" src="{{ asset('images/about/teamwork.png') }}" alt="Hikers helping one another reach a mountain summit at sunset" width="1536" height="640" loading="lazy">
+            <img class="about-team" src="{{ asset($copy['story']['image_path']) }}" alt="{{ $copy['story']['image_description'] }}" width="1536" height="640" loading="lazy">
         </section>
         <section class="about-wrap about-purpose" aria-label="Our mission, vision and values">
-            <article class="about-purpose-card"><span class="about-circle" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span><div><h2>Our Mission</h2><span class="about-rule" aria-hidden="true"></span><p>To connect people and organisations with the right Providers and Institutions through evidence-backed matching, enabling better decisions and measurable outcomes.</p></div></article>
-            <article class="about-purpose-card"><span class="about-circle" aria-hidden="true"><i class="fa-regular fa-eye"></i></span><div><h2>Our Vision</h2><span class="about-rule" aria-hidden="true"></span><p>To be the most trusted global platform for meaningful connections that drive impact, transform lives and strengthen communities.</p></div></article>
-            <div class="about-values"><h2>Our Values</h2><span class="about-rule" aria-hidden="true"></span><div class="about-values-grid">
-                <article><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Integrity</h3><p>We are honest, transparent and accountable in every interaction.</p></article>
-                <article><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>Evidence</h3><p>We rely on verified data and outcomes to drive better decisions.</p></article>
-                <article><i class="fa-solid fa-people-group" aria-hidden="true"></i><h3>Impact</h3><p>We exist to create measurable, positive outcomes.</p></article>
-                <article><i class="fa-regular fa-handshake" aria-hidden="true"></i><h3>Partnership</h3><p>We believe in building lasting relationships built on trust.</p></article>
-                <article><i class="fa-regular fa-lightbulb" aria-hidden="true"></i><h3>Innovation</h3><p>We continuously improve to deliver smarter connections.</p></article>
+            <article class="about-purpose-card"><span class="about-circle" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span><div><h2>{{ $copy['mission_vision_values']['our_mission'] }}</h2><span class="about-rule" aria-hidden="true"></span><p>{{ $copy['mission_vision_values']['our_mission_description'] }}</p></div></article>
+            <article class="about-purpose-card"><span class="about-circle" aria-hidden="true"><i class="fa-regular fa-eye"></i></span><div><h2>{{ $copy['mission_vision_values']['our_vision'] }}</h2><span class="about-rule" aria-hidden="true"></span><p>{{ $copy['mission_vision_values']['our_vision_description'] }}</p></div></article>
+            <div class="about-values"><h2>{{ $copy['mission_vision_values']['our_values'] }}</h2><span class="about-rule" aria-hidden="true"></span><div class="about-values-grid">
+                <article><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>{{ $copy['mission_vision_values']['integrity'] }}</h3><p>{{ $copy['mission_vision_values']['integrity_description'] }}</p></article>
+                <article><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>{{ $copy['mission_vision_values']['evidence'] }}</h3><p>{{ $copy['mission_vision_values']['evidence_description'] }}</p></article>
+                <article><i class="fa-solid fa-people-group" aria-hidden="true"></i><h3>{{ $copy['mission_vision_values']['impact'] }}</h3><p>{{ $copy['mission_vision_values']['impact_description'] }}</p></article>
+                <article><i class="fa-regular fa-handshake" aria-hidden="true"></i><h3>{{ $copy['mission_vision_values']['partnership'] }}</h3><p>{{ $copy['mission_vision_values']['partnership_description'] }}</p></article>
+                <article><i class="fa-regular fa-lightbulb" aria-hidden="true"></i><h3>{{ $copy['mission_vision_values']['innovation'] }}</h3><p>{{ $copy['mission_vision_values']['innovation_description'] }}</p></article>
             </div></div>
         </section>
     </main>

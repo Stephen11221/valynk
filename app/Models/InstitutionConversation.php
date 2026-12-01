@@ -14,7 +14,7 @@ class InstitutionConversation extends Model
     /** @use HasFactory<InstitutionConversationFactory> */
     use HasFactory;
 
-    protected $fillable = ['institution_id', 'recipient_id', 'institution_program_id', 'is_important', 'is_muted', 'is_archived'];
+    protected $fillable = ['institution_id', 'recipient_id', 'institution_program_id', 'is_important', 'is_muted', 'is_archived', 'recipient_archived_at'];
 
     public function institution(): BelongsTo
     {
@@ -43,6 +43,6 @@ class InstitutionConversation extends Model
 
     protected function casts(): array
     {
-        return ['is_important' => 'boolean', 'is_muted' => 'boolean', 'is_archived' => 'boolean'];
+        return ['is_important' => 'boolean', 'is_muted' => 'boolean', 'is_archived' => 'boolean', 'recipient_archived_at' => 'immutable_datetime'];
     }
 }

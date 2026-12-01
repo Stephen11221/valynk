@@ -61,9 +61,10 @@ class ProviderPortalTest extends TestCase
         $this->actingAs($provider)->get(route('account.provider.evidence', $match))->assertOk()
             ->assertSee('Request #'.$match->id)->assertSee('Tutoring')
             ->assertDontSee('Private Learner')->assertDontSee('Private Family');
-        $download = $this->get(route('account.provider.evidence.download', $match))->assertDownload('VALYNK-match-'.$match->id.'.txt');
-        $this->assertStringContainsString('A compatibility score was not recorded', $download->streamedContent());
-        $this->assertStringNotContainsString('Private Learner', $download->streamedContent());
+        $download = $this->get(route('account.provider.evidence.download', $match))
+            ->assertDownload('VALYNK-match-'.$match->id.'.pdf')->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringContainsString('A compatibility score was not recorded', $download->getContent());
+        $this->assertStringNotContainsString('Private Learner', $download->getContent());
 
         $this->actingAs($otherProvider)->get(route('account.provider.evidence', $match))->assertNotFound();
         $this->get(route('account.provider.evidence.download', $match))->assertNotFound();

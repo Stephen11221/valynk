@@ -3,28 +3,33 @@
 namespace App\Http\Controllers\Account;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\SitePageController;
 use App\Models\DevelopmentAssessment;
 use App\Models\DevelopmentChild;
 use App\Models\DevelopmentConnection;
 use App\Models\ProviderProfile;
 use App\Models\SitePage;
 use App\Models\User;
+use App\Notifications\ProviderActivity;
 use App\Services\PersonalDevelopmentReport;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class DevelopmentController extends Controller
 {
-    public function landing()
+    public function landing(): View
     {
-        return view('development.landing');
+        $page = SitePage::query()->firstWhere('slug', 'solutions') ?? new SitePage(['slug' => 'solutions']);
+
+        return view('development.landing', ['copy' => $page->publicCopy()]);
     }
 
-    public function login(Request $request): View|RedirectResponse
+    public function login(Request $request, SitePageController $sitePages): View|RedirectResponse
     {
         $request->validate(['solution' => ['nullable', 'string', 'max:180']]);
         $destination = $request->filled('solution')
@@ -36,7 +41,7 @@ class DevelopmentController extends Controller
 
         $request->session()->put('url.intended', $destination);
 
-        return view('login');
+        return $sitePages->show('login');
     }
 
     public function getConnected(Request $request): View
@@ -61,7 +66,7 @@ class DevelopmentController extends Controller
 
     public function storeAccount(Request $r): RedirectResponse
     {
-        $data = $r->validate(['name' => 'required|string|max:255', 'email' => 'required|email|max:255|unique:users,email', 'phone' => 'required|string|max:30', 'password' => 'required|string|min:12|confirmed', 'terms' => 'accepted', 'location' => 'nullable|string|max:100', 'country_code' => ['nullable', Rule::in(['+254', '+256', '+255', '+250', '+1', '+44'])]] + $this->childRules());
+        $data = $this->validateChildCreation($r, ['name' => 'required|string|max:255', 'email' => 'required|email|max:255|unique:users,email', 'phone' => 'required|string|max:30', 'password' => 'required|string|min:12|confirmed', 'terms' => 'accepted', 'location' => 'nullable|string|max:100', 'country_code' => ['nullable', Rule::in(['+254', '+256', '+255', '+250', '+1', '+44'])]]);
         $user = DB::transaction(function () use ($data) {
             $u = User::create(['name' => $data['name'], 'email' => $data['email'], 'phone' => isset($data['country_code']) && ! str_starts_with($data['phone'], '+') ? $data['country_code'].ltrim($data['phone'], '0 ') : $data['phone'], 'location' => $data['location'] ?? null, 'password' => $data['password'], 'account_type' => 'Family']);
             $this->newChild($u->id, $data);
@@ -100,6 +105,31 @@ class DevelopmentController extends Controller
         ];
     }
 
+    /**
+     * @param  array<string, mixed>  $accountRules
+     * @return array<string, mixed>
+     */
+    private function validateChildCreation(Request $request, array $accountRules = []): array
+    {
+        $rules = $accountRules + $this->childRules();
+        $nameFields = ['child_first_name', 'child_second_name'];
+        if ($request->has('child_name') && ! $request->hasAny($nameFields)) {
+            return $request->validate($rules);
+        }
+
+        unset($rules['child_name']);
+        $data = $request->validate($rules + array_fill_keys($nameFields, ['required', 'string', 'max:120']), [], [
+            'child_first_name' => 'child’s first name',
+            'child_second_name' => 'child’s second name',
+        ]);
+        $data['child_name'] = $data['child_first_name'].' '.$data['child_second_name'];
+        if (mb_strlen($data['child_name']) > 120) {
+            throw ValidationException::withMessages(['child_second_name' => 'The child’s first and second names must fit within 120 characters combined.']);
+        }
+
+        return $data;
+    }
+
     private function newChild(int $userId, array $data): DevelopmentChild
     {
         $child = DevelopmentChild::create(['user_id' => $userId, 'name' => $data['child_name'], 'age' => $data['age'], 'grade' => $data['grade'], 'school' => $data['school'] ?? null, 'solution' => $data['solution'] ?? null, 'pwd_status' => $data['pwd_status'] ?? null, 'pwd_details' => $data['pwd_details'] ?? null, 'support_notes' => $data['support_notes'] ?? null]);
@@ -122,7 +152,7 @@ class DevelopmentController extends Controller
 
     public function storeChild(Request $r): RedirectResponse
     {
-        $data = $r->validate($this->childRules());
+        $data = $this->validateChildCreation($r);
         $child = DB::transaction(fn (): DevelopmentChild => $this->newChild($r->user()->id, $data));
 
         return redirect()->route('development.assessment', [$child, 1]);
@@ -328,16 +358,11 @@ class DevelopmentController extends Controller
     public function matches(Request $request, int $assessment): View
     {
         $assessment = $this->ownedConsentedAssessment($request, $assessment);
-        $keywords = $assessment->child->solution === 'academic-learning'
-            ? ['learning', 'education', 'academic', 'study', 'tutor']
-            : ['mindset', 'confidence', 'focus', 'performance', 'learning', 'coaching', 'life skills'];
-        $providers = ProviderProfile::query()->where('status', 'Approved')->where('verification', 'Verified')
-            ->whereHas('user', fn ($query) => $query->where('account_type', 'Provider'))->with('user')->get()
-            ->map(function (ProviderProfile $provider) use ($keywords): array {
-                $description = mb_strtolower($provider->service.' '.$provider->category);
-                $matchedKeywords = array_values(array_filter($keywords, fn (string $keyword): bool => str_contains($description, $keyword)));
+        $providers = ProviderProfile::query()->matchable()->with('user')->get()
+            ->map(function (ProviderProfile $provider) use ($assessment): array {
+                $evidence = $this->providerRelevance($provider, $assessment->child);
 
-                return ['provider' => $provider, 'keywords' => $matchedKeywords, 'relevance' => count($matchedKeywords)];
+                return ['provider' => $provider, 'keywords' => $evidence['keywords'], 'relevance' => $evidence['score']];
             })->filter(fn (array $match): bool => $match['relevance'] > 0)->sortByDesc('relevance')->values();
         $programmes = array_filter(config('development.programmes'), fn (array $programme): bool => $assessment->child->age >= $programme['min'] && $assessment->child->age <= $programme['max']);
 
@@ -372,34 +397,83 @@ class DevelopmentController extends Controller
     public function providers(Request $r)
     {
         $filters = $r->validate(['q' => 'nullable|string|max:100', 'category' => 'nullable|string|max:100', 'location' => 'nullable|string|max:100']);
-        $base = ProviderProfile::where('status', 'Approved')->where('verification', 'Verified')->whereHas('user', fn ($q) => $q->where('account_type', 'Provider'));
+        $base = ProviderProfile::query()->matchable();
         $categories = (clone $base)->whereNotNull('category')->distinct()->pluck('category');
         $providers = $base->with('user')->when($filters['q'] ?? null, fn ($q, $s) => $q->where(fn ($q) => $q->where('service', 'like', "%$s%")->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%$s%"))))->when($filters['category'] ?? null, fn ($q, $s) => $q->where('category', $s))->when($filters['location'] ?? null, fn ($q, $s) => $q->whereHas('user', fn ($u) => $u->where('location', 'like', "%$s%")))->paginate(12)->withQueryString();
 
         return view('development.providers', compact('providers', 'categories'));
     }
 
-    public function provider(Request $r, int $provider)
+    public function provider(Request $request, int $provider): View
     {
-        $provider = ProviderProfile::with('user')->where('status', 'Approved')->where('verification', 'Verified')->findOrFail($provider);
+        $filters = $request->validate(['assessment' => ['nullable', 'integer']]);
+        $provider = ProviderProfile::query()->matchable()->with('user')->findOrFail($provider);
+        $assessment = isset($filters['assessment']) ? $this->ownedConsentedAssessment($request, $filters['assessment']) : null;
 
-        return view('development.provider', ['provider' => $provider, 'children' => DevelopmentChild::where('user_id', $r->user()->id)->get()]);
+        if ($request->user()->id !== $provider->user_id) {
+            DB::table('provider_profile_views')->insertOrIgnore([
+                'provider_profile_id' => $provider->id, 'viewer_id' => $request->user()->id,
+                'viewed_on' => now('Africa/Nairobi')->toDateString(),
+            ]);
+        }
+
+        $children = DevelopmentChild::query()->where('user_id', $request->user()->id)
+            ->when($assessment, fn ($query) => $query->whereKey($assessment->development_child_id))->get();
+
+        return view('development.provider', compact('provider', 'children', 'assessment'));
     }
 
-    public function connect(Request $r, int $provider)
+    public function connect(Request $request, int $provider): RedirectResponse
     {
-        ProviderProfile::where('status', 'Approved')->where('verification', 'Verified')->findOrFail($provider);
-        $data = $r->validate(['child_id' => 'required|integer', 'consent' => 'accepted']);
-        $child = $this->ownedChild($r, $data['child_id']);
-        DevelopmentConnection::firstOrCreate(['user_id' => $r->user()->id, 'provider_profile_id' => $provider, 'development_child_id' => $child->id], ['status' => 'Requested']);
+        $data = $request->validate(['child_id' => 'required|integer', 'consent' => 'accepted', 'assessment' => 'nullable|integer']);
+        $child = $this->ownedChild($request, $data['child_id']);
+        $assessment = isset($data['assessment']) ? $this->ownedConsentedAssessment($request, $data['assessment']) : null;
+        abort_if($assessment && $assessment->development_child_id !== $child->id, 404);
+
+        DB::transaction(function () use ($request, $provider, $child, $assessment): void {
+            $profile = ProviderProfile::query()->matchable()->with('user')->lockForUpdate()->findOrFail($provider);
+            abort_if($profile->user_id === $request->user()->id, 403);
+            $evidence = [
+                'service' => $profile->service, 'category' => $profile->category, 'location' => $profile->user->location,
+                'qualification' => 'Provider was approved, verified and accepting requests when this connection was submitted.',
+                'source' => $assessment ? 'The family chose the provider from assessment-based suggestions.' : 'The family selected this provider from the directory.',
+            ];
+            if ($assessment) {
+                $evidence += $this->providerRelevance($profile, $child);
+            }
+            $connection = DevelopmentConnection::query()->firstOrCreate(
+                ['user_id' => $request->user()->id, 'provider_profile_id' => $provider, 'development_child_id' => $child->id],
+                ['status' => 'Requested', 'match_evidence' => $evidence],
+            );
+            if ($connection->wasRecentlyCreated) {
+                $profile->user->notify(new ProviderActivity('match', 'Match request #'.$connection->id.' received', route('account.provider.evidence', $connection)));
+            }
+        });
 
         return redirect()->route('development.bookings')->with('status', 'Connection request saved. It is awaiting follow-up; no booking or payment has been confirmed.');
+    }
+
+    /** @return array{score: int, maximum: int, keywords: list<string>, criteria: array{expertise: string}} */
+    private function providerRelevance(ProviderProfile $provider, DevelopmentChild $child): array
+    {
+        $keywords = $child->solution === 'academic-learning'
+            ? ['learning', 'education', 'academic', 'study', 'tutor']
+            : ['mindset', 'confidence', 'focus', 'performance', 'learning', 'coaching', 'life skills'];
+        $description = mb_strtolower($provider->service.' '.$provider->category);
+        $matched = array_values(array_filter($keywords, fn (string $keyword): bool => str_contains($description, $keyword)));
+
+        return [
+            'score' => count($matched),
+            'maximum' => count($keywords),
+            'keywords' => $matched,
+            'criteria' => ['expertise' => count($matched).' matching terms in the listed service and category'],
+        ];
     }
 
     public function bookings(Request $r)
     {
         return view('development.bookings', [
-            'connections' => DevelopmentConnection::where('user_id', $r->user()->id)->with(['provider.user', 'child'])->latest()->get(),
+            'connections' => DevelopmentConnection::where('user_id', $r->user()->id)->with(['provider.user', 'child', 'appointments'])->latest()->get(),
             'enquiries' => DevelopmentAssessment::query()->whereHas('child', fn ($query) => $query->where('user_id', $r->user()->id))
                 ->whereNotNull('consented_at')->with('child')->latest()->get()
                 ->filter(fn (DevelopmentAssessment $assessment): bool => filled(data_get($assessment->answers, 'programme_enquiry.programme'))),

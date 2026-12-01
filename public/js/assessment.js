@@ -3,7 +3,6 @@
     if (accountReady) {
         accountReady.showModal();
         document.documentElement.classList.add('account-ready-open');
-        accountReady.querySelector('[data-account-ready-continue]')?.addEventListener('click', () => accountReady.close());
         accountReady.addEventListener('close', () => {
             document.documentElement.classList.remove('account-ready-open');
             document.querySelector('#assessment-form input:not([type="hidden"]), #assessment-form textarea')?.focus({ preventScroll: true });

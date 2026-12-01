@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SitePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Message;
@@ -31,9 +32,11 @@ class ContactController extends Controller
             $enquiry['message'],
         ]);
 
+        $contactAddress = (SitePage::query()->firstWhere('slug', 'contact') ?? new SitePage)->contactAddress();
+
         try {
-            Mail::raw($body, function (Message $message) use ($enquiry): void {
-                $message->to(config('mail.contact_address'))
+            Mail::raw($body, function (Message $message) use ($enquiry, $contactAddress): void {
+                $message->to($contactAddress)
                     ->replyTo($enquiry['email'])
                     ->subject('VALYNK website enquiry');
             });

@@ -1,6 +1,6 @@
 @extends('layouts.institution')
 
-@section('title', $isInstitution ? 'Messages' : 'Institution Messages')
+@section('title', $isInstitution || $providerPortal ? 'Messages' : 'Institution Messages')
 @section('body-class', $isInstitution ? 'institution-records' : '')
 @section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
@@ -15,13 +15,15 @@
     use Illuminate\Support\Arr;
     use Illuminate\Support\Str;
 
-    $title = $isInstitution ? 'Messages' : 'Institution Messages';
+    $title = $isInstitution || $providerPortal ? 'Messages' : 'Institution Messages';
     $indexRoute = $isInstitution ? 'account.institution.messages.index' : 'account.inbox.index';
-    $indexUrl = route($indexRoute);
+    $indexParameters = $providerPortal ? ['section' => 'messages'] : [];
+    $indexRoute = $providerPortal ? 'account.provider.section' : $indexRoute;
+    $indexUrl = route($indexRoute, $indexParameters);
     $types = ['provider' => 'Provider', 'parent' => 'Parent', 'support' => 'VALYNK Team', 'institution' => 'Institution'];
     $tabs = $isInstitution
         ? ['' => 'All', 'unread' => 'Unread', 'provider' => 'Providers', 'parent' => 'Parents', 'support' => 'VALYNK Team', 'archived' => 'Archived']
-        : ['' => 'All', 'unread' => 'Unread'];
+        : (['' => 'All', 'unread' => 'Unread'] + ($isProvider ? ['archived' => 'Archived'] : []));
     $metrics = [
         ['Total Conversations', number_format($counts['total']), 'comments', 'purple', null],
         ['Unread', number_format($counts['unread']), 'reply', 'blue', null],
@@ -30,17 +32,17 @@
         ['From VALYNK Team', number_format($counts['support']), 'headset', 'pink', null],
     ];
     $supportThread = $selected === 'support';
-    $contact = $active ? ($isInstitution ? $active->recipient : $active->institution) : null;
+    $contact = $active ? ($active->institution_id === $user->id ? $active->recipient : $active->institution) : null;
     $contactName = $supportThread ? 'VALYNK Support' : $contact?->name;
-    $contactType = $supportThread ? 'support' : (!$isInstitution ? 'institution' : ($contact?->account_type === 'Provider' ? 'provider' : 'parent'));
+    $contactType = $supportThread ? 'support' : match ($contact?->account_type) {'Provider' => 'provider', 'Family' => 'parent', default => 'institution'};
 @endphp
 
 @section('content')
-    <div class="institution-workspace institution-inbox-workspace">
+    <div @class(['institution-workspace', 'institution-inbox-workspace', 'provider-inbox' => $providerPortal, 'provider-thread-open' => $providerPortal && $selected !== null])>
         @if ($isInstitution)
             @include('account.partials.institution-records-heading', ['description' => 'Communicate with providers, parents, and the VALYNK team.', 'searchLabel' => 'Search messages'])
         @else
-            <header class="institution-page-heading"><div><h1>Institution Messages</h1><p>Read and reply to conversations with institutions.</p></div></header>
+            <header class="institution-page-heading"><div><h1>{{ $title }}</h1><p>{{ $providerPortal ? 'Talk with clients, institutions and VALYNK Support.' : 'Read and reply to your conversations.' }}</p></div></header>
         @endif
         @include('account.partials.status')
         @if ($errors->any())<p class="mb-3 rounded-lg bg-rose-50 p-3 text-rose-800" role="alert">{{ $errors->first() }}</p>@endif
@@ -55,7 +57,7 @@
             <section class="institution-panel institution-thread-list" aria-label="Conversations">
                 <nav class="institution-program-tabs" aria-label="Conversation filters">
                     @foreach ($tabs as $tab => $label)
-                        <a href="{{ route($indexRoute, Arr::except($filters, ['tab', 'thread']) + ($tab === '' ? [] : ['tab' => $tab])) }}"
+                        <a href="{{ route($indexRoute, $indexParameters + Arr::except($filters, ['tab', 'thread']) + ($tab === '' ? [] : ['tab' => $tab])) }}"
                             @if (($filters['tab'] ?? '') === $tab) aria-current="page" @endif>{{ $label }}@if($tab === 'unread') ({{ $counts['unread'] }})@endif</a>
                     @endforeach
                 </nav>
@@ -65,7 +67,7 @@
                     <button type="submit" class="institution-outline-button"><i class="fa-solid fa-filter" aria-hidden="true"></i> Filters</button>
                 </form>
                 @forelse ($threads as $thread)
-                    <a class="institution-thread-item" href="{{ route($indexRoute, array_replace(Arr::except($filters, 'thread'), ['thread' => $thread['key'], 'page' => $threads->currentPage()])) }}#conversation"
+                    <a class="institution-thread-item" href="{{ route($indexRoute, $indexParameters + array_replace(Arr::except($filters, 'thread'), ['thread' => $thread['key'], 'page' => $threads->currentPage()])) }}#conversation"
                         @if ($selected === $thread['key']) aria-current="true" @endif>
                         <span class="institution-inbox-avatar" data-type="{{ $thread['type'] }}" aria-hidden="true">{{ Str::upper(Str::substr($thread['name'], 0, 2)) }}</span>
                         <span class="institution-thread-label">
@@ -89,11 +91,21 @@
 
             <section class="institution-panel institution-thread-content" id="conversation" aria-label="Conversation">
                 @if ($messages)
+                    @if ($providerPortal)
+                        <a class="provider-text-link provider-inbox-back" href="{{ route($indexRoute, $indexParameters + Arr::except($filters, 'thread')) }}">← All conversations</a>
+                    @endif
                     <header class="institution-inbox-contact">
                         <span class="institution-inbox-avatar" data-type="{{ $contactType }}" aria-hidden="true">{{ Str::upper(Str::substr($contactName, 0, 2)) }}</span>
                         <div><h2>{{ $contactName }} <small class="institution-thread-role" data-type="{{ $contactType }}">{{ $types[$contactType] }}</small></h2>
                             @if ($active?->program)<p>{{ $active->program->name }}</p>@endif
                         </div>
+                        @if ($isProvider && $active)
+                            <form class="ml-auto" method="POST" action="{{ route('account.provider.messages.archive', $active) }}">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="archived" value="{{ $active->recipient_archived_at ? 0 : 1 }}">
+                                <button class="provider-action secondary" type="submit">{{ $active->recipient_archived_at ? 'Restore' : 'Archive' }}</button>
+                            </form>
+                        @endif
                     </header>
                     <div class="institution-message-history">
                         @if ($messages->hasMorePages())<a class="institution-engagement-reference" href="{{ $messages->nextPageUrl() }}#conversation">Older messages</a>@endif
@@ -119,7 +131,7 @@
                         @endforelse
                         @if ($messages->previousPageUrl())<a class="institution-engagement-reference" href="{{ $messages->previousPageUrl() }}#conversation">Newer messages</a>@endif
                     </div>
-                    <form class="institution-message-compose" method="POST" enctype="multipart/form-data" action="{{ $supportThread ? route('account.institution.messages.support') : route('account.inbox.send', $active) }}">
+                    <form class="institution-message-compose" method="POST" enctype="multipart/form-data" action="{{ $supportThread ? route($isProvider ? 'account.provider.messages.support' : 'account.institution.messages.support') : route($providerPortal ? 'account.provider.messages.send' : 'account.inbox.send', $active) }}">
                         @csrf
                         @if ($active)
                             <label class="institution-attachment-control" title="Attach a file">

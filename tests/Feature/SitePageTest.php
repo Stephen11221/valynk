@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\SitePage;
+use Database\Seeders\SitePageSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -55,5 +56,42 @@ class SitePageTest extends TestCase
         $this->get(route('families'))
             ->assertSee(route('solutions').'#solution-card-academic-learning')
             ->assertDontSee(route('solutions').'#solution-card-wellbeing');
+    }
+
+    public function test_seeding_preserves_edits_and_populates_database_copy_for_public_pages(): void
+    {
+        $home = SitePage::query()->create([
+            'slug' => 'home',
+            'title' => 'Custom home title',
+            'is_published' => true,
+            'content' => ['copy' => [
+                'navigation' => ['about' => 'Meet VALYNK'],
+                'footer' => ['description' => 'Shared footer text.'],
+            ]],
+        ]);
+        $catalogue = SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions',
+            'is_published' => true,
+            'content' => [
+                'copy' => ['performance_confidence_landing' => ['support_heading' => 'Explore support areas']],
+                'solutions' => ['wellbeing' => array_replace(config('solutions.wellbeing'), ['is_published' => false])],
+            ],
+        ]);
+
+        $this->seed(SitePageSeeder::class);
+        $this->seed(SitePageSeeder::class);
+
+        $this->assertDatabaseCount('site_pages', count(config('site-pages')));
+        $this->assertSame('Custom home title', $home->fresh()->title);
+        $this->assertFalse($catalogue->fresh()->content['solutions']['wellbeing']['is_published']);
+        $this->assertSame(config('solutions.academic-learning.title'), $catalogue->fresh()->content['solutions']['academic-learning']['title']);
+        $this->assertSame('About VALYNK', SitePage::query()->firstWhere('slug', 'about')->content['eyebrow']);
+        $this->assertSame('KES 1,500', SitePage::query()->firstWhere('slug', 'pricing')->content['copy']['plans']['individual_monthly_price']);
+
+        $this->get(route('about'))->assertOk()->assertSee('Meet VALYNK')->assertSee('Shared footer text.');
+        $this->get(route('password.request'))->assertOk()->assertSee('Meet VALYNK');
+        $this->get(route('development.login'))->assertOk()->assertSee('Meet VALYNK');
+        $this->get(route('development.landing'))->assertOk()->assertSee('Explore support areas');
     }
 }

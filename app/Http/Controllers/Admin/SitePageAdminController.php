@@ -23,16 +23,18 @@ class SitePageAdminController extends Controller
     {
         abort_unless(array_key_exists($sitePage->slug, config('site-pages')), 404);
 
-        return view('admin.content-edit', compact('sitePage'));
+        $sitePage->content = array_replace(config('site-pages.'.$sitePage->slug.'.content', []), $sitePage->content ?? []);
+        $copy = $sitePage->publicCopy();
+
+        return view('admin.content-edit', compact('sitePage', 'copy'));
     }
 
     public function editPage(string $slug): View
     {
         abort_unless(array_key_exists($slug, config('site-pages')), 404);
         $sitePage = SitePage::where('slug', $slug)->first() ?? new SitePage(config('site-pages.'.$slug));
-        $sitePage->content = array_replace(config('site-pages.'.$slug.'.content', []), $sitePage->content ?? []);
 
-        return view('admin.content-edit', compact('sitePage'));
+        return $this->edit($sitePage);
     }
 
     public function updatePage(Request $request, string $slug): RedirectResponse
@@ -47,14 +49,31 @@ class SitePageAdminController extends Controller
     {
         abort_unless(array_key_exists($sitePage->slug, config('site-pages')), 404);
 
-        $data = $request->validate([
+        $rules = [
             'title' => ['required', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
             'eyebrow' => ['nullable', 'string', 'max:255'],
             'heading' => ['required', 'string', 'max:500'],
             'intro' => ['required', 'string', 'max:2000'],
             'is_published' => ['required', 'boolean'],
-        ]);
+        ];
+        $copyDefaults = config('site-page-copy.'.$sitePage->slug, []);
+        $rules['copy'] = ['sometimes', 'array:'.implode(',', array_keys($copyDefaults))];
+        foreach ($copyDefaults as $section => $fields) {
+            $rules['copy.'.$section] = ['sometimes', 'array:'.implode(',', array_keys($fields))];
+            foreach ($fields as $field => $default) {
+                $rules['copy.'.$section.'.'.$field] = match (true) {
+                    str_ends_with($field, '_path') => [
+                        'sometimes', 'required', 'string', 'max:255',
+                        'regex:~\A(?:images|logo|storage)/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:webp|avif|jpe?g|png|gif)\z~i',
+                    ],
+                    $field === 'email_address' && $section === 'contact_details' => ['sometimes', 'nullable', 'email', 'max:254'],
+                    default => ['sometimes', 'required', 'string', 'max:2000'],
+                };
+            }
+        }
+
+        $data = $request->validate($rules);
 
         DB::transaction(function () use ($sitePage, $data): void {
             SitePage::query()->firstOrCreate(['slug' => $sitePage->slug], config('site-pages.'.$sitePage->slug));
@@ -66,6 +85,7 @@ class SitePageAdminController extends Controller
                     'eyebrow' => $data['eyebrow'] ?? '',
                     'heading' => $data['heading'],
                     'intro' => $data['intro'],
+                    'copy' => array_replace_recursive($sitePage->publicCopy(), $data['copy'] ?? []),
                 ]),
                 'is_published' => (bool) $data['is_published'],
             ]);

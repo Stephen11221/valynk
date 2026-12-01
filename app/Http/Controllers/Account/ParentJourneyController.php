@@ -64,7 +64,7 @@ class ParentJourneyController extends Controller
             'reportUrl' => $screenUrl('report'), 'completeUrl' => $screenUrl('complete'), 'matchesUrl' => $screenUrl('matches'),
             'plansUrl' => $screenUrl('subscription'), 'checkoutUrl' => $screenUrl('selection'),
             'previousQuestionUrl' => $screenUrl('question-6'), 'dashboardUrl' => $screenUrl('dashboard'),
-            'registeredSolutionTitle' => 'Performance, Confidence & Personal Development', 'continueUrl' => $screenUrl('child'),
+            'registeredSolutionTitle' => 'Performance, Confidence & Personal Development',
         ];
         $view = match ($screen) {
             'child' => 'child-details', 'complete' => 'assessment-complete', 'report' => 'personal-report',

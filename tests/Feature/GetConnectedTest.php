@@ -85,6 +85,46 @@ class GetConnectedTest extends TestCase
         $this->assertDatabaseCount('development_children', 0);
     }
 
+    public function test_registration_requires_both_child_name_fields_and_saves_the_combined_name(): void
+    {
+        $form = route('get-connected', ['solution' => 'academic-learning']);
+        $this->get($form)->assertOk()->assertSee('Child’s First Name')->assertSee('Child’s Second Name');
+
+        $payload = $this->payload();
+        unset($payload['child_name']);
+        $payload['child_first_name'] = 'Amina';
+
+        $this->from($form)->post(route('development.register.store'), $payload)
+            ->assertRedirect($form)->assertSessionHasErrors('child_second_name');
+        $this->assertDatabaseCount('users', 0);
+
+        $response = $this->post(route('development.register.store'), $payload + ['child_second_name' => 'Wanjiku']);
+        $child = DevelopmentChild::sole();
+
+        $response->assertSessionHasNoErrors()->assertRedirect(route('development.assessment', [$child, 1]));
+        $this->assertSame('Amina Wanjiku', $child->name);
+    }
+
+    public function test_signed_in_parent_can_add_a_child_with_two_names_within_the_combined_limit(): void
+    {
+        $parent = User::factory()->create(['account_type' => 'Family']);
+        $payload = $this->payload();
+        unset($payload['child_name']);
+
+        $this->actingAs($parent)->post(route('development.child.store'), $payload + [
+            'child_first_name' => str_repeat('A', 60),
+            'child_second_name' => str_repeat('W', 60),
+        ])->assertSessionHasErrors('child_second_name');
+        $this->assertDatabaseCount('development_children', 0);
+
+        $response = $this->post(route('development.child.store'), $payload + ['child_first_name' => 'Anne-Marie', 'child_second_name' => 'Otieno']);
+        $child = DevelopmentChild::sole();
+
+        $response->assertSessionHasNoErrors()->assertRedirect(route('development.assessment', [$child, 1]));
+        $this->assertSame('Anne-Marie Otieno', $child->name);
+        $this->assertSame($parent->id, $child->user_id);
+    }
+
     public function test_pwd_status_is_required_but_disclosure_is_optional(): void
     {
         $payload = $this->payload();
@@ -156,7 +196,7 @@ class GetConnectedTest extends TestCase
             ->assertSee('Academic, Learning &amp; Excellence', false)
             ->assertSee('Go to Dashboard')
             ->assertSee('href="'.route('dashboard').'"', false)
-            ->assertSee('data-account-ready-continue', false);
+            ->assertDontSee('Start Assessment Now');
         $this->get($url)->assertOk()->assertDontSee('id="account-ready"', false);
         $this->get(route('dashboard'))->assertOk();
     }

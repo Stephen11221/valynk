@@ -55,7 +55,7 @@
 
 .hero-art {
     min-height: clamp(268px, 20vw, 340px);
-    background: url('../images/home-hero.webp') center / 100% 100% no-repeat;
+    background: var(--page-image) center / 100% 100% no-repeat;
 }
 
 .hero-art::before { display: none; }
@@ -106,13 +106,16 @@
 .how-copy { padding: 24px 16px 24px var(--marketing-gutter); }
 .how-copy > p:not(.eyebrow) { max-width: 530px; }
 .how-image {
-    background: url('../images/matching-hero.webp') center / 100% 100% no-repeat;
+    background: var(--page-image) center / 100% 100% no-repeat;
 }
 .how-image::before,
 .how-image::after { display: none; }
 .promise { font-size: 11px; }
 .promise strong { font-size: 12px; }
 .process-wrap { padding: 12px var(--marketing-gutter) 22px; }
+.marketing-page .process-wrap h2,
+.marketing-page .matching-step h3,
+.marketing-page .matching-step p { color: var(--marketing-orange); }
 .marketing-page .matching-step .step-icon { background: #ffebd4; color: var(--marketing-navy); }
 .marketing-page .matching-step:not(:last-child)::after { right: -9px; }
 .marketing-page .matching-step h3 { font-size: 15px !important; }
@@ -129,7 +132,7 @@
 .family-hero-image::before {
     inset: 0 0 0 4px;
     width: auto;
-    background: url('../images/families-hero.webp') center / cover;
+    background: var(--page-image) center / cover;
 }
 .family-hero-image, .family-hero-image::before { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
 .family-actions { flex-wrap: wrap; }
@@ -169,10 +172,10 @@
 .family-assurances { margin: 8px 0 0; }
 .family-assurances article { font-size: 10px; }
 
-.provider-photo { background-image: url('../images/providers-hero.webp'); }
-.institution-photo { background-image: url('../images/institutions-hero.webp'); }
-.pricing-photo { background-image: url('../images/pricing-hero.webp'); }
-.contact-photo { background-image: url('../images/contact-hero.webp'); }
+.provider-photo { background-image: var(--page-image); }
+.institution-photo { background-image: var(--page-image); }
+.pricing-photo { background-image: var(--page-image); }
+.contact-photo { background-image: var(--page-image); }
 .marketing-page .pricing-assurances { width: auto; margin-bottom: 12px; }
 
 .marketing-page :is(.provider-layout, .institution-layout, .pricing-layout, .contact-hero, .contact-grid, .provider-process, .serve-section) { padding-inline: var(--marketing-gutter); }

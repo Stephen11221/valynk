@@ -28,13 +28,13 @@
                 <div class="rule"></div>
                 <p>{!! nl2br(e(data_get($page, 'content.intro', "Have a question, need support, or want to explore a partnership?\nReach out to us, we'd love to hear from you."))) !!}</p>
             </div>
-            <div class="contact-photo" role="img" aria-label="Two people collaborating at a laptop"></div>
+            <div class="contact-photo" role="img" aria-label="{{ $copy['hero']['image_description'] }}" style="--page-image: url('{{ asset($copy['hero']['image_path']) }}')"></div>
         </section>
 
         <section class="contact-grid">
             <form class="message-form" id="message-form" method="POST" action="{{ route('contact.send') }}">
                 @csrf
-                <h2>Send Us a Message</h2>
+                <h2>{{ $copy['message_form']['send_us_a_message'] }}</h2>
 
                 @if (session('contact_status'))
                     <p class="contact-feedback" role="status">{{ session('contact_status') }}</p>
@@ -60,43 +60,43 @@
                     <textarea class="full" name="message" aria-label="Your message" placeholder="Your Message*" maxlength="5000" required>{{ $contactValue('message') }}</textarea>
                 </div>
                 <div class="form-actions">
-                    <button class="button" type="submit">Send Message <i class="fa-solid fa-arrow-right"></i></button>
-                    <small><i class="fa-solid fa-lock"></i> We respect your privacy. Your information is safe with us.</small>
+                    <button class="button" type="submit">{{ $copy['message_form']['send_message'] }} <i class="fa-solid fa-arrow-right"></i></button>
+                    <small><i class="fa-solid fa-lock"></i> {{ $copy['message_form']['we_respect_your_privacy_your_information'] }}</small>
                 </div>
             </form>
 
             <aside class="reach-card">
-                <h2>Other Ways to Reach Us</h2>
+                <h2>{{ $copy['contact_details']['other_ways_to_reach_us'] }}</h2>
                 <div>
                     <i class="fa-regular fa-envelope"></i>
-                    <p><strong>Email</strong><a href="mailto:{{ config('mail.contact_address') }}">{{ config('mail.contact_address') }}</a></p>
+                    <p><strong>{{ $copy['contact_details']['email'] }}</strong><a href="mailto:{{ $contactAddress }}">{{ $contactAddress }}</a></p>
                 </div>
                 <div>
                     <i class="fa-solid fa-phone"></i>
-                    <p><strong>Phone</strong><a href="tel:+254700123456">+254 700 123 456</a></p>
+                    <p><strong>{{ $copy['contact_details']['phone'] }}</strong><a href="tel:{{ preg_replace('/[^+0-9]/', '', $copy['contact_details']['phone_number']) }}">{{ $copy['contact_details']['phone_number'] }}</a></p>
                 </div>
                 <div>
                     <i class="fa-solid fa-location-dot"></i>
                     <p>
-                        <strong>Office</strong>VALYNK HQ, 5th Floor, Westpoint Mall<br>
-                        Mahiga Mairu Avenue, Westlands<br>
-                        Nairobi, Kenya
+                        <strong>{{ $copy['contact_details']['office'] }}</strong>{{ $copy['contact_details']['office_description'] }}<br>
+                        {{ $copy['contact_details']['office_description_2'] }}<br>
+                        {{ $copy['contact_details']['office_description_3'] }}
                     </p>
                 </div>
                 <div>
                     <i class="fa-regular fa-clock"></i>
-                    <p><strong>Business Hours</strong>Monday - Friday: 8:30 AM - 5:30 PM EAT</p>
+                    <p><strong>{{ $copy['contact_details']['business_hours'] }}</strong>{{ $copy['contact_details']['business_hours_description'] }}</p>
                 </div>
             </aside>
 
             <aside class="touch-card">
-                <h2>Get in Touch About</h2>
+                <h2>{{ $copy['enquiry_topics']['get_in_touch_about'] }}</h2>
                 @foreach ([
-                    ['envelope', 'General Enquiries', 'Questions about VALYNK'],
-                    ['handshake', 'Partnerships', 'Work with us'],
-                    ['users', 'Provider Support', 'Join or get help as a Provider'],
-                    ['building-columns', 'Institutional Enquiries', 'Solutions for your organisation'],
-                    ['camera', 'Media & Press', 'Press, media and interviews'],
+                    ['envelope', $copy['enquiry_topics']['general_enquiries_title'], $copy['enquiry_topics']['general_enquiries_description']],
+                    ['handshake', $copy['enquiry_topics']['partnerships_title'], $copy['enquiry_topics']['partnerships_description']],
+                    ['users', $copy['enquiry_topics']['provider_support_title'], $copy['enquiry_topics']['provider_support_description']],
+                    ['building-columns', $copy['enquiry_topics']['institutional_enquiries_title'], $copy['enquiry_topics']['institutional_enquiries_description']],
+                    ['camera', $copy['enquiry_topics']['media_press_title'], $copy['enquiry_topics']['media_press_description']],
                 ] as [$icon, $topic, $description])
                     <a href="{{ route('contact', ['subject' => $topic]) }}#message-form">
                         <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
@@ -111,36 +111,36 @@
             <article>
                 <i class="fa-solid fa-headset"></i>
                 <div>
-                    <strong>Quick Response</strong>
-                    <p>We aim to respond within 24 business hours.</p>
+                    <strong>{{ $copy['assurances']['quick_response'] }}</strong>
+                    <p>{{ $copy['assurances']['quick_response_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-solid fa-shield-halved"></i>
                 <div>
-                    <strong>Trusted &amp; Secure</strong>
-                    <p>Your information is kept safe and confidential.</p>
+                    <strong>{{ $copy['assurances']['trusted_secure'] }}</strong>
+                    <p>{{ $copy['assurances']['trusted_secure_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-solid fa-people-group"></i>
                 <div>
-                    <strong>Human Support</strong>
-                    <p>Real people ready to help you succeed.</p>
+                    <strong>{{ $copy['assurances']['human_support'] }}</strong>
+                    <p>{{ $copy['assurances']['human_support_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-solid fa-globe"></i>
                 <div>
-                    <strong>Global Reach</strong>
-                    <p>Local support with a global outlook.</p>
+                    <strong>{{ $copy['assurances']['global_reach'] }}</strong>
+                    <p>{{ $copy['assurances']['global_reach_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-solid fa-award"></i>
                 <div>
-                    <strong>Impact Focused</strong>
-                    <p>We're committed to making a real difference.</p>
+                    <strong>{{ $copy['assurances']['impact_focused'] }}</strong>
+                    <p>{{ $copy['assurances']['impact_focused_description'] }}</p>
                 </div>
             </article>
         </section>

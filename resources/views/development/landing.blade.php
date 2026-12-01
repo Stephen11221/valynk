@@ -1,14 +1,15 @@
 @extends('development.layout')
-@section('title','Performance, Confidence & Personal Development')
+@php($landing = $copy['performance_confidence_landing'])
+@section('title',$landing['browser_title'])
 @section('content')
-<section class="hero"><div><p class="eyebrow">OUR SOLUTIONS</p><h1>Performance, Confidence<br>& <em>Personal Development</em></h1><p>Build the mindset, habits and personal capabilities for consistent high performance and a fulfilling life.</p><a class="button" href="{{ auth()->check()?route('development.child'):route('development.register') }}">Find support for my child →</a><a class="button secondary" href="{{ route('development.sample') }}">View sample report</a></div><img src="{{ asset('images/about/family.png') }}" alt="A family spending time together"></section>
-<div class="section-heading"><div><p class="eyebrow">CONFIDENT. CAPABLE. PREPARED.</p><h2>Key Areas of Support</h2><p>Four core areas that build a stronger, more resilient future.</p></div><span class="pill">For ages 5–25</span></div>
+<section class="hero"><div><p class="eyebrow">{{ $landing['eyebrow'] }}</p><h1>{{ $landing['heading'] }}<br>&amp; <em>{{ $landing['heading_accent'] }}</em></h1><p>{{ $landing['introduction'] }}</p><a class="button" href="{{ auth()->check()?route('development.child'):route('development.register') }}">{{ $landing['find_support'] }}</a><a class="button secondary" href="{{ route('development.sample') }}">{{ $landing['view_sample'] }}</a></div><img src="{{ asset($landing['image_path']) }}" alt="{{ $landing['image_description'] }}"></section>
+<div class="section-heading"><div><p class="eyebrow">{{ $landing['support_eyebrow'] }}</p><h2>{{ $landing['support_heading'] }}</h2><p>{{ $landing['support_description'] }}</p></div><span class="pill">{{ $landing['ages'] }}</span></div>
 <div class="grid four">@foreach([
- ['◎','Positive Mindset & Self-Belief',['Growth mindset and resilience','Healthy self-talk and identity','Overcoming limiting beliefs','Confidence in new situations']],
- ['◉','Focus, Discipline & Performance Habits',['Improved concentration','Time management skills','Consistent study and work habits','Reduced distractions']],
- ['↗','Motivation, Purpose & Goal Achievement',['Clarity of purpose and direction','Setting meaningful goals','Persistence and grit','Turning potential into action']],
- ['♧','Relationships & Social Confidence',['Effective communication','Positive peer and family relationships','Leadership and teamwork','Confidence in public settings']]
+ ['◎',$landing['mindset_title'],[$landing['mindset_growth'],$landing['mindset_identity'],$landing['mindset_beliefs'],$landing['mindset_confidence']]],
+ ['◉',$landing['habits_title'],[$landing['habits_concentration'],$landing['habits_time'],$landing['habits_consistency'],$landing['habits_distractions']]],
+ ['↗',$landing['motivation_title'],[$landing['motivation_purpose'],$landing['motivation_goals'],$landing['motivation_persistence'],$landing['motivation_action']]],
+ ['♧',$landing['relationships_title'],[$landing['relationships_communication'],$landing['relationships_family'],$landing['relationships_teamwork'],$landing['relationships_confidence']]]
 ] as [$icon,$title,$items])<article class="card tint tint-{{ $loop->index }}"><span class="icon">{{ $icon }}</span><h3>{{ $title }}</h3><ul class="checks">@foreach($items as $item)<li>{{ $item }}</li>@endforeach</ul></article>@endforeach</div>
-<section class="callout"><div><h2>Your child’s brighter future starts here.</h2><p>Tell us about their needs, explore support and choose your next step.</p></div><a class="button" href="{{ auth()->check()?route('development.child'):route('development.register') }}">Get Connected →</a></section>
-<div class="grid four trust">@foreach(['Thoughtful support','Personalised guidance','Relevant at every stage','A brighter future'] as $text)<strong>✓ {{ $text }}</strong>@endforeach</div>
+<section class="callout"><div><h2>{{ $landing['callout_heading'] }}</h2><p>{{ $landing['callout_description'] }}</p></div><a class="button" href="{{ auth()->check()?route('development.child'):route('development.register') }}">{{ $landing['get_connected'] }}</a></section>
+<div class="grid four trust">@foreach([$landing['trust_support'],$landing['trust_guidance'],$landing['trust_stages'],$landing['trust_future']] as $text)<strong>✓ {{ $text }}</strong>@endforeach</div>
 @endsection

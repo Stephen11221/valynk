@@ -80,9 +80,17 @@
                         @endif
                     </div>
                 </fieldset>
-                <details class="connection-child-details" @if($errors->hasAny(['child_name', 'grade', 'pwd_status', 'pwd_details', 'school', 'support_notes'])) open @endif><summary>Child profile — required before continuing</summary>
+                <details class="connection-child-details" @if($errors->hasAny(['child_name', 'child_first_name', 'child_second_name', 'grade', 'pwd_status', 'pwd_details', 'school', 'support_notes'])) open @endif><summary>Child profile — required before continuing</summary>
                 <fieldset class="connection-child"><legend>Child’s Details</legend><div class="connection-fields">
-                    <div class="connection-field"><label for="child_name">Child’s Full Name <span aria-hidden="true">*</span></label><div class="connection-input"><i class="fa-solid fa-user" aria-hidden="true"></i><input id="child_name" name="child_name" value="{{ old('child_name') }}" placeholder="Child’s full name" required maxlength="120" autocomplete="off"></div></div>
+                    @foreach (['child_first_name' => ['Child’s First Name', 'given-name'], 'child_second_name' => ['Child’s Second Name', 'family-name']] as $field => [$label, $autocomplete])
+                        <div class="connection-field">
+                            <label for="{{ $field }}">{{ $label }} <span aria-hidden="true">*</span></label>
+                            <div class="connection-input">
+                                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                                <input id="{{ $field }}" name="{{ $field }}" value="{{ is_string(old($field)) ? old($field) : '' }}" required maxlength="120" autocomplete="section-child {{ $autocomplete }}" @if ($errors->has($field)) aria-invalid="true" @endif>
+                            </div>
+                        </div>
+                    @endforeach
                     <div class="connection-field"><label for="grade">Grade / Level (CBE) <span aria-hidden="true">*</span></label><div class="connection-input"><i class="fa-solid fa-book-open" aria-hidden="true"></i><select id="grade" name="grade" required><option value="">Select grade/level</option>@foreach(['PP1', 'PP2', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12', 'College / University', 'Vocational training', 'Beyond school', 'Other'] as $grade)<option @selected(old('grade') === $grade)>{{ $grade }}</option>@endforeach</select></div></div>
                     <div class="connection-field"><label for="school">School <small>(Optional)</small></label><div class="connection-input"><i class="fa-solid fa-school" aria-hidden="true"></i><input id="school" name="school" value="{{ old('school') }}" placeholder="Enter school name" maxlength="150"></div></div>
                     <div class="connection-field"><label for="pwd_status">PWD Status <span aria-hidden="true">*</span></label><div class="connection-input"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i><select id="pwd_status" name="pwd_status" required aria-describedby="pwd-help"><option value="">Select PWD status</option>@foreach(['no' => 'No', 'yes' => 'Yes', 'prefer_not_to_say' => 'Prefer not to say'] as $value => $label)<option value="{{ $value }}" @selected(old('pwd_status') === $value)>{{ $label }}</option>@endforeach</select></div><small id="pwd-help">Person with a disability.</small></div>

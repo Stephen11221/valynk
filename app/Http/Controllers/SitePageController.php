@@ -28,15 +28,23 @@ class SitePageController extends Controller
     {
         abort_unless(array_key_exists($slug, self::VIEWS), 404);
 
-        $page = SitePage::query()
-            ->where('slug', $slug)
-            ->first();
+        $slugs = [$slug, 'home'];
+        if ($slug === 'families') {
+            $slugs[] = 'solutions';
+        }
 
-        abort_if($page && ! $page->is_published, 404);
+        $pages = SitePage::query()->whereIn('slug', array_unique($slugs))->get()->keyBy('slug');
+        $page = $pages->get($slug) ?? new SitePage(['slug' => $slug]);
+        $copy = $page->publicCopy();
+        $sharedCopy = $slug === 'home'
+            ? $copy
+            : ($pages->get('home') ?? new SitePage(['slug' => 'home']))->publicCopy();
+
+        abort_if($page->exists && ! $page->is_published, 404);
 
         $solutionPage = match ($slug) {
-            'solutions' => $page ?? new SitePage,
-            'families' => SitePage::query()->firstWhere('slug', 'solutions') ?? new SitePage,
+            'solutions' => $page,
+            'families' => $pages->get('solutions') ?? new SitePage,
             default => null,
         };
 
@@ -44,6 +52,11 @@ class SitePageController extends Controller
             ? array_filter($solutionPage->solutionDetails(), fn (array $solution): bool => $solution['is_published'])
             : [];
 
-        return view(self::VIEWS[$slug], compact('page', 'solutions'));
+        $data = compact('page', 'copy', 'sharedCopy', 'solutions');
+        if ($slug === 'contact') {
+            $data['contactAddress'] = $page->contactAddress();
+        }
+
+        return view(self::VIEWS[$slug], $data);
     }
 }

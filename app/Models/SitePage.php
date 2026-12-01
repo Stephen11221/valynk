@@ -18,6 +18,20 @@ class SitePage extends Model
         'is_published',
     ];
 
+    /** @return array<string, array<string, string|null>> */
+    public function publicCopy(): array
+    {
+        return array_replace_recursive(
+            config('site-page-copy.'.$this->slug, []),
+            $this->content['copy'] ?? [],
+        );
+    }
+
+    public function contactAddress(): string
+    {
+        return ($this->content['copy']['contact_details']['email_address'] ?? null) ?: config('mail.contact_address');
+    }
+
     /** @return array<string, array<string, mixed>> */
     public function solutionDetails(): array
     {

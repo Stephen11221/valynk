@@ -23,52 +23,58 @@
             <section class="login-card" aria-labelledby="login-title">
                 <div class="login-promo">
                     <div class="login-promo-content">
-                        <h1>@if(data_get($page ?? null, 'content.heading')){!! nl2br(e(data_get($page, 'content.heading'))) !!}@elseOne Ecosystem.<br><span>Limitless Possibilities.</span>@endif</h1>
+                        <h1>
+                            @if (data_get($page, 'content.heading', config('site-pages.login.content.heading')) === config('site-pages.login.content.heading'))
+                                One Ecosystem.<br><span>{{ $copy['introduction']['limitless_possibilities'] }}</span>
+                            @else
+                                {!! nl2br(e(data_get($page, 'content.heading'))) !!}
+                            @endif
+                        </h1>
                         <div class="login-rule"></div>
                         <p class="login-promo-copy">{{ data_get($page ?? null, 'content.intro', 'Access trusted services, verified Providers and meaningful opportunities - all in one place.') }}</p>
 
                         <div class="login-orbit" aria-hidden="true">
-                            <div class="login-orbit-node learning"><i class="fa-solid fa-graduation-cap"></i><span>Learning &amp;<br>Education</span></div>
-                            <div class="login-orbit-node child"><i class="fa-solid fa-brain"></i><span>Child<br>Development</span></div>
-                            <div class="login-orbit-node health"><i class="fa-regular fa-heart"></i><span>Health &amp;<br>Wellbeing</span></div>
-                            <div class="login-orbit-node care"><i class="fa-solid fa-briefcase"></i><span>Care &amp;<br>Support</span></div>
-                            <div class="login-orbit-node enrichment"><i class="fa-regular fa-star"></i><span>Enrichment &amp;<br>Talent</span></div>
-                            <div class="login-orbit-node organization"><i class="fa-solid fa-building-columns"></i><span>Organization<br>Solutions</span></div>
-                            <div class="login-orbit-center">V<span>A</span><small>THE LINK THAT DELIVERS</small></div>
+                            <div class="login-orbit-node learning"><i class="fa-solid fa-graduation-cap"></i><span>{{ $copy['service_areas']['learning'] }}<br>{{ $copy['service_areas']['education'] }}</span></div>
+                            <div class="login-orbit-node child"><i class="fa-solid fa-brain"></i><span>{{ $copy['service_areas']['child'] }}<br>{{ $copy['service_areas']['development'] }}</span></div>
+                            <div class="login-orbit-node health"><i class="fa-regular fa-heart"></i><span>{{ $copy['service_areas']['health'] }}<br>{{ $copy['service_areas']['wellbeing'] }}</span></div>
+                            <div class="login-orbit-node care"><i class="fa-solid fa-briefcase"></i><span>{{ $copy['service_areas']['care'] }}<br>{{ $copy['service_areas']['support'] }}</span></div>
+                            <div class="login-orbit-node enrichment"><i class="fa-regular fa-star"></i><span>{{ $copy['service_areas']['enrichment'] }}<br>{{ $copy['service_areas']['talent'] }}</span></div>
+                            <div class="login-orbit-node organization"><i class="fa-solid fa-building-columns"></i><span>{{ $copy['service_areas']['organization'] }}<br>{{ $copy['service_areas']['solutions'] }}</span></div>
+                            <div class="login-orbit-center">V<span>A</span><small>{{ $copy['service_areas']['the_link_that_delivers'] }}</small></div>
                         </div>
 
                         <div class="login-trust">
                             <i class="fa-solid fa-shield-halved"></i>
-                            <div><strong>Trusted. Verified. Matched for You.</strong><span>We take the guesswork out of finding the right support.</span></div>
+                            <div><strong>{{ $copy['trust']['trusted_verified_matched_for_you'] }}</strong><span>{{ $copy['trust']['we_take_the_guesswork_out_of'] }}</span></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="login-form-panel">
                     <div class="login-form-wrap">
-                        <h2 id="login-title">Welcome Back!</h2>
-                        <p class="login-form-subtitle">Log in to your VALYNK account</p>
+                        <h2 id="login-title">{{ $copy['form']['welcome_back'] }}</h2>
+                        <p class="login-form-subtitle">{{ $copy['form']['welcome_back_description'] }}</p>
 
                         <div class="login-tabs" aria-label="Login method">
-                            <span class="login-tab active">Email Login</span>
+                            <span class="login-tab active">{{ $copy['form']['email_login'] }}</span>
                         </div>
 
                         @if(session('status')) <p role="status">{{ session('status') }}</p> @endif
                         @if($errors->any()) <p role="alert">{{ $errors->first() }}</p> @endif
                         <form id="email-panel" class="login-form" method="POST" action="{{ route('login.authenticate') }}">
                             @csrf
-                            <label for="email">Email Address</label>
+                            <label for="email">{{ $copy['form']['email_address'] }}</label>
                             <div class="login-field"><input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="Enter your email address" autocomplete="email" required><i class="fa-regular fa-envelope"></i></div>
 
-                            <label for="password">Password</label>
+                            <label for="password">{{ $copy['form']['password'] }}</label>
                             <div class="login-field"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="login-password-toggle" type="button" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
 
-                            <div class="login-form-options"><label><input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}> Remember me</label><a class="login-forgot" href="{{ route('password.request') }}">Forgot Password?</a></div>
-                            <button class="login-submit" type="submit">Log In</button>
+                            <div class="login-form-options"><label><input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}> {{ $copy['form']['remember_me'] }}</label><a class="login-forgot" href="{{ route('password.request') }}">{{ $copy['form']['forgot_password'] }}</a></div>
+                            <button class="login-submit" type="submit">{{ $copy['form']['log_in'] }}</button>
                         </form>
 
-                        <p class="login-signup">Don't have an account? <a href="{{ route('register') }}">Sign up</a></p>
-                        <div class="login-security"><i class="fa-solid fa-shield-halved"></i><div><strong>Secure &amp; Protected</strong><span>Your information is safe with us.<br>We use industry-standard security to protect your data.</span></div></div>
+                        <p class="login-signup">{{ $copy['form']['welcome_back_description_2'] }} <a href="{{ route('register') }}">{{ $copy['form']['sign_up'] }}</a></p>
+                        <div class="login-security"><i class="fa-solid fa-shield-halved"></i><div><strong>{{ $copy['form']['secure_protected'] }}</strong><span>{{ $copy['form']['your_information_is_safe_with_us'] }}<br>{{ $copy['form']['we_use_industry_standard_security_to'] }}</span></div></div>
                     </div>
                 </div>
             </section>

@@ -1,3 +1,28 @@
 @extends('development.layout')
-@section('title',$provider->user->name)
-@section('content')<a class="back" href="{{ route('development.providers') }}">← Back to Providers</a><section class="card provider-header"><span class="provider-logo large">{{ mb_substr($provider->user->name,0,2) }}</span><div><span class="pill green">Verified Provider</span><h1>{{ $provider->user->name }}</h1><p>{{ $provider->service }}</p><p>⌖ {{ $provider->user->location?:'Location to be confirmed' }}</p></div></section><div class="grid main-aside"><section class="card"><h2>About This Provider</h2><p>{{ $provider->category }}</p><p>{{ $provider->service }}</p><h3>Programmes & Availability</h3><p>Programme dates and fees have not been published. Request a connection to discuss suitable options.</p></section><form class="card" method="post" action="{{ route('development.connect',$provider) }}">@csrf<h2>Request a Connection</h2>@if($children->isEmpty())<p>Add a child first to make a connection request.</p><a class="button" href="{{ route('development.child') }}">Add a Child →</a>@else<label>Child<select name="child_id" required><option value="">Select your child</option>@foreach($children as $child)<option value="{{ $child->id }}" @selected(old('child_id')==$child->id)>{{ $child->name }}</option>@endforeach</select></label><label class="check-row"><input type="checkbox" name="consent" value="1" required>I agree to a connection request for this child. Assessment answers are not included.</label><button class="button wide">Request Connection →</button><p class="muted">This saves your request for follow-up. It does not confirm a programme place or take payment.</p>@endif</form></div>@endsection
+@section('title', $provider->business['name'] ?? $provider->user->name)
+
+@section('content')
+    <a class="back" href="{{ route('development.providers') }}">← Back to Providers</a>
+    <div class="grid main-aside">
+        @include('account.partials.provider-public-card', ['profile' => $provider, 'providerUser' => $provider->user, 'cardClass' => 'card'])
+        <form class="card" method="post" action="{{ route('development.connect', $provider) }}">
+            @csrf
+            @if ($assessment)<input type="hidden" name="assessment" value="{{ $assessment->id }}">@endif
+            <h2>Request a Connection</h2>
+            @if ($children->isEmpty())
+                <p>Add a child first to make a connection request.</p>
+                <a class="button" href="{{ route('development.child') }}">Add a Child →</a>
+            @else
+                <label>Child<select name="child_id" required>
+                    <option value="">Select your child</option>
+                    @foreach ($children as $child)
+                        <option value="{{ $child->id }}" @selected((string)old('child_id', $assessment?->development_child_id) === (string)$child->id)>{{ $child->name }}</option>
+                    @endforeach
+                </select></label>
+                <label class="check-row"><input type="checkbox" name="consent" value="1" required>I agree to a connection request for this child.</label>
+                <button class="button wide">Request Connection →</button>
+                <p class="muted">The provider receives your request and any recorded service relevance. Your child’s assessment answers stay private. A request does not confirm a session or payment.</p>
+            @endif
+        </form>
+    </div>
+@endsection

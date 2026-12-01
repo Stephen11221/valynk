@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -17,7 +18,7 @@ class ProviderController extends Controller
 {
     private const STATUSES = ['Pending', 'Approved', 'Rejected'];
 
-    private const VERIFICATIONS = ['Not Verified', 'Under Review', 'Verified'];
+    private const VERIFICATIONS = ['Not Verified', 'Under Review', 'Verified', 'Needs information'];
 
     public function index(Request $request): View
     {
@@ -112,6 +113,11 @@ class ProviderController extends Controller
                 'location' => $data['location'] ?? null,
                 'password' => $data['password'] ?? null,
             ], fn ($value, $key) => $key !== 'password' || filled($value), ARRAY_FILTER_USE_BOTH));
+            $profile = $provider->providerProfile()->lockForUpdate()->first();
+            if (isset($profile?->verification_steps['submitted']) && ! isset($profile->verification_steps['approved'])
+                && ($profile->status !== $data['status'] || $profile->verification !== $data['verification'])) {
+                throw ValidationException::withMessages(['verification' => 'Use Provider Workflows to review this submitted application.']);
+            }
             $provider->providerProfile()->updateOrCreate([], $this->profileData($data));
         });
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SupportMessage;
 use App\Models\User;
 use App\Notifications\InstitutionActivity;
+use App\Notifications\ProviderActivity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -70,8 +71,12 @@ class SupportChatController extends Controller
                 'body' => $data['body'],
             ]);
             if ($request->user()->is_admin) {
-                InstitutionActivity::record($user, 'message', 'VALYNK Support replied', 'A new support reply is available in Messages.',
-                    route('account.institution.messages.index', ['thread' => 'support']));
+                if ($user->can('manage-provider')) {
+                    $user->notify(new ProviderActivity('message', 'VALYNK Support replied', route('account.provider.section', ['section' => 'messages', 'thread' => 'support'])));
+                } else {
+                    InstitutionActivity::record($user, 'message', 'VALYNK Support replied', 'A new support reply is available in Messages.',
+                        route('account.institution.messages.index', ['thread' => 'support']));
+                }
             }
 
             return $message;

@@ -27,19 +27,19 @@
                 <div class="rule"></div>
                 <p class="institution-intro">{{ data_get($page, 'content.intro', 'VALYNK connects you with verified experts and providers who help you deliver high-impact support to the children, students and communities you serve.') }}</p>
                 <div class="institution-benefits" id="institution-benefits">
-                    <article><i class="fa-solid fa-people-group"></i><h3>Trusted Network</h3><p>Access a curated network of verified Providers and specialists.</p></article>
-                    <article><i class="fa-solid fa-handshake"></i><h3>Quality Assurance</h3><p>Every Provider is vetted for expertise, credibility and reliability.</p></article>
-                    <article><i class="fa-solid fa-chart-line"></i><h3>Better Outcomes</h3><p>Connect your beneficiaries with the right support for measurable results.</p></article>
-                    <article><i class="fa-solid fa-shield-halved"></i><h3>Risk &amp; Compliance</h3><p>We help you work with trusted professionals that meet your standards.</p></article>
-                    <article><i class="fa-solid fa-diagram-project"></i><h3>Ongoing Support</h3><p>We partner with you every step, before, during and after engagement.</p></article>
+                    <article><i class="fa-solid fa-people-group"></i><h3>{{ $copy['benefits']['trusted_network'] }}</h3><p>{{ $copy['benefits']['trusted_network_description'] }}</p></article>
+                    <article><i class="fa-solid fa-handshake"></i><h3>{{ $copy['benefits']['quality_assurance'] }}</h3><p>{{ $copy['benefits']['quality_assurance_description'] }}</p></article>
+                    <article><i class="fa-solid fa-chart-line"></i><h3>{{ $copy['benefits']['better_outcomes'] }}</h3><p>{{ $copy['benefits']['better_outcomes_description'] }}</p></article>
+                    <article><i class="fa-solid fa-shield-halved"></i><h3>{{ $copy['benefits']['risk_compliance'] }}</h3><p>{{ $copy['benefits']['risk_compliance_description'] }}</p></article>
+                    <article><i class="fa-solid fa-diagram-project"></i><h3>{{ $copy['benefits']['ongoing_support'] }}</h3><p>{{ $copy['benefits']['ongoing_support_description'] }}</p></article>
                 </div>
             </div>
             <aside class="institution-aside">
-                <div class="institution-photo" role="img" aria-label="Institution partners collaborating at a laptop"></div>
+                <div class="institution-photo" role="img" aria-label="{{ $copy['benefits']['image_description'] }}" style="--page-image: url('{{ asset($copy['benefits']['image_path']) }}')"></div>
                 <div class="partner-card">
-                    <h2>Partner With Us</h2>
-                    <p>Create your Institution profile and start connecting with verified Providers who can help you achieve your mission.</p>
-                    <a class="button" href="{{ route('register', ['account_type' => 'Institution']) }}">Join as an Institution <i class="fa-solid fa-arrow-right"></i></a>
+                    <h2>{{ $copy['benefits']['partner_with_us'] }}</h2>
+                    <p>{{ $copy['benefits']['partner_with_us_description'] }}</p>
+                    <a class="button" href="{{ route('register', ['account_type' => 'Institution']) }}">{{ $copy['benefits']['join_as_an_institution'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </aside>
         </section>
@@ -47,82 +47,82 @@
         <section class="institution-values">
             <div class="institution-value-title">
                 <i class="fa-solid fa-award"></i>
-                <h2>We value<br>Institutions who:</h2>
+                <h2>{{ $copy['values']['we_value'] }}<br>{{ $copy['values']['institutions_who'] }}</h2>
             </div>
             <article>
                 <i class="fa-regular fa-circle-check"></i>
                 <div>
-                    <strong>Deliver Impact</strong>
-                    <p>You are committed to improving lives and creating measurable change.</p>
+                    <strong>{{ $copy['values']['deliver_impact'] }}</strong>
+                    <p>{{ $copy['values']['deliver_impact_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-regular fa-circle-check"></i>
                 <div>
-                    <strong>Uphold Integrity</strong>
-                    <p>You operate with transparency, accountability and ethical standards.</p>
+                    <strong>{{ $copy['values']['uphold_integrity'] }}</strong>
+                    <p>{{ $copy['values']['uphold_integrity_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-regular fa-circle-check"></i>
                 <div>
-                    <strong>Value Collaboration</strong>
-                    <p>You believe in the power of partnerships and shared success.</p>
+                    <strong>{{ $copy['values']['value_collaboration'] }}</strong>
+                    <p>{{ $copy['values']['value_collaboration_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-regular fa-circle-check"></i>
                 <div>
-                    <strong>Focus on People</strong>
-                    <p>You put children, students and communities at the center of your work.</p>
+                    <strong>{{ $copy['values']['focus_on_people'] }}</strong>
+                    <p>{{ $copy['values']['focus_on_people_description'] }}</p>
                 </div>
             </article>
             <article>
                 <i class="fa-regular fa-circle-check"></i>
                 <div>
-                    <strong>Keep Improving</strong>
-                    <p>You embrace learning, evidence and continuous improvement.</p>
+                    <strong>{{ $copy['values']['keep_improving'] }}</strong>
+                    <p>{{ $copy['values']['keep_improving_description'] }}</p>
                 </div>
             </article>
         </section>
 
         <section class="serve-section">
-            <h2>Who We Serve</h2>
+            <h2>{{ $copy['who_we_serve']['who_we_serve'] }}</h2>
             <div class="rule"></div>
             <div class="serve-grid">
                 <article>
                     <i class="fa-solid fa-graduation-cap"></i>
                     <div>
-                        <h3>Educational Institutions</h3>
-                        <p>Schools, colleges and universities seeking expert support and programs.</p>
+                        <h3>{{ $copy['who_we_serve']['educational_institutions'] }}</h3>
+                        <p>{{ $copy['who_we_serve']['educational_institutions_description'] }}</p>
                     </div>
                 </article>
                 <article>
                     <i class="fa-solid fa-people-group"></i>
                     <div>
-                        <h3>Community Organisations</h3>
-                        <p>NGOs and CBOs driving impact in their communities and beyond.</p>
+                        <h3>{{ $copy['who_we_serve']['community_organisations'] }}</h3>
+                        <p>{{ $copy['who_we_serve']['community_organisations_description'] }}</p>
                     </div>
                 </article>
                 <article>
                     <i class="fa-solid fa-people-roof"></i>
                     <div>
-                        <h3>Families &amp; Individuals</h3>
-                        <p>Parents and individuals looking for trusted experts and guidance.</p>
+                        <h3>{{ $copy['who_we_serve']['families_individuals'] }}</h3>
+                        <p>{{ $copy['who_we_serve']['families_individuals_description'] }}</p>
                     </div>
                 </article>
                 <article>
                     <i class="fa-solid fa-building-columns"></i>
                     <div>
-                        <h3>Government &amp; Public Sector</h3>
-                        <p>Departments and agencies seeking partners for public impact initiatives.</p>
+                        <h3>{{ $copy['who_we_serve']['government_public_sector'] }}</h3>
+                        <p>{{ $copy['who_we_serve']['government_public_sector_description'] }}</p>
                     </div>
                 </article>
                 <article>
                     <i class="fa-solid fa-building"></i>
                     <div>
-                        <h3>Private Sector &amp; Funders</h3>
-                        <p>Companies and foundations investing in people and community development.</p>
+                        <h3>{{ $copy['who_we_serve']['private_sector_funders'] }}</h3>
+                        <p>{{ $copy['who_we_serve']['private_sector_funders_description'] }}</p>
                     </div>
                 </article>
             </div>

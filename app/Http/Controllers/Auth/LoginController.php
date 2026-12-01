@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\ProviderActivity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,10 @@ class LoginController extends Controller
         }
 
         $request->session()->regenerate();
+        $user = $request->user();
+        if ($user->can('manage-provider') && ($user->providerProfile?->business['login_alerts'] ?? false)) {
+            $user->notify(new ProviderActivity('system', 'Successful sign-in to your account', route('account.provider.section', 'settings')));
+        }
 
         if (! $request->user()->is_admin) {
             $intendedPath = parse_url((string) $request->session()->get('url.intended'), PHP_URL_PATH);

@@ -13,9 +13,11 @@ use App\Http\Controllers\Account\InstitutionReportController;
 use App\Http\Controllers\Account\InstitutionSettingsController;
 use App\Http\Controllers\Account\InstitutionStudentController;
 use App\Http\Controllers\Account\ProviderPortalController;
+use App\Http\Controllers\Account\ProviderWorkflowController;
 use App\Http\Controllers\Account\SupportChatController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProviderController;
+use App\Http\Controllers\Admin\ProviderWorkflowController as AdminProviderWorkflowController;
 use App\Http\Controllers\Admin\SitePageAdminController;
 use App\Http\Controllers\Admin\SolutionController;
 use App\Http\Controllers\Auth\LoginController;
@@ -54,8 +56,11 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [AccountDashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/support-chat', [SupportChatController::class, 'index'])->name('account.chat.index');
     Route::post('/dashboard/support-chat', [SupportChatController::class, 'store'])->middleware('throttle:30,1')->name('account.chat.store');
-    Route::prefix('dashboard/provider')->name('account.provider.')->group(function (): void {
+    Route::prefix('dashboard/provider')->name('account.provider.')->middleware('can:manage-provider')->group(function (): void {
+        Route::get('/overview', [ProviderPortalController::class, 'overview'])->name('overview');
         Route::get('/opportunities', [ProviderPortalController::class, 'section'])->defaults('section', 'opportunities')->name('opportunities');
+        Route::get('/opportunities/{opportunity}', [ProviderWorkflowController::class, 'opportunity'])->whereNumber('opportunity')->name('opportunities.show');
+        Route::post('/opportunities/{opportunity}', [ProviderWorkflowController::class, 'apply'])->whereNumber('opportunity')->middleware('throttle:15,1')->name('opportunities.apply');
         Route::get('/solutions', [ProviderPortalController::class, 'solutions'])->name('solutions.index');
         Route::get('/solutions/create', [ProviderPortalController::class, 'createSolution'])->name('solutions.create');
         Route::post('/solutions', [ProviderPortalController::class, 'storeSolution'])->middleware('throttle:10,1')->name('solutions.store');
@@ -63,8 +68,32 @@ Route::middleware('auth')->group(function (): void {
             ->where('section', 'verification|profile|matches|engagements|appointments|messages|earnings|documents|notifications|settings|reports')->name('section');
         Route::get('/matches/{connection}/evidence', [ProviderPortalController::class, 'evidence'])->whereNumber('connection')->name('evidence');
         Route::get('/matches/{connection}/evidence/download', [ProviderPortalController::class, 'downloadEvidence'])->whereNumber('connection')->name('evidence.download');
+        Route::patch('/matches/{connection}', [ProviderWorkflowController::class, 'matchAction'])->whereNumber('connection')->name('matches.update');
+        Route::get('/engagements/{connection}', [ProviderWorkflowController::class, 'engagement'])->whereNumber('connection')->name('engagements.show');
+        Route::post('/engagements/{connection}/conversation', [ProviderWorkflowController::class, 'conversation'])->whereNumber('connection')->name('engagements.conversation');
+        Route::get('/appointments/create', [ProviderWorkflowController::class, 'appointment'])->name('appointments.create');
+        Route::get('/appointments/{appointment}/edit', [ProviderWorkflowController::class, 'appointment'])->whereNumber('appointment')->name('appointments.edit');
+        Route::post('/appointments', [ProviderWorkflowController::class, 'saveAppointment'])->name('appointments.store');
+        Route::put('/appointments/{appointment}', [ProviderWorkflowController::class, 'saveAppointment'])->whereNumber('appointment')->name('appointments.update');
+        Route::patch('/appointments/{appointment}/status', [ProviderWorkflowController::class, 'appointmentStatus'])->whereNumber('appointment')->name('appointments.status');
+        Route::put('/profile', [ProviderWorkflowController::class, 'saveProfile'])->middleware('throttle:20,1')->name('profile.update');
+        Route::get('/profile/preview', [ProviderWorkflowController::class, 'preview'])->name('profile.preview');
+        Route::post('/verification', [ProviderWorkflowController::class, 'submitVerification'])->middleware('throttle:10,1')->name('verification.submit');
         Route::post('/documents', [ProviderPortalController::class, 'storeDocument'])->middleware('throttle:10,1')->name('documents.store');
+        Route::post('/documents/{document}/replace', [ProviderPortalController::class, 'storeDocument'])->whereNumber('document')->middleware('throttle:10,1')->name('documents.replace');
         Route::get('/documents/{document}/download', [ProviderPortalController::class, 'downloadDocument'])->whereNumber('document')->name('documents.download');
+        Route::get('/earnings/invoices/{invoice}', [ProviderWorkflowController::class, 'invoice'])->whereNumber('invoice')->name('invoices.show');
+        Route::get('/earnings/invoices/{invoice}/pdf', [ProviderWorkflowController::class, 'invoicePdf'])->whereNumber('invoice')->name('invoices.pdf');
+        Route::post('/messages/support', [InstitutionInboxController::class, 'support'])->middleware('throttle:30,1')->name('messages.support');
+        Route::post('/messages/{conversation}', [InstitutionInboxController::class, 'send'])->whereNumber('conversation')->middleware('throttle:30,1')->name('messages.send');
+        Route::patch('/messages/{conversation}/archive', [InstitutionInboxController::class, 'archiveForRecipient'])->whereNumber('conversation')->name('messages.archive');
+        Route::patch('/notifications/read-all', [ProviderWorkflowController::class, 'markRead'])->name('notifications.read-all');
+        Route::patch('/notifications/{notification}/read', [ProviderWorkflowController::class, 'markRead'])->whereUuid('notification')->name('notifications.read');
+        Route::get('/reports/export', [ProviderWorkflowController::class, 'reportCsv'])->name('reports.export');
+        Route::put('/settings', [ProviderWorkflowController::class, 'settings'])->name('settings.update');
+        Route::put('/settings/password', [ProviderWorkflowController::class, 'password'])->middleware('throttle:6,1')->name('settings.password');
+        Route::delete('/settings/sessions', [ProviderWorkflowController::class, 'revoke'])->middleware('throttle:6,1')->name('settings.sessions.others');
+        Route::delete('/settings/sessions/{handle}', [ProviderWorkflowController::class, 'revoke'])->where('handle', '[a-f0-9]{64}')->middleware('throttle:6,1')->name('settings.sessions.revoke');
     });
     Route::get('/dashboard/profile', [AccountDashboardController::class, 'edit'])->name('account.profile.edit');
     Route::prefix('dashboard/institution')->name('account.institution.')->middleware('can:manage-institution')->where(['student' => '[0-9]+', 'referral' => '[0-9]+', 'program' => '[0-9]+', 'engagement' => '[0-9]+', 'appointment' => '[0-9]+', 'document' => '[0-9]+'])->group(function (): void {
@@ -165,6 +194,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-admin'])
     Route::get('/providers/export', [ProviderController::class, 'export'])->name('providers.export');
     Route::get('/providers/{provider}/edit', [ProviderController::class, 'edit'])->name('providers.edit');
     Route::put('/providers/{provider}', [ProviderController::class, 'update'])->name('providers.update');
+    Route::prefix('providers/{provider}/workflows')->name('providers.workflows.')->where(['provider' => '[0-9]+'])->group(function (): void {
+        Route::get('/', [AdminProviderWorkflowController::class, 'index'])->name('index');
+        Route::post('/review', [AdminProviderWorkflowController::class, 'review'])->name('review');
+        Route::post('/documents/{document}/review', [AdminProviderWorkflowController::class, 'document'])->whereNumber('document')->name('documents.review');
+        Route::get('/documents/{document}/download', [AdminProviderWorkflowController::class, 'downloadDocument'])->whereNumber('document')->name('documents.download');
+        Route::post('/certificate', [AdminProviderWorkflowController::class, 'certificate'])->name('certificate');
+        Route::post('/opportunities', [AdminProviderWorkflowController::class, 'opportunity'])->name('opportunities.store');
+        Route::patch('/applications/{application}', [AdminProviderWorkflowController::class, 'application'])->whereNumber('application')->name('applications.update');
+        Route::post('/invoices', [AdminProviderWorkflowController::class, 'invoice'])->name('invoices.store');
+        Route::post('/invoices/{invoice}/payments', [AdminProviderWorkflowController::class, 'payment'])->whereNumber('invoice')->name('payments.store');
+        Route::post('/engagements/{connection}/feedback', [AdminProviderWorkflowController::class, 'feedback'])->whereNumber('connection')->name('engagements.feedback');
+    });
     Route::get('/matches', [DashboardController::class, 'matches'])->name('matches');
     Route::get('/transactions', [DashboardController::class, 'transactions'])->name('transactions');
     Route::get('/payments', [DashboardController::class, 'payments'])->name('payments');

@@ -7,6 +7,7 @@ use App\Models\InstitutionConversation;
 use App\Models\InstitutionProgram;
 use App\Models\User;
 use App\Notifications\InstitutionActivity;
+use App\Notifications\ProviderActivity;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,6 +29,8 @@ class InstitutionInboxController extends Controller
     {
         $user = $request->user();
         $isInstitution = $user->account_type === 'Institution';
+        $isProvider = $user->account_type === 'Provider';
+        $providerPortal = $isProvider && $request->routeIs('account.provider.section');
         if ($isInstitution && $request->routeIs('account.inbox.index')) {
             return redirect()->route('account.institution.messages.index', $request->query());
         }
@@ -44,7 +47,7 @@ class InstitutionInboxController extends Controller
         $files = collect();
 
         if ($selected === 'support') {
-            abort_unless($isInstitution, 404);
+            abort_unless($isInstitution || $isProvider, 404);
             $messages = $user->supportMessages()->orderByDesc('id')->paginate(40, pageName: 'history');
             $this->supportIncoming($user)->where('id', '<=', $messages->getCollection()->max('id') ?? 0)
                 ->whereNull('read_at')->update(['read_at' => now()]);
@@ -69,20 +72,25 @@ class InstitutionInboxController extends Controller
             $dates = $this->monthBounds($month);
             $inbox->whereHas('messages', fn (Builder $query): Builder => $query->where('created_at', '>=', $dates[0])->where('created_at', '<', $dates[1]));
         }
-        $items = $inbox->get()->map(fn (InstitutionConversation $conversation): array => [
-            'key' => (string) $conversation->id,
-            'name' => $isInstitution ? $conversation->recipient->name : $conversation->institution->name,
-            'type' => $isInstitution ? ($conversation->recipient->account_type === 'Provider' ? 'provider' : 'parent') : 'institution',
-            'preview' => $conversation->latestMessage?->body ?? $conversation->latestMessage?->attachment_name,
-            'at' => $conversation->latestMessage?->created_at,
-            'unread' => (int) $conversation->unread_count,
-            'muted' => $isInstitution && $conversation->is_muted,
-            'important' => $isInstitution && $conversation->is_important,
-            'archived' => $isInstitution && $conversation->is_archived,
-            'matches_message' => (bool) $conversation->has_search_match,
-        ]);
+        $items = $inbox->get()->map(function (InstitutionConversation $conversation) use ($user, $isInstitution, $isProvider): array {
+            $contact = $conversation->institution_id === $user->id ? $conversation->recipient : $conversation->institution;
 
-        if ($isInstitution) {
+            return [
+                'key' => (string) $conversation->id, 'name' => $contact->name,
+                'type' => match ($contact->account_type) {
+                    'Provider' => 'provider', 'Family' => 'parent', default => 'institution'
+                },
+                'preview' => $conversation->latestMessage?->body ?? $conversation->latestMessage?->attachment_name,
+                'at' => $conversation->latestMessage?->created_at,
+                'unread' => (int) $conversation->unread_count,
+                'muted' => $isInstitution && $conversation->is_muted,
+                'important' => $isInstitution && $conversation->is_important,
+                'archived' => ($isInstitution && $conversation->is_archived) || ($isProvider && $conversation->recipient_archived_at !== null),
+                'matches_message' => (bool) $conversation->has_search_match,
+            ];
+        });
+
+        if ($isInstitution || $isProvider) {
             $support = $user->supportMessages();
             if (isset($dates)) {
                 $support->where('created_at', '>=', $dates[0])->where('created_at', '<', $dates[1]);
@@ -123,7 +131,7 @@ class InstitutionInboxController extends Controller
             'path' => $request->url(), 'query' => $filters,
         ]);
 
-        return view('account.institution-messages', compact('user', 'isInstitution', 'filters', 'selected', 'active', 'messages', 'files', 'counts', 'threads') + ['section' => 'messages']);
+        return view('account.institution-messages', compact('user', 'isInstitution', 'isProvider', 'providerPortal', 'filters', 'selected', 'active', 'messages', 'files', 'counts', 'threads') + ['section' => 'messages']);
     }
 
     public function create(Request $request): View
@@ -168,7 +176,7 @@ class InstitutionInboxController extends Controller
         $user = $request->user();
         $user->supportMessages()->create(['sender_id' => $user->id, 'body' => $data['body']]);
 
-        return $this->opened($user, 'support');
+        return $this->opened($user, 'support', providerPortal: $request->routeIs('account.provider.messages.support'));
     }
 
     public function send(Request $request, int $conversation): RedirectResponse
@@ -177,7 +185,17 @@ class InstitutionInboxController extends Controller
         $thread = $this->conversations($user)->findOrFail($conversation);
         $this->append($user, $this->validateMessage($request), fn (): InstitutionConversation => $thread);
 
-        return $this->opened($user, (string) $thread->id);
+        return $this->opened($user, (string) $thread->id, providerPortal: $request->routeIs('account.provider.messages.send'));
+    }
+
+    public function archiveForRecipient(Request $request, int $conversation): RedirectResponse
+    {
+        $data = $request->validate(['archived' => ['required', 'boolean']]);
+        $thread = $this->conversations($request->user())->findOrFail($conversation);
+        $thread->update(['recipient_archived_at' => $data['archived'] ? now() : null]);
+
+        return to_route('account.provider.section', ['section' => 'messages', 'tab' => $data['archived'] ? 'archived' : null])
+            ->with('status', $data['archived'] ? 'Conversation archived.' : 'Conversation restored.');
     }
 
     public function download(Request $request, int $conversation, int $message): StreamedResponse
@@ -210,7 +228,13 @@ class InstitutionInboxController extends Controller
     /** @return Builder<InstitutionConversation> */
     private function conversations(User $user): Builder
     {
-        return InstitutionConversation::query()->where($user->account_type === 'Institution' ? 'institution_id' : 'recipient_id', $user->id);
+        return InstitutionConversation::query()->where(function (Builder $query) use ($user): void {
+            $query->where($user->account_type === 'Institution' ? 'institution_id' : 'recipient_id', $user->id);
+            if ($user->account_type === 'Family') {
+                $query->orWhere(fn (Builder $query) => $query->where('institution_id', $user->id)
+                    ->whereHas('recipient', fn (Builder $query) => $query->where('account_type', 'Provider')));
+            }
+        });
     }
 
     private function supportIncoming(User $user): Builder
@@ -263,7 +287,10 @@ class InstitutionInboxController extends Controller
                     'attachment_name' => $attachment ? Str::limit(preg_replace('/[\r\n]/', '', basename(str_replace('\\', '/', $attachment->getClientOriginalName()))), 150, '') : null,
                     'attachment_size' => $attachment?->getSize(),
                 ]);
-                if ($user->id !== $thread->institution_id && ! $thread->is_muted && ! $thread->is_archived) {
+                if ($user->id === $thread->institution_id && $thread->recipient->can('manage-provider') && ! $thread->recipient_archived_at) {
+                    $thread->recipient->notify(new ProviderActivity('message', 'New conversation message',
+                        route('account.provider.section', ['section' => 'messages', 'thread' => $thread->id])));
+                } elseif ($user->id !== $thread->institution_id && $thread->institution->account_type === 'Institution' && ! $thread->is_muted && ! $thread->is_archived) {
                     InstitutionActivity::record($thread->institution, 'message', 'New conversation reply', $user->name.' replied to your conversation.',
                         route('account.institution.messages.index', ['thread' => $thread->id]));
                 }
@@ -278,8 +305,12 @@ class InstitutionInboxController extends Controller
         }
     }
 
-    private function opened(User $user, string $thread): RedirectResponse
+    private function opened(User $user, string $thread, bool $providerPortal = false): RedirectResponse
     {
+        if ($providerPortal) {
+            return to_route('account.provider.section', ['section' => 'messages', 'thread' => $thread]);
+        }
+
         return redirect()->route($user->account_type === 'Institution' ? 'account.institution.messages.index' : 'account.inbox.index', ['thread' => $thread]);
     }
 }

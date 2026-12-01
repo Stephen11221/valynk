@@ -25,7 +25,7 @@ class DashboardController extends Controller
         'Partner / Other' => 'account.dashboard',
     ];
 
-    public function index(Request $request): View|RedirectResponse
+    public function index(Request $request, ProviderPortalController $providerPortal): View|RedirectResponse
     {
         $user = $request->user();
         if ($user->is_admin) {
@@ -39,13 +39,7 @@ class DashboardController extends Controller
         }
 
         if ($user->account_type === 'Provider') {
-            $profile = $user->providerProfile;
-            $providerConnections = DevelopmentConnection::query()->where('provider_profile_id', $profile?->id);
-            $connections = (clone $providerConnections)->latest()->orderByDesc('id')->limit(5)->get(['id', 'status', 'created_at']);
-            $statusCounts = $providerConnections->selectRaw('status, COUNT(*) as total')
-                ->groupBy('status')->orderByDesc('total')->pluck('total', 'status');
-
-            return view('account.provider-dashboard', compact('user', 'profile', 'connections', 'statusCounts'));
+            return $providerPortal->overview($request);
         }
 
         $dashboardView = self::DASHBOARD_VIEWS[$user->account_type] ?? 'account.dashboard';
@@ -137,7 +131,7 @@ class DashboardController extends Controller
         }
         $data = $request->validate($rules);
 
-        $revokeSessions = $user->account_type === 'Institution' && $passwordChanged;
+        $revokeSessions = in_array($user->account_type, ['Institution', 'Provider'], true) && $passwordChanged;
         DB::transaction(function () use ($data, $emailChanged, $user, $revokeSessions, $request, $sessions): void {
             $updates = [
                 'name' => $data['name'],

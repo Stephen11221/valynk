@@ -49,8 +49,7 @@ class AdminContentTest extends TestCase
 
         $this->get(route('admin.content'))->assertOk()
             ->assertDontSee('Solution landing content')
-            ->assertDontSee(route('admin.transactions'))
-            ->assertDontSee(route('admin.payments'))
+            ->assertViewHas('pages', fn ($pages): bool => $pages->keys()->all() === array_values(array_diff(array_keys(config('site-pages')), ['solutions'])))
             ->assertSee(route('admin.solutions.index'));
         $this->get(route('admin.solutions.index'))->assertOk()
             ->assertSee(route('admin.pages.edit', 'solutions'))
@@ -99,6 +98,47 @@ class AdminContentTest extends TestCase
         $this->put(route('admin.pages.update', 'unknown'), [])->assertNotFound();
         $this->put(route('admin.pages.update', 'about'), [])->assertSessionHasErrors(['title', 'heading', 'intro']);
         $this->assertDatabaseCount('site_pages', 0);
+    }
+
+    public function test_an_admin_can_edit_section_copy_and_images_without_erasing_other_fields(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $page = SitePage::query()->create([
+            'slug' => 'about',
+            'title' => 'About',
+            'is_published' => true,
+            'content' => ['copy' => ['story' => ['our_commitment' => 'Keep our commitment.']]],
+        ]);
+
+        $this->actingAs($admin)->get(route('admin.pages.edit', 'about'))
+            ->assertOk()->assertSee('Keep our commitment.')->assertSee('copy[story][our_story_description]');
+
+        $data = [
+            'title' => 'About',
+            'heading' => 'About VALYNK',
+            'intro' => 'Learn about VALYNK.',
+            'is_published' => 1,
+            'copy' => [
+                'story' => ['our_story_description' => 'Updated <strong>story</strong>.'],
+                'hero' => ['image_path' => 'images/home-hero.webp'],
+            ],
+        ];
+
+        $this->put(route('admin.pages.update', 'about'), $data)
+            ->assertSessionHasNoErrors()->assertRedirect(route('admin.content'));
+
+        $this->get(route('about'))->assertOk()
+            ->assertSee('Updated <strong>story</strong>.')
+            ->assertDontSee('Updated <strong>story</strong>.', false)
+            ->assertSee(asset('images/home-hero.webp'))
+            ->assertSee('Keep our commitment.')
+            ->assertSee('Our Values');
+
+        $data['copy']['hero']['image_path'] = 'images/../logo/logo.jpeg';
+        $data['copy']['story']['unknown_field'] = 'Unknown';
+        $this->put(route('admin.pages.update', 'about'), $data)
+            ->assertSessionHasErrors(['copy.hero.image_path', 'copy.story']);
+        $this->assertSame('images/home-hero.webp', $page->fresh()->content['copy']['hero']['image_path']);
     }
 
     public function test_admin_layout_still_renders_when_page_config_is_missing_from_cache(): void

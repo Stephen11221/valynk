@@ -25,7 +25,7 @@
                     <p class="eyebrow">{{ data_get($page, 'content.eyebrow', 'Evidence-backed matching that delivers') }}</p>
                     <h1>
                         @if (data_get($page, 'content.heading', "The Right Connection.\nMeasurable Impact.") === "The Right Connection.\nMeasurable Impact.")
-                            The Right Connection.<br>Measurable <span class="accent">Impact.</span>
+                            The Right Connection.<br>Measurable <span class="accent">{{ $copy['hero']['impact'] }}</span>
                         @else
                             {!! nl2br(e(data_get($page, 'content.heading'))) !!}
                         @endif
@@ -36,15 +36,15 @@
                     </p>
                     <div class="hero-buttons">
                         <a class="button" href="{{ route('get-connected') }}">
-                            Find a Match&nbsp; <i class="fa-solid fa-arrow-right"></i>
+                            {{ $copy['hero']['find_a_match'] }} <i class="fa-solid fa-arrow-right"></i>
                         </a>
                         <a class="button outline" href="{{ route('institutions') }}">
-                            <i class="fa-solid fa-building-columns"></i> &nbsp; For Institutions
+                            <i class="fa-solid fa-building-columns"></i> {{ $copy['hero']['for_institutions'] }}
                         </a>
                     </div>
                 </div>
 
-                <div class="hero-art" role="img" aria-label="Professionals collaborating around a laptop"></div>
+                <div class="hero-art" role="img" aria-label="{{ $copy['hero']['image_description'] }}" style="--page-image: url('{{ asset($copy['hero']['image_path']) }}')"></div>
             </div>
         </section>
 
@@ -53,40 +53,40 @@
                 <div class="trust">
                     <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
                     <div>
-                        <strong>Trusted &amp; Verified</strong>
-                        <span>All Providers are verified for quality and reliability.</span>
+                        <strong>{{ $copy['trust']['trusted_verified'] }}</strong>
+                        <span>{{ $copy['trust']['trusted_verified_description'] }}</span>
                     </div>
                 </div>
 
                 <div class="trust">
                     <div class="trust-icon"><i class="fa-regular fa-clock"></i></div>
                     <div>
-                        <strong>Save Time</strong>
-                        <span>Intelligent matching that saves hours of searching.</span>
+                        <strong>{{ $copy['trust']['save_time'] }}</strong>
+                        <span>{{ $copy['trust']['save_time_description'] }}</span>
                     </div>
                 </div>
 
                 <div class="trust">
                     <div class="trust-icon"><i class="fa-solid fa-people-group"></i></div>
                     <div>
-                        <strong>Better Outcomes</strong>
-                        <span>Stronger partnerships that create real, measurable impact.</span>
+                        <strong>{{ $copy['trust']['better_outcomes'] }}</strong>
+                        <span>{{ $copy['trust']['better_outcomes_description'] }}</span>
                     </div>
                 </div>
 
                 <div class="trust">
                     <div class="trust-icon"><i class="fa-solid fa-globe"></i></div>
                     <div>
-                        <strong>Wide Network</strong>
-                        <span>Access a growing network across multiple sectors.</span>
+                        <strong>{{ $copy['trust']['wide_network'] }}</strong>
+                        <span>{{ $copy['trust']['wide_network_description'] }}</span>
                     </div>
                 </div>
 
                 <div class="trust">
                     <div class="trust-icon"><i class="fa-solid fa-award"></i></div>
                     <div>
-                        <strong>Proven Impact</strong>
-                        <span>Evidence-backed approach for meaningful results.</span>
+                        <strong>{{ $copy['trust']['proven_impact'] }}</strong>
+                        <span>{{ $copy['trust']['proven_impact_description'] }}</span>
                     </div>
                 </div>
             </div>
@@ -97,48 +97,48 @@
                 <div class="metric">
                     <span class="symbol"><i class="fa-solid fa-building"></i></span>
                     <div>
-                        <b>3,000+</b>
-                        <small>Successful<br>Matches</small>
+                         <b>{{ $copy['impact']['successful_matches'] }}</b>
+                        <small>{{ $copy['impact']['successful'] }}<br>{{ $copy['impact']['matches'] }}</small>
                     </div>
                 </div>
 
                 <div class="metric">
                     <span class="symbol"><i class="fa-solid fa-people-group"></i></span>
                     <div>
-                        <b>542+</b>
-                        <small>Verified<br>Providers</small>
+                         <b>{{ $copy['impact']['verified_providers'] }}</b>
+                        <small>{{ $copy['impact']['verified'] }}<br>{{ $copy['impact']['providers'] }}</small>
                     </div>
                 </div>
 
                 <div class="metric">
                     <span class="symbol"><i class="fa-solid fa-building-columns"></i></span>
                     <div>
-                        <b>231+</b>
-                        <small>Institutions<br>Connected</small>
+                         <b>{{ $copy['impact']['institutions_connected'] }}</b>
+                        <small>{{ $copy['impact']['institutions'] }}<br>{{ $copy['impact']['connected'] }}</small>
                     </div>
                 </div>
 
                 <div class="metric">
                     <span class="symbol"><i class="fa-solid fa-globe"></i></span>
                     <div>
-                        <b>15+</b>
-                        <small>Sectors<br>Served</small>
+                         <b>{{ $copy['impact']['sectors_served'] }}</b>
+                        <small>{{ $copy['impact']['sectors'] }}<br>{{ $copy['impact']['served'] }}</small>
                     </div>
                 </div>
 
                 <div class="metric">
                     <span class="symbol"><i class="fa-solid fa-handshake"></i></span>
                     <div>
-                        <b>98%</b>
-                        <small>Client Satisfaction<br>Rate</small>
+                         <b>{{ $copy['impact']['client_satisfaction_rate'] }}</b>
+                        <small>{{ $copy['impact']['client_satisfaction'] }}<br>{{ $copy['impact']['rate'] }}</small>
                     </div>
                 </div>
 
                 <div class="metric">
                     <span class="symbol"><i class="fa-solid fa-chart-line"></i></span>
                     <b class="outcome">
-                        Stronger <em>Outcomes.</em><br>
-                        <em>Together.</em>
+                        {{ $copy['impact']['stronger'] }} <em>{{ $copy['impact']['outcomes'] }}</em><br>
+                        <em>{{ $copy['impact']['together'] }}</em>
                     </b>
                 </div>
             </div>
@@ -146,16 +146,16 @@
 
         <section class="shell process" id="how-it-works">
             <div class="process-intro">
-                <p class="section-label">How it works</p>
-                <h2><a href="{{ route('how-it-works') }}">Simple. Smart. Seamless.</a></h2>
+                <p class="section-label">{{ $copy['matching_process']['how_it_works'] }}</p>
+                <h2><a href="{{ route('how-it-works') }}">{{ $copy['matching_process']['simple_smart_seamless'] }}</a></h2>
             </div>
 
             <ol class="steps">
                 @foreach ([
-                    ['clipboard-list', 'Tell Us Your Need', 'Share your requirements in a few simple steps.'],
-                    ['chart-pie', 'We Match', 'Our system matches you with the most suitable options.'],
-                    ['clipboard-check', 'Review & Connect', 'Review match evidence and connect with confidence.'],
-                    ['chart-line', 'Deliver Impact', 'Build the partnership and achieve your goals.'],
+                    ['clipboard-list', $copy['matching_process']['tell_us_your_need_title'], $copy['matching_process']['tell_us_your_need_description']],
+                    ['chart-pie', $copy['matching_process']['we_match_title'], $copy['matching_process']['we_match_description']],
+                    ['clipboard-check', $copy['matching_process']['review_connect_title'], $copy['matching_process']['review_connect_description']],
+                    ['chart-line', $copy['matching_process']['deliver_impact_title'], $copy['matching_process']['deliver_impact_description']],
                 ] as [$icon, $title, $description])
                     <li class="step">
                         <div class="home-step-icon"><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><span class="step-number">{{ $loop->iteration }}</span></div>
@@ -166,42 +166,42 @@
         </section>
 
         <section class="shell solutions" id="solutions">
-            <p class="section-label">Solutions</p>
+            <p class="section-label">{{ $copy['solutions']['solutions'] }}</p>
 
             <div class="solution-grid">
                 <article class="solution" id="families">
                     <div class="solution-icon"><i class="fa-solid fa-people-roof"></i></div>
-                    <h3>For Families</h3>
-                    <p>Find trusted specialists, support services and opportunities for your family's growth.</p>
-                    <a href="{{ route('families') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <h3>{{ $copy['solutions']['for_families'] }}</h3>
+                    <p>{{ $copy['solutions']['for_families_description'] }}</p>
+                    <a href="{{ route('families') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution" id="providers">
                     <div class="solution-icon"><i class="fa-solid fa-user-tie"></i></div>
-                    <h3>For Providers</h3>
-                    <p>Grow your practice and reach more people looking for your expertise.</p>
-                    <a href="{{ route('providers') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <h3>{{ $copy['solutions']['for_providers'] }}</h3>
+                    <p>{{ $copy['solutions']['for_providers_description'] }}</p>
+                    <a href="{{ route('providers') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution" id="institutions">
                     <div class="solution-icon"><i class="fa-solid fa-building-columns"></i></div>
-                    <h3>For Institutions</h3>
-                    <p>Connect with verified providers and partners that align with your goals.</p>
-                    <a href="{{ route('institutions') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <h3>{{ $copy['solutions']['for_institutions'] }}</h3>
+                    <p>{{ $copy['solutions']['for_institutions_description'] }}</p>
+                    <a href="{{ route('institutions') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution">
                     <div class="solution-icon"><i class="fa-solid fa-briefcase"></i></div>
-                    <h3>Corporate Solutions</h3>
-                    <p>Custom programs and partnerships to drive performance and outcomes.</p>
-                    <a href="{{ route('contact') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <h3>{{ $copy['solutions']['corporate_solutions'] }}</h3>
+                    <p>{{ $copy['solutions']['corporate_solutions_description'] }}</p>
+                    <a href="{{ route('contact') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution">
                     <div class="solution-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-                    <h3>Community Impact</h3>
-                    <p>Collaborate for social impact and measurable change in communities.</p>
-                    <a href="{{ route('contact') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <h3>{{ $copy['solutions']['community_impact'] }}</h3>
+                    <p>{{ $copy['solutions']['community_impact_description'] }}</p>
+                    <a href="{{ route('contact') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
             </div>
         </section>

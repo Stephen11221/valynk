@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\SitePage;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +16,7 @@ class PasswordResetController extends Controller
 {
     public function requestForm(): View
     {
-        return view('auth.forgot-password');
+        return view('auth.forgot-password', $this->pageCopy());
     }
 
     public function sendLink(Request $request): RedirectResponse
@@ -29,7 +30,21 @@ class PasswordResetController extends Controller
 
     public function resetForm(string $token, Request $request): View
     {
-        return view('auth.reset-password', ['token' => $token, 'email' => $request->query('email')]);
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => $request->query('email'),
+        ] + $this->pageCopy());
+    }
+
+    /** @return array{copy: array<string, array<string, string|null>>, sharedCopy: array<string, array<string, string|null>>} */
+    private function pageCopy(): array
+    {
+        $pages = SitePage::query()->whereIn('slug', ['home', 'login'])->get()->keyBy('slug');
+
+        return [
+            'copy' => ($pages->get('login') ?? new SitePage(['slug' => 'login']))->publicCopy(),
+            'sharedCopy' => ($pages->get('home') ?? new SitePage(['slug' => 'home']))->publicCopy(),
+        ];
     }
 
     public function reset(Request $request): RedirectResponse

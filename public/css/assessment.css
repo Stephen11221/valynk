@@ -413,7 +413,6 @@ html.account-ready-open { overflow: hidden; }
 .account-ready-close { position: sticky; z-index: 3; top: 14px; float: right; display: grid; place-items: center; width: 34px; height: 34px; margin: 14px 14px -48px 0; border-radius: 50%; color: #72727b; background: #fff; text-decoration: none; font-size: 25px; }
 .account-ready-story { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 740px; overflow: hidden; background: #062463; color: #fff; }
 .account-ready-photo { position: absolute; inset: 0 0 auto; width: 100%; height: 64%; object-fit: cover; object-position: 58% center; }
-.account-ready-logo { position: absolute; top: 28px; left: 28px; width: 220px; max-width: calc(100% - 56px); padding: 8px; border-radius: 6px; background: #fff; }
 .account-ready-story-copy { position: relative; padding: 40px 35px 35px; border-left: 6px solid #ff8b00; background: linear-gradient(135deg, #193c83, #04205d); clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%); }
 .account-ready-story-copy > span { display: grid; place-items: center; width: 62px; height: 62px; margin-bottom: 12px; border-radius: 50%; color: #fff; background: #ff8900; font-size: 30px; }
 .account-ready-story h2 { font: 800 32px/1.12 'Manrope', sans-serif; letter-spacing: -.8px; margin-bottom: 13px; }
@@ -435,11 +434,8 @@ html.account-ready-open { overflow: hidden; }
 .account-ready-next li:first-child > span { background: #ff4b00; }
 .account-ready-next h3 { margin: 4px 0; font-size: 18px; line-height: 1.25; }
 .account-ready-next p { font-size: 15px; line-height: 1.4; }
-.account-ready-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; margin-top: 16px; }
-.account-ready-actions button, .account-ready-actions a { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 12px; border: 1px solid #ff4b00; border-radius: 9px; font-size: 17px; font-weight: 800; text-decoration: none; cursor: pointer; }
-.account-ready-actions button { background: #ff4b00; color: #fff; }
-.account-ready-actions button:hover { background: #df4000; }
-.account-ready-actions a { color: #080b86; background: #fff; border-color: #bac4e7; }
+.account-ready-actions { margin-top: 16px; }
+.account-ready-actions a { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 12px; border: 1px solid #bac4e7; border-radius: 9px; background: #fff; color: #080b86; font-size: 17px; font-weight: 800; text-decoration: none; }
 .account-ready-actions a:hover { background: #eef2ff; }
 .account-ready-content > .account-ready-later { margin-top: 10px; font-size: 13px; }
 @media (max-width: 1000px) {
@@ -448,7 +444,6 @@ html.account-ready-open { overflow: hidden; }
     .account-ready-story p { font-size: 16px; }
     .account-ready-story-copy { padding-inline: 20px; }
     .account-ready-content { padding-inline: 22px; }
-    .account-ready-actions { grid-template-columns: 1fr; }
 }
 @media (max-width: 650px) {
     .account-ready { width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 14px; }
@@ -468,7 +463,7 @@ html.account-ready-open { overflow: hidden; }
     .account-ready-next p { font-size: 14px; }
     .account-ready-next li > span { flex-basis: 36px; height: 36px; font-size: 20px; }
     .account-ready-next li:not(:last-child)::after { left: 18px; top: 38px; }
-    .account-ready-actions button, .account-ready-actions a { font-size: 16px; }
+    .account-ready-actions a { font-size: 16px; }
 }
 
 /* Focused assessment journey. */
@@ -559,7 +554,6 @@ html.account-ready-open { overflow: hidden; }
 .journey-details-fields input.journey-no-icon { padding-left: 18px; }
 .focus-help { display: flex; gap: 18px; }
 .focus-help > i { flex-shrink: 0; width: 65px; height: 65px; display: grid; place-items: center; background: #001c25; color: #ff9400; font-size: 34px; border-radius: 50%; }
-.account-ready-actions > a:first-child { color: white; background: linear-gradient(110deg, #ff9900, #ff7600); border: 0; font-size: 22px; font-weight: 800; }
 @media (max-width: 1250px) { .journey-details-fields { gap: 25px 16px; } .journey-details-fields label { font-size: 16px; } .journey-details-fields input, .journey-details-fields select { padding-left: 44px; font-size: 15px; } .journey-details-fields span > i { left: 13px; font-size: 21px; } .focus-help { flex-direction: column; } }
 @media (max-width: 650px) { .journey-details-fields { grid-template-columns: 1fr; margin-bottom: 30px; gap: 22px; } .journey-details-title { font-size: 32px; } .journey-details-intro { font-size: 17px; } .reference-journey-page .journey-back { min-width: 85px; padding-inline: 10px; } .reference-journey-page .focus-actions { gap: 12px; } .reference-journey-page .focus-actions .connection-submit { flex: 1; font-size: 15px; padding-inline: 12px; } .focus-help { flex-direction: row; } }
 
