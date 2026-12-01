@@ -29,7 +29,7 @@
             </div>
         @endif
 
-        <div class="mt-6 border-t border-slate-200 pt-5"><h2 class="text-lg font-bold">Account security</h2><p class="mt-1 text-xs text-slate-500">Enter your current password when changing your email or password.</p>
+        <div id="account-security" class="mt-6 scroll-mt-24 border-t border-slate-200 pt-5"><h2 class="text-lg font-bold">Account security</h2><p class="mt-1 text-xs text-slate-500">Enter your current password when changing your email or password.</p>
             <div class="mt-4 grid gap-5 sm:grid-cols-2">
                 <label class="grid gap-1 text-sm font-semibold">Current password<input name="current_password" type="password" autocomplete="current-password" class="rounded-lg border border-slate-300 p-2.5 font-normal">@error('current_password') <span class="text-xs text-rose-700">{{ $message }}</span> @enderror</label>
                 <span class="hidden sm:block"></span>

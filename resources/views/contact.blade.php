@@ -15,8 +15,9 @@
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
     <link rel="stylesheet" href="{{ asset('css/contact-form.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
 </head>
-<body>
+<body class="marketing-page">
     @include('partials.navbar')
 
     <main id="top">
@@ -31,22 +32,32 @@
         </section>
 
         <section class="contact-grid">
-            <form class="message-form">
+            <form class="message-form" id="message-form" method="POST" action="{{ route('contact.send') }}">
+                @csrf
                 <h2>Send Us a Message</h2>
+
+                @if (session('contact_status'))
+                    <p class="contact-feedback" role="status">{{ session('contact_status') }}</p>
+                @endif
+
+                @if ($errors->any())
+                    <ul class="contact-feedback contact-errors" role="alert">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                @php
+                    $contactValue = static fn (string $field, mixed $default = ''): string => is_string($value = old($field, $default)) ? $value : '';
+                @endphp
                 <div class="form-fields">
-                    <input type="text" placeholder="Your Name*" required>
-                    <input type="email" placeholder="Email Address*" required>
-                    <input type="tel" placeholder="Phone Number">
-                    <select aria-label="I am..." name="audience">
-                        <option value="" selected disabled>I am...</option>
-                        <option value="individual">Individual</option>
-                        <option value="family">For Family</option>
-                        <option value="provider">For Provider</option>
-                        <option value="institution">For Institution</option>
-                        <option value="other">Others</option>
-                    </select>
-                    <input class="full" type="text" placeholder="Subject*" required>
-                    <textarea class="full" placeholder="Your Message*" required></textarea>
+                    <input name="name" type="text" aria-label="Your name" placeholder="Your Name*" autocomplete="name" value="{{ $contactValue('name') }}" maxlength="120" required>
+                    <input name="email" type="email" aria-label="Email address" placeholder="Email Address*" autocomplete="email" value="{{ $contactValue('email') }}" maxlength="254" required>
+                    <input name="phone" type="tel" aria-label="Phone number" placeholder="Phone Number" autocomplete="tel" value="{{ $contactValue('phone') }}" maxlength="40">
+                    <input name="organisation" type="text" aria-label="Role or organisation" placeholder="Your Role / Organisation" value="{{ $contactValue('organisation') }}" maxlength="150">
+                    <input class="full" name="subject" type="text" aria-label="Subject" placeholder="Subject*" value="{{ $contactValue('subject', request()->query('subject')) }}" maxlength="150" required>
+                    <textarea class="full" name="message" aria-label="Your message" placeholder="Your Message*" maxlength="5000" required>{{ $contactValue('message') }}</textarea>
                 </div>
                 <div class="form-actions">
                     <button class="button" type="submit">Send Message <i class="fa-solid fa-arrow-right"></i></button>
@@ -58,11 +69,11 @@
                 <h2>Other Ways to Reach Us</h2>
                 <div>
                     <i class="fa-regular fa-envelope"></i>
-                    <p><strong>Email</strong>hello@valynk.com</p>
+                    <p><strong>Email</strong><a href="mailto:{{ config('mail.contact_address') }}">{{ config('mail.contact_address') }}</a></p>
                 </div>
                 <div>
                     <i class="fa-solid fa-phone"></i>
-                    <p><strong>Phone</strong>+254 700 123 456</p>
+                    <p><strong>Phone</strong><a href="tel:+254700123456">+254 700 123 456</a></p>
                 </div>
                 <div>
                     <i class="fa-solid fa-location-dot"></i>
@@ -80,38 +91,19 @@
 
             <aside class="touch-card">
                 <h2>Get in Touch About</h2>
-                <a href="#">
-                    <i class="fa-regular fa-envelope"></i>
-                    <span>
-                        <strong>General Enquiries</strong>
-                        Questions about VALYNK
-                    </span>
-                    <i class="fa-solid fa-chevron-right"></i>
-                </a>
-                <a href="#">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>
-                        <strong>Partnerships</strong>
-                        Work with us
-                    </span>
-                    <i class="fa-solid fa-chevron-right"></i>
-                </a>
-                <a href="#">
-                    <i class="fa-solid fa-users"></i>
-                    <span>
-                        <strong>Provider Support</strong>
-                        Join or get help as a Provider
-                    </span>
-                    <i class="fa-solid fa-chevron-right"></i>
-                </a>
-                <a href="#">
-                    <i class="fa-solid fa-building-columns"></i>
-                    <span>
-                        <strong>Institution Enquiries</strong>
-                        Solutions for your organisation
-                    </span>
-                    <i class="fa-solid fa-chevron-right"></i>
-                </a>
+                @foreach ([
+                    ['envelope', 'General Enquiries', 'Questions about VALYNK'],
+                    ['handshake', 'Partnerships', 'Work with us'],
+                    ['users', 'Provider Support', 'Join or get help as a Provider'],
+                    ['building-columns', 'Institutional Enquiries', 'Solutions for your organisation'],
+                    ['camera', 'Media & Press', 'Press, media and interviews'],
+                ] as [$icon, $topic, $description])
+                    <a href="{{ route('contact', ['subject' => $topic]) }}#message-form">
+                        <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
+                        <span><strong>{{ $topic }}</strong>{{ $description }}</span>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </a>
+                @endforeach
             </aside>
         </section>
 

@@ -14,8 +14,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/institutions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
 </head>
-<body>
+<body class="marketing-page">
     @include('partials.navbar')
 
     <main id="top">
@@ -25,7 +26,7 @@
                 <h1>{{ data_get($page, 'content.heading', 'Stronger Partnerships. Better Outcomes.') }}</h1>
                 <div class="rule"></div>
                 <p class="institution-intro">{{ data_get($page, 'content.intro', 'VALYNK connects you with verified experts and providers who help you deliver high-impact support to the children, students and communities you serve.') }}</p>
-                <div class="institution-benefits">
+                <div class="institution-benefits" id="institution-benefits">
                     <article><i class="fa-solid fa-people-group"></i><h3>Trusted Network</h3><p>Access a curated network of verified Providers and specialists.</p></article>
                     <article><i class="fa-solid fa-handshake"></i><h3>Quality Assurance</h3><p>Every Provider is vetted for expertise, credibility and reliability.</p></article>
                     <article><i class="fa-solid fa-chart-line"></i><h3>Better Outcomes</h3><p>Connect your beneficiaries with the right support for measurable results.</p></article>
@@ -38,7 +39,7 @@
                 <div class="partner-card">
                     <h2>Partner With Us</h2>
                     <p>Create your Institution profile and start connecting with verified Providers who can help you achieve your mission.</p>
-                    <a class="button" href="#partner">Join as an Institution <i class="fa-solid fa-arrow-right"></i></a>
+                    <a class="button" href="{{ route('register', ['account_type' => 'Institution']) }}">Join as an Institution <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </aside>
         </section>

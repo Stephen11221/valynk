@@ -1,30 +1,91 @@
 @extends('layouts.account')
 
-@section('title', 'Provider Dashboard')
+@section('title', 'Your Provider Dashboard')
+
+@php
+    $profileStrength = (int) round(100 * collect([
+        $user->name, $user->email, $user->phone, $user->location, $profile?->service, $profile?->category,
+    ])->filter(fn ($field) => filled($field))->count() / 6);
+    $requestCount = $statusCounts->sum();
+    $approval = $profile?->status ?? 'Pending';
+    $verification = $profile?->verification ?? 'Not Verified';
+@endphp
 
 @section('content')
-@include('account.partials.status')
-@php $profile = $user->providerProfile; $approval = $profile?->status ?? 'Pending'; $verification = $profile?->verification ?? 'Not Verified'; @endphp
-<section class="rounded-2xl bg-indigo-950 p-6 text-white shadow-sm sm:p-8">
-    <p class="text-xs font-bold uppercase tracking-widest text-indigo-200">Provider account</p>
-    <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">Your Provider Dashboard</h1>
-    <p class="mt-2 max-w-2xl text-sm text-indigo-100">Welcome, {{ $user->name }}. Keep your service details current and follow your review status here.</p>
-    <div class="mt-6 flex flex-wrap gap-3">
-        <a href="{{ route('account.profile.edit') }}" class="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-300">Manage service details →</a>
-        <a href="{{ route('providers') }}" class="rounded-lg border border-indigo-300 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-900">Provider solutions</a>
+    <div class="provider-workspace provider-reference">
+        @include('account.partials.status')
+        <header class="provider-page-heading">
+            <div><h1>Provider Overview</h1><p>Welcome back, {{ $user->name }}. Here’s what’s happening with your provider account.</p></div>
+            <a class="provider-action" href="{{ route('account.profile.edit') }}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Update Profile</a>
+        </header>
+
+        <section class="provider-stat-grid" aria-label="Provider account summary">
+            @foreach ([
+                ['address-card', 'purple', 'Profile strength', $profileStrength.'%'],
+                ['link', 'blue', 'Match requests', number_format($requestCount)],
+                ['shield-halved', 'green', 'Verification', $verification],
+                ['clipboard-check', 'orange', 'Application status', $approval],
+            ] as [$icon, $tone, $label, $value])
+                <article><span class="provider-stat-icon {{ $tone }}"><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i></span><div><small>{{ $label }}</small><strong>{{ $value }}</strong></div></article>
+            @endforeach
+        </section>
+
+        <div class="provider-content-grid">
+            <div class="provider-main-column">
+                <section class="provider-panel" id="provider-match-requests">
+                    <header class="provider-panel-heading">
+                        <div><h2>Recent Opportunities</h2><p>Connection requests for your provider profile.</p></div>
+                        <a class="provider-text-link" href="{{ route('account.provider.opportunities') }}">View all →</a>
+                    </header>
+                    @forelse ($connections as $connection)
+                        <article class="provider-record">
+                            <span class="provider-request-icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+                            <div><h3>Connection request #{{ $connection->id }}</h3><small>Received {{ $connection->created_at->format('j M Y') }}</small></div>
+                            <span class="provider-status-pill {{ str($connection->status)->slug() }}">{{ $connection->status }}</span>
+                            <a class="provider-action secondary" href="{{ route('account.provider.evidence', $connection) }}">View Evidence</a>
+                        </article>
+                    @empty
+                        <div class="provider-empty-inline"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><div><strong>No match requests yet</strong><p>Requests appear here when a family chooses your provider profile.</p></div></div>
+                    @endforelse
+                </section>
+
+                <section class="provider-panel">
+                    <header class="provider-panel-heading"><div><h2>Matches Summary</h2><p>Request counts by current status.</p></div><a href="{{ route('account.provider.section', 'matches') }}">View Matches →</a></header>
+                    @forelse ($statusCounts as $label => $count)
+                        <div class="provider-report-row"><span>{{ $label }}</span><progress class="provider-meter" value="{{ $count }}" max="{{ $requestCount }}" aria-label="{{ $label }}"></progress><strong>{{ $count }}</strong></div>
+                    @empty
+                        <p>No match activity to report yet.</p>
+                    @endforelse
+                </section>
+            </div>
+
+            <aside class="provider-side-column" aria-label="Account details and verification">
+                <section class="provider-panel" id="provider-verification">
+                    <h2>Profile Verification</h2>
+                    <dl class="provider-details">
+                        <div><dt>Approval</dt><dd>{{ $approval }}</dd></div>
+                        <div><dt>Verification</dt><dd>{{ $verification }}</dd></div>
+                    </dl>
+                    <a class="provider-text-link" href="{{ route('account.provider.section', 'verification') }}">View Verification →</a>
+                </section>
+
+                <section class="provider-panel" id="provider-profile">
+                    <h2>Profile &amp; Services</h2>
+                    <dl class="provider-details">
+                        <div><dt>Service</dt><dd>{{ $profile?->service ?: 'Not set' }}</dd></div>
+                        <div><dt>Category</dt><dd>{{ $profile?->category ?: 'Not set' }}</dd></div>
+                        <div><dt>Location</dt><dd>{{ $user->location ?: 'Not set' }}</dd></div>
+                        <div><dt>Email</dt><dd>{{ $user->email }}</dd></div>
+                        <div><dt>Phone</dt><dd>{{ $user->phone ?: 'Not set' }}</dd></div>
+                    </dl>
+                    <a class="provider-text-link" href="{{ route('account.provider.section', 'profile') }}">View Provider Profile →</a>
+                </section>
+                <section class="provider-panel">
+                    <h2>Earnings Overview</h2>
+                    <p>No provider invoices on file.</p>
+                    <a class="provider-text-link" href="{{ route('account.provider.section', 'earnings') }}">View Earnings &amp; Invoices →</a>
+                </section>
+            </aside>
+        </div>
     </div>
-</section>
-<div class="mt-6 grid gap-4 sm:grid-cols-2">
-    <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-bold text-slate-500">Approval status</h2><p class="mt-2 text-xl font-extrabold text-slate-900">{{ $approval }}</p><p class="mt-2 text-xs text-slate-600">VALYNK administrators manage approval.</p></section>
-    <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="text-sm font-bold text-slate-500">Verification status</h2><p class="mt-2 text-xl font-extrabold text-slate-900">{{ $verification }}</p><p class="mt-2 text-xs text-slate-600">Your verified status appears here after review.</p></section>
-</div>
-<div class="mt-6 grid gap-6 lg:grid-cols-3">
-    <div class="lg:col-span-2">@include('account.partials.details')</div>
-    <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900">Your service profile</h2>
-        <dl class="mt-5 space-y-4"><div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Service</dt><dd class="mt-1 text-sm font-medium">{{ $profile?->service ?: 'Not added yet' }}</dd></div><div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Category</dt><dd class="mt-1 text-sm font-medium">{{ $profile?->category ?: 'Not added yet' }}</dd></div></dl>
-        @if(!$profile?->service || !$profile?->category) <p class="mt-4 text-xs text-amber-700">Add your service and category so your profile is complete.</p> @endif
-        <a href="{{ route('account.profile.edit') }}" class="mt-5 inline-block text-sm font-semibold text-indigo-700 hover:underline">Edit service profile →</a>
-    </section>
-</div>
 @endsection

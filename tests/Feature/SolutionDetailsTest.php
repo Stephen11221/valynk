@@ -76,6 +76,75 @@ class SolutionDetailsTest extends TestCase
         $this->assertDatabaseCount('site_pages', 0);
     }
 
+    public function test_provider_can_submit_a_solution_and_track_admin_publication(): void
+    {
+        $provider = User::factory()->create(['account_type' => 'Provider']);
+        $otherProvider = User::factory()->create(['account_type' => 'Provider']);
+        $payload = array_replace($this->payload(), [
+            'title' => 'Creative Writing',
+            'provider_user_id' => $otherProvider->id,
+            'is_published' => 1,
+            'cta_route' => 'admin.dashboard',
+        ]);
+
+        $this->actingAs($provider)->get(route('dashboard'))->assertSee(route('account.provider.solutions.index'));
+        $this->get(route('account.provider.solutions.index'))->assertOk()->assertSee(route('account.provider.solutions.create'));
+        $this->get(route('account.provider.solutions.create'))->assertOk()
+            ->assertSee(route('account.provider.solutions.store'))->assertDontSee('name="is_published"', false);
+        $this->post(route('account.provider.solutions.store'), $payload)
+            ->assertSessionHasNoErrors()->assertRedirect(route('account.provider.solutions.index'));
+
+        $page = SitePage::query()->where('slug', 'solutions')->firstOrFail();
+        $submitted = $page->content['solutions']['creative-writing'];
+        $this->assertSame($provider->id, $submitted['provider_user_id']);
+        $this->assertSame('get-connected', $submitted['cta_route']);
+        $this->assertFalse($submitted['is_published']);
+        $this->get(route('account.provider.solutions.index'))->assertSee('Creative Writing')->assertSee('Pending review');
+        $this->get(route('solutions'))->assertDontSee('Creative Writing');
+        $this->get(route('families'))->assertDontSee('Creative Writing');
+        $this->get(route('get-connected', ['solution' => 'creative-writing']))->assertNotFound();
+        $this->actingAs($otherProvider)->get(route('account.provider.solutions.index'))->assertDontSee('Creative Writing');
+
+        $this->signInAdmin();
+        $this->get(route('admin.solutions.index'))->assertSee('Creative Writing')->assertSee('Provider submission');
+        $this->put(route('admin.solutions.update', 'creative-writing'), [
+            ...$this->payload(), 'title' => 'Creative Writing',
+        ])->assertSessionHasNoErrors();
+        $this->get(route('solutions'))->assertSee('Creative Writing');
+        $this->actingAs($provider)->get(route('account.provider.solutions.index'))->assertSee('Creative Writing')->assertSee('Published');
+    }
+
+    public function test_guests_and_families_cannot_submit_provider_solutions(): void
+    {
+        $this->get(route('account.provider.solutions.index'))->assertRedirect(route('login'));
+        $this->post(route('account.provider.solutions.store'), $this->payload())->assertRedirect(route('login'));
+
+        $this->actingAs(User::factory()->create(['account_type' => 'Family']));
+        $this->get(route('account.provider.solutions.index'))->assertForbidden();
+        $this->get(route('account.provider.solutions.create'))->assertForbidden();
+        $this->post(route('account.provider.solutions.store'), $this->payload())->assertForbidden();
+        $this->assertDatabaseCount('site_pages', 0);
+    }
+
+    public function test_provider_can_retry_after_invalid_solution_details(): void
+    {
+        $provider = User::factory()->create(['account_type' => 'Provider']);
+        $form = route('account.provider.solutions.create');
+        $payload = array_replace($this->payload(), ['description' => '', 'areas' => 'invalid']);
+        unset($payload['is_published'], $payload['cta_label'], $payload['cta_route']);
+
+        $this->actingAs($provider)->from($form)->post(route('account.provider.solutions.store'), $payload)
+            ->assertRedirect($form)->assertSessionHasErrors(['description', 'areas']);
+        $this->assertDatabaseCount('site_pages', 0);
+        $this->get($form)->assertOk()->assertSee($payload['title']);
+
+        $validDetails = $this->payload();
+        $this->post(route('account.provider.solutions.store'), array_replace($payload, [
+            'description' => $validDetails['description'],
+            'areas' => $validDetails['areas'],
+        ]))->assertSessionHasNoErrors()->assertRedirect(route('account.provider.solutions.index'));
+    }
+
     public function test_invalid_links_and_malformed_support_areas_are_rejected_without_saving(): void
     {
         $this->signInAdmin();

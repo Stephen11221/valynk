@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Notifications\InstitutionActivity;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as BladeView;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,5 +25,23 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('manage-admin', fn (User $user): bool => (bool) $user->is_admin);
+        Gate::define('use-institution-inbox', fn (User $user): bool => ! $user->is_admin && in_array($user->account_type, ['Institution', 'Provider', 'Family'], true));
+        Gate::define('manage-institution', fn (User $user): bool => $user->account_type === 'Institution' && ! $user->is_admin);
+        View::composer([
+            'account.partials.institution-sidebar',
+            'account.partials.institution-header',
+            'account.partials.institution-records-heading',
+        ], function (BladeView $view): void {
+            $user = request()->user();
+            if (! $user?->can('manage-institution')) {
+                return;
+            }
+
+            $attributes = request()->attributes;
+            if (! $attributes->has('institutionUnreadActivity')) {
+                $attributes->set('institutionUnreadActivity', $user->unreadNotifications()->where('type', InstitutionActivity::class)->count());
+            }
+            $view->with('institutionUnreadActivity', $attributes->get('institutionUnreadActivity'));
+        });
     }
 }

@@ -34,8 +34,14 @@ class SitePageController extends Controller
 
         abort_if($page && ! $page->is_published, 404);
 
-        $solutions = $slug === 'solutions'
-            ? array_filter(($page ?? new SitePage)->solutionDetails(), fn (array $solution): bool => $solution['is_published'])
+        $solutionPage = match ($slug) {
+            'solutions' => $page ?? new SitePage,
+            'families' => SitePage::query()->firstWhere('slug', 'solutions') ?? new SitePage,
+            default => null,
+        };
+
+        $solutions = $solutionPage && $solutionPage->is_published !== false
+            ? array_filter($solutionPage->solutionDetails(), fn (array $solution): bool => $solution['is_published'])
             : [];
 
         return view(self::VIEWS[$slug], compact('page', 'solutions'));

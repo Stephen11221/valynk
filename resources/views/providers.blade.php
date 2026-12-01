@@ -14,8 +14,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/providers.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
 </head>
-<body>
+<body class="marketing-page">
     @include('partials.navbar')
 
     <main id="top">
@@ -25,7 +26,7 @@
                 <h1>{{ data_get($page, 'content.heading', 'Grow Your Impact. Expand Your Reach.') }}</h1>
                 <div class="rule"></div>
                 <p class="provider-intro">{{ data_get($page, 'content.intro', 'VALYNK connects you with the right people and organisations that need your expertise. Join a trusted network of verified Providers and grow your impact.') }}</p>
-                <div class="provider-benefits">
+                <div class="provider-benefits" id="provider-benefits">
                     <article><i class="fa-solid fa-people-group"></i><h3>Increase Visibility</h3><p>Get discovered by Institutions and individuals looking for your services.</p></article>
                     <article><i class="fa-solid fa-handshake"></i><h3>Quality Connections</h3><p>We match you with the right opportunities based on verified evidence.</p></article>
                     <article><i class="fa-solid fa-chart-line"></i><h3>Grow Your Impact</h3><p>Help more people and organisations achieve measurable outcomes.</p></article>
@@ -38,7 +39,7 @@
                 <div class="join-card">
                     <h2>Ready to Join?</h2>
                     <p>Create your Provider profile and start connecting with opportunities that match your expertise.</p>
-                    <a class="button" href="#join">Join as a Provider <i class="fa-solid fa-arrow-right"></i></a>
+                    <a class="button" href="{{ route('register', ['account_type' => 'Provider']) }}">Join as a Provider <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </aside>
         </section>

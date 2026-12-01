@@ -38,4 +38,22 @@ class SitePageTest extends TestCase
             ->assertOk()
             ->assertSee("We're Here to Help.");
     }
+
+    public function test_family_solution_links_respect_the_catalogue_publication_status(): void
+    {
+        SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions',
+            'content' => [
+                'solutions' => [
+                    'wellbeing' => array_replace(config('solutions.wellbeing'), ['is_published' => false]),
+                ],
+            ],
+            'is_published' => true,
+        ]);
+
+        $this->get(route('families'))
+            ->assertSee(route('solutions').'#solution-card-academic-learning')
+            ->assertDontSee(route('solutions').'#solution-card-wellbeing');
+    }
 }

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'contact_address' => env('CONTACT_EMAIL', 'hello@valynk.com'),
 
     /*
     |--------------------------------------------------------------------------

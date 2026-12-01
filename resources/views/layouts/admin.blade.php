@@ -22,16 +22,16 @@
             color: #0F172A;
         }
         .admin-sidebar {
-            background: linear-gradient(180deg, #071b22 0%, #0d1d2e 100%);
+            background: linear-gradient(180deg, #050923 0%, #080d2e 100%);
             border-right: 1px solid rgba(148, 163, 184, 0.12);
             box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.02);
         }
         .sidebar-item-active {
-            background: linear-gradient(90deg, rgba(59, 130, 246, 0.28) 0%, rgba(99, 102, 241, 0.22) 100%);
+            background: linear-gradient(90deg, #3510c7 0%, #4b18e6 100%);
             color: #FFFFFF !important;
             font-weight: 700;
-            border: 1px solid rgba(96, 165, 250, 0.28);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 20px rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 20px rgba(79, 34, 214, 0.24);
         }
         .sidebar-item-hover {
             color: rgba(226, 232, 240, 0.92);
@@ -112,6 +112,18 @@
                             <span>Matches</span>
                         </a>
 
+                        <a href="{{ route('admin.transactions') }}"
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.transactions') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
+                            <i class="fa-solid fa-arrow-right-arrow-left w-4 text-center text-sm"></i>
+                            <span>Transactions</span>
+                        </a>
+
+                        <a href="{{ route('admin.payments') }}"
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.payments') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
+                            <i class="fa-regular fa-credit-card w-4 text-center text-sm"></i>
+                            <span>Payments</span>
+                        </a>
+
                         <a href="{{ route('admin.solutions.index') }}"
                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.solutions.*') || (request()->routeIs('admin.pages.*') && request()->route('slug') === 'solutions') || (request()->routeIs('admin.content.*') && request()->route('sitePage')?->slug === 'solutions') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-solid fa-layer-group w-4 text-center text-sm" aria-hidden="true"></i>
@@ -159,12 +171,8 @@
                             <span>Communications</span>
                         </a>
 
-                        <a href="{{ route('admin.chat.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.chat.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-headset w-4 text-center text-sm" aria-hidden="true"></i><span>Support Chat</span>
-                        </a>
-
-                        <a href="{{ route('admin.settings') }}#disputes"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all sidebar-item-hover text-slate-400">
+                        <a href="{{ route('admin.chat.index') }}"
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.chat.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-solid fa-circle-question w-4 text-center text-sm"></i>
                             <span>Disputes & Support</span>
                         </a>

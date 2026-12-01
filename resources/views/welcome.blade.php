@@ -13,8 +13,9 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
 </head>
-<body>
+<body class="marketing-page">
     @include('partials.navbar')
 
     <main id="top">
@@ -23,17 +24,21 @@
                 <div class="hero-copy">
                     <p class="eyebrow">{{ data_get($page, 'content.eyebrow', 'Evidence-backed matching that delivers') }}</p>
                     <h1>
-                        {!! nl2br(e(data_get($page, 'content.heading', "The Right Connection.\nMeasurable Impact."))) !!}
+                        @if (data_get($page, 'content.heading', "The Right Connection.\nMeasurable Impact.") === "The Right Connection.\nMeasurable Impact.")
+                            The Right Connection.<br>Measurable <span class="accent">Impact.</span>
+                        @else
+                            {!! nl2br(e(data_get($page, 'content.heading'))) !!}
+                        @endif
                     </h1>
                     <div class="rule"></div>
                     <p>
                         {{ data_get($page, 'content.intro', 'VALYNK connects people and organisations to the right expertise and opportunities through evidence-based matching, so every connection creates meaningful outcomes.') }}
                     </p>
                     <div class="hero-buttons">
-                        <a class="button" href="#get-started">
+                        <a class="button" href="{{ route('get-connected') }}">
                             Find a Match&nbsp; <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a class="button outline" href="#institutions">
+                        <a class="button outline" href="{{ route('institutions') }}">
                             <i class="fa-solid fa-building-columns"></i> &nbsp; For Institutions
                         </a>
                     </div>
@@ -140,60 +145,24 @@
         </section>
 
         <section class="shell process" id="how-it-works">
-            <div>
+            <div class="process-intro">
                 <p class="section-label">How it works</p>
-                <h2>Our 6-Step<br>Matching Process</h2>
+                <h2><a href="{{ route('how-it-works') }}">Simple. Smart. Seamless.</a></h2>
             </div>
 
-            <div class="steps">
-                <div class="step">
-                    <div class="home-step-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="step-number">1</span></div>
-                    <div>
-                        <strong>Tell Us Your Need</strong>
-                        <p>Share your requirements in a few simple steps.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="home-step-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="step-number">2</span></div>
-                    <div>
-                        <strong>We Search &amp; Match</strong>
-                        <p>We search our verified network for the best fit.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="home-step-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span class="step-number">3</span></div>
-                    <div>
-                        <strong>Review Matches</strong>
-                        <p>Compare curated matches with confidence.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="home-step-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span class="step-number">4</span></div>
-                    <div>
-                        <strong>Connect &amp; Engage</strong>
-                        <p>Start with your chosen expert or organisation.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="home-step-icon"><i class="fa-regular fa-comments" aria-hidden="true"></i><span class="step-number">5</span></div>
-                    <div>
-                        <strong>Receive Support</strong>
-                        <p>Get the right support when it matters most.</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="home-step-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span class="step-number">6</span></div>
-                    <div>
-                        <strong>Achieve Outcomes</strong>
-                        <p>Measure progress and create lasting change.</p>
-                    </div>
-                </div>
-            </div>
+            <ol class="steps">
+                @foreach ([
+                    ['clipboard-list', 'Tell Us Your Need', 'Share your requirements in a few simple steps.'],
+                    ['chart-pie', 'We Match', 'Our system matches you with the most suitable options.'],
+                    ['clipboard-check', 'Review & Connect', 'Review match evidence and connect with confidence.'],
+                    ['chart-line', 'Deliver Impact', 'Build the partnership and achieve your goals.'],
+                ] as [$icon, $title, $description])
+                    <li class="step">
+                        <div class="home-step-icon"><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><span class="step-number">{{ $loop->iteration }}</span></div>
+                        <div><strong>{{ $title }}</strong><p>{{ $description }}</p></div>
+                    </li>
+                @endforeach
+            </ol>
         </section>
 
         <section class="shell solutions" id="solutions">
@@ -211,28 +180,28 @@
                     <div class="solution-icon"><i class="fa-solid fa-user-tie"></i></div>
                     <h3>For Providers</h3>
                     <p>Grow your practice and reach more people looking for your expertise.</p>
-                    <a href="#get-started">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('providers') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution" id="institutions">
                     <div class="solution-icon"><i class="fa-solid fa-building-columns"></i></div>
                     <h3>For Institutions</h3>
                     <p>Connect with verified providers and partners that align with your goals.</p>
-                    <a href="#get-started">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('institutions') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution">
                     <div class="solution-icon"><i class="fa-solid fa-briefcase"></i></div>
                     <h3>Corporate Solutions</h3>
                     <p>Custom programs and partnerships to drive performance and outcomes.</p>
-                    <a href="#get-started">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('contact') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
 
                 <article class="solution">
                     <div class="solution-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
                     <h3>Community Impact</h3>
                     <p>Collaborate for social impact and measurable change in communities.</p>
-                    <a href="#get-started">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('contact') }}">Explore <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
             </div>
         </section>

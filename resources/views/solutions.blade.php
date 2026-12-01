@@ -49,7 +49,7 @@
                     <header class="solutions-heading"><h2 id="our-solutions-title">Our Solutions</h2><p>Explore each solution area to find the right support for your child. Each solution brings together trusted providers and proven programmes to help them develop, perform and thrive.</p></header>
                     <div class="solutions-grid">
                         @foreach ($solutions as $key => $details)
-                            <article class="solution-card tone-{{ $details['tone'] }}">
+                            <article id="solution-card-{{ $key }}" class="solution-card tone-{{ $details['tone'] }}">
                                 @if($details['display_image_url'])
                                     <img class="solution-photo solution-custom-photo" src="{{ $details['display_image_url'] }}" alt="" loading="lazy" referrerpolicy="no-referrer">
                                 @else

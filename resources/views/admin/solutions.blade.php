@@ -19,7 +19,7 @@
         <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
             @include('admin.solution-image', ['details' => $details])
             <div class="flex flex-1 flex-col gap-3 p-4">
-                <p class="text-xs font-semibold text-indigo-700">{{ $details['is_published'] ? 'Published' : 'Draft' }} · {{ count($details['areas']) }} support areas</p>
+                <p class="text-xs font-semibold text-indigo-700">{{ $details['is_published'] ? 'Published' : 'Draft' }} · {{ count($details['areas']) }} support areas @if (!empty($details['provider_user_id'])) · Provider submission @endif</p>
                 <h3 class="font-bold text-slate-900">{{ $details['title'] }}</h3>
                 <p class="text-sm text-slate-500">{{ \Illuminate\Support\Str::limit($details['description'], 150) }}</p>
                 <a href="{{ route('admin.solutions.edit', $key) }}" class="mt-auto rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-semibold text-white">Edit solution<span class="sr-only">: {{ $details['title'] }}</span></a>

@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Account;
 use App\Http\Controllers\Controller;
 use App\Models\SupportMessage;
 use App\Models\User;
+use App\Notifications\InstitutionActivity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class SupportChatController extends Controller
@@ -62,10 +64,18 @@ class SupportChatController extends Controller
     private function saveMessage(Request $request, User $user): JsonResponse
     {
         $data = $request->validate(['body' => ['required', 'string', 'max:2000']]);
-        $message = $user->supportMessages()->create([
-            'sender_id' => $request->user()->id,
-            'body' => $data['body'],
-        ]);
+        $message = DB::transaction(function () use ($request, $user, $data): SupportMessage {
+            $message = $user->supportMessages()->create([
+                'sender_id' => $request->user()->id,
+                'body' => $data['body'],
+            ]);
+            if ($request->user()->is_admin) {
+                InstitutionActivity::record($user, 'message', 'VALYNK Support replied', 'A new support reply is available in Messages.',
+                    route('account.institution.messages.index', ['thread' => 'support']));
+            }
+
+            return $message;
+        });
 
         return response()->json(['id' => $message->id], 201);
     }

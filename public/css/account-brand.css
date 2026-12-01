@@ -1,0 +1,93 @@
+.account-brand {
+    --account-brand-teal: #00141b;
+    --account-brand-orange: #f58a07;
+    --account-brand-text: #f5f8fa;
+    --account-brand-muted: #d8e5e9;
+    --account-brand-border: #26444e;
+}
+
+.account-brand :is(.account-brand-header, .provider-topbar, .account-footer) {
+    background: var(--account-brand-teal);
+    color: var(--account-brand-text);
+    border-color: var(--account-brand-border);
+}
+
+.account-brand :is(.account-brand-header, .provider-topbar) a {
+    color: inherit;
+}
+
+.account-brand :is(.account-brand-header, .provider-topbar, .account-footer) a:hover,
+.account-brand .account-brand-header a[aria-current='page'] {
+    color: var(--account-brand-orange);
+}
+
+.account-brand .account-brand-header nav button,
+.account-brand .provider-topbar-action .provider-header-avatar {
+    background: var(--account-brand-orange);
+    border-color: var(--account-brand-orange);
+    color: var(--account-brand-teal);
+}
+
+.account-brand .account-brand-header nav button:hover {
+    background: #ffac42;
+}
+
+.account-brand :is(.account-brand-header, .provider-topbar, .account-footer) :is(a, button):focus-visible {
+    outline: 2px solid var(--account-brand-orange);
+    outline-offset: 4px;
+}
+
+.account-brand > .account-footer {
+    padding: 24px clamp(16px, 3vw, 44px) 16px;
+}
+
+.account-brand .account-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(155px, 1.4fr) repeat(7, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.account-brand .account-footer-brand img {
+    width: 150px;
+    max-width: 100%;
+}
+
+.account-brand .account-footer p,
+.account-brand .account-footer a,
+.account-brand .account-footer-bottom {
+    color: var(--account-brand-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.account-brand .account-footer p { margin-top: 10px; }
+.account-brand .account-footer a { display: block; margin-bottom: 6px; }
+.account-brand .account-footer h2 {
+    margin-bottom: 8px;
+    color: var(--account-brand-orange);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.account-brand .account-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 18px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--account-brand-border);
+}
+
+@media (min-width: 781px) {
+    .account-brand.provider-dashboard > .account-footer { margin-left: var(--pro-sidebar-width); }
+}
+
+@media (max-width: 1250px) {
+    .account-brand .account-footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+    .account-brand .account-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .account-brand .account-footer-brand { grid-column: 1 / -1; }
+}

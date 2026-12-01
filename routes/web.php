@@ -2,6 +2,17 @@
 
 use App\Http\Controllers\Account\DashboardController as AccountDashboardController;
 use App\Http\Controllers\Account\FamilyDocumentController;
+use App\Http\Controllers\Account\InstitutionAppointmentController;
+use App\Http\Controllers\Account\InstitutionDocumentController;
+use App\Http\Controllers\Account\InstitutionEngagementController;
+use App\Http\Controllers\Account\InstitutionInboxController;
+use App\Http\Controllers\Account\InstitutionNotificationController;
+use App\Http\Controllers\Account\InstitutionProgramController;
+use App\Http\Controllers\Account\InstitutionReferralController;
+use App\Http\Controllers\Account\InstitutionReportController;
+use App\Http\Controllers\Account\InstitutionSettingsController;
+use App\Http\Controllers\Account\InstitutionStudentController;
+use App\Http\Controllers\Account\ProviderPortalController;
 use App\Http\Controllers\Account\SupportChatController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProviderController;
@@ -9,6 +20,7 @@ use App\Http\Controllers\Admin\SitePageAdminController;
 use App\Http\Controllers\Admin\SolutionController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SitePageController;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -30,6 +42,7 @@ Route::get('/institutions', [SitePageController::class, 'show'])->defaults('slug
 Route::get('/pricing', [SitePageController::class, 'show'])->defaults('slug', 'pricing')->name('pricing');
 
 Route::get('/contact', [SitePageController::class, 'show'])->defaults('slug', 'contact')->name('contact');
+Route::post('/contact', ContactController::class)->middleware('throttle:5,1')->name('contact.send');
 
 Route::get('/solutions', [SitePageController::class, 'show'])->defaults('slug', 'solutions')->name('solutions');
 
@@ -41,7 +54,57 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [AccountDashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/support-chat', [SupportChatController::class, 'index'])->name('account.chat.index');
     Route::post('/dashboard/support-chat', [SupportChatController::class, 'store'])->middleware('throttle:30,1')->name('account.chat.store');
+    Route::prefix('dashboard/provider')->name('account.provider.')->group(function (): void {
+        Route::get('/opportunities', [ProviderPortalController::class, 'section'])->defaults('section', 'opportunities')->name('opportunities');
+        Route::get('/solutions', [ProviderPortalController::class, 'solutions'])->name('solutions.index');
+        Route::get('/solutions/create', [ProviderPortalController::class, 'createSolution'])->name('solutions.create');
+        Route::post('/solutions', [ProviderPortalController::class, 'storeSolution'])->middleware('throttle:10,1')->name('solutions.store');
+        Route::get('/{section}', [ProviderPortalController::class, 'section'])
+            ->where('section', 'verification|profile|matches|engagements|appointments|messages|earnings|documents|notifications|settings|reports')->name('section');
+        Route::get('/matches/{connection}/evidence', [ProviderPortalController::class, 'evidence'])->whereNumber('connection')->name('evidence');
+        Route::get('/matches/{connection}/evidence/download', [ProviderPortalController::class, 'downloadEvidence'])->whereNumber('connection')->name('evidence.download');
+        Route::post('/documents', [ProviderPortalController::class, 'storeDocument'])->middleware('throttle:10,1')->name('documents.store');
+        Route::get('/documents/{document}/download', [ProviderPortalController::class, 'downloadDocument'])->whereNumber('document')->name('documents.download');
+    });
     Route::get('/dashboard/profile', [AccountDashboardController::class, 'edit'])->name('account.profile.edit');
+    Route::prefix('dashboard/institution')->name('account.institution.')->middleware('can:manage-institution')->where(['student' => '[0-9]+', 'referral' => '[0-9]+', 'program' => '[0-9]+', 'engagement' => '[0-9]+', 'appointment' => '[0-9]+', 'document' => '[0-9]+'])->group(function (): void {
+        Route::get('engagements/report', [InstitutionEngagementController::class, 'report'])->name('engagements.report');
+        Route::resource('engagements', InstitutionEngagementController::class)->except(['show', 'destroy']);
+        Route::get('reports', [InstitutionReportController::class, 'index'])->name('reports.index');
+        Route::get('reports/export', [InstitutionReportController::class, 'export'])->name('reports.export');
+        Route::resource('appointments', InstitutionAppointmentController::class)->except(['show', 'destroy']);
+        Route::get('messages', [InstitutionInboxController::class, 'index'])->name('messages.index');
+        Route::get('messages/create', [InstitutionInboxController::class, 'create'])->name('messages.create');
+        Route::post('messages', [InstitutionInboxController::class, 'start'])->middleware('throttle:15,1')->name('messages.start');
+        Route::post('messages/support', [InstitutionInboxController::class, 'support'])->middleware('throttle:30,1')->name('messages.support');
+        Route::patch('messages/{conversation}', [InstitutionInboxController::class, 'preferences'])->whereNumber('conversation')->name('messages.preferences');
+        Route::get('documents/folders', [InstitutionDocumentController::class, 'folders'])->name('documents.folders');
+        Route::post('documents/folders', [InstitutionDocumentController::class, 'storeFolder'])->name('documents.folders.store');
+        Route::get('documents/{document}/download', [InstitutionDocumentController::class, 'download'])->name('documents.download');
+        Route::post('documents/{document}/share', [InstitutionDocumentController::class, 'share'])->middleware('throttle:10,1')->name('documents.share');
+        Route::resource('documents', InstitutionDocumentController::class)->except('show');
+        Route::get('notifications', [InstitutionNotificationController::class, 'index'])->name('notifications.index');
+        Route::get('notifications/settings', [InstitutionNotificationController::class, 'settings'])->name('notifications.settings');
+        Route::put('notifications/settings', [InstitutionNotificationController::class, 'updateSettings'])->name('notifications.settings.update');
+        Route::post('notifications/read-all', [InstitutionNotificationController::class, 'markAll'])->name('notifications.read-all');
+        Route::post('notifications/{notification}/open', [InstitutionNotificationController::class, 'open'])->whereUuid('notification')->name('notifications.open');
+        Route::patch('notifications/{notification}', [InstitutionNotificationController::class, 'update'])->whereUuid('notification')->name('notifications.update');
+        Route::get('settings', [InstitutionSettingsController::class, 'index'])->name('settings.index');
+        Route::put('settings/organization', [InstitutionSettingsController::class, 'organization'])->name('settings.organization');
+        Route::put('settings/appearance', [InstitutionSettingsController::class, 'appearance'])->name('settings.appearance');
+        Route::put('settings/password', [InstitutionSettingsController::class, 'password'])->middleware('throttle:6,1')->name('settings.password');
+        Route::delete('settings/sessions', [InstitutionSettingsController::class, 'revokeOtherSessions'])->middleware('throttle:6,1')->name('settings.sessions.others');
+        Route::delete('settings/sessions/{handle}', [InstitutionSettingsController::class, 'revokeSession'])->where('handle', '[a-f0-9]{64}')->middleware('throttle:6,1')->name('settings.sessions.revoke');
+        Route::resource('programs', InstitutionProgramController::class)->except(['show', 'destroy']);
+        Route::resource('students', InstitutionStudentController::class)->except(['show', 'destroy']);
+        Route::resource('referrals', InstitutionReferralController::class)->except(['show', 'destroy']);
+    });
+    Route::prefix('dashboard/inbox')->name('account.inbox.')->middleware('can:use-institution-inbox')->group(function (): void {
+        Route::get('/', [InstitutionInboxController::class, 'index'])->name('index');
+        Route::post('/{conversation}/messages', [InstitutionInboxController::class, 'send'])->whereNumber('conversation')->middleware('throttle:30,1')->name('send');
+        Route::get('/{conversation}/files/{message}', [InstitutionInboxController::class, 'download'])->whereNumber(['conversation', 'message'])->name('download');
+    });
+    Route::get('/dashboard/institution/{section}', [AccountDashboardController::class, 'institutionSection'])->where('section', 'payments')->name('account.institution.section');
     Route::get('/dashboard/{page}', [AccountDashboardController::class, 'section'])->where('page', 'assessments|payments|progress|settings|help')->name('account.section');
     Route::put('/dashboard/profile', [AccountDashboardController::class, 'update'])->name('account.profile.update');
     Route::get('/dashboard/family/documents', [FamilyDocumentController::class, 'index'])->name('account.family.documents');

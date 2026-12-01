@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}"><link rel="stylesheet" href="{{ asset('css/pricing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
 </head>
-<body>
+<body class="marketing-page">
 @include('partials.navbar')
 <main id="top">
 
@@ -37,7 +38,7 @@
                             <li>Personalised support</li>
                             <li>Secure &amp; confidential</li>
                         </ul>
-                        <a class="price-button" href="#">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="price-button" href="{{ route('register', ['account_type' => 'Individual']) }}">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                     <article>
                         <div class="price-title">
@@ -55,7 +56,7 @@
                             <li>Progress tracking</li>
                             <li>Priority support</li>
                         </ul>
-                        <a class="price-button" href="#">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="price-button" href="{{ route('register', ['account_type' => 'Family']) }}">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                     <article>
                         <div class="price-title">
@@ -73,7 +74,7 @@
                             <li>Match notifications</li>
                             <li>Analytics dashboard</li>
                         </ul>
-                        <a class="price-button featured" href="#">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="price-button featured" href="{{ route('register', ['account_type' => 'Provider']) }}">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                     <article>
                         <div class="price-title">
@@ -91,10 +92,22 @@
                             <li>Priority onboarding</li>
                             <li>Dedicated support</li>
                         </ul>
-                        <a class="price-button" href="#">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="price-button" href="{{ route('register', ['account_type' => 'Institution']) }}">Choose Plan <i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                 </div>
+                <p class="pricing-currency-note">Prices are in Kenyan Shillings (KES).</p>
             </div>
+            <aside class="pricing-aside">
+                <div class="pricing-photo" role="img" aria-label="VALYNK members planning together around a laptop"></div>
+                <section class="custom-plan-card">
+                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                    <div>
+                        <h2>Need a Custom Plan?</h2>
+                        <p>We offer tailored solutions for organisations and large teams.</p>
+                        <a class="button" href="{{ route('contact', ['subject' => 'Custom plan enquiry']) }}">Contact Sales <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </section>
+            </aside>
         </section>
 
         <section class="pricing-assurances container-fluid">
