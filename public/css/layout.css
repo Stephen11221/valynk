@@ -447,10 +447,6 @@ footer .copyright { font-size: 10px; line-height: 1.5; gap: 16px; flex-wrap: wra
     color: #ff9e2c;
 }
 
-.site-header .mobile-nav-action {
-    display: none;
-}
-
 .site-search summary {
     display: grid;
     place-items: center;
@@ -558,7 +554,7 @@ footer .copyright { font-size: 10px; line-height: 1.5; gap: 16px; flex-wrap: wra
 }
 
 @media (max-width: 620px) {
-    .site-header .links .mobile-nav-action { display: block; }
+    .site-header .actions .guest-login { display: inline-flex; align-items: center; }
     .site-header .actions { gap: 8px; }
     .public-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

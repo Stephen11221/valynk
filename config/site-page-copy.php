@@ -126,6 +126,7 @@ return [
         ],
         'solutions' => [
             'solutions' => 'Solutions',
+            'featured' => 'Featured Solutions',
             'for_families' => 'For Families',
             'for_families_description' => 'Find trusted specialists, support services and opportunities for your family\'s growth.',
             'explore' => 'Explore',

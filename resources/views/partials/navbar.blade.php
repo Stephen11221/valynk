@@ -30,9 +30,6 @@
             @foreach ($pageLinks as $name => $link)
                 <a href="{{ $link['url'] }}" @class(['active' => request()->routeIs($name)]) @if (request()->routeIs($name)) aria-current="page" @endif>{{ $link['label'] }}</a>
             @endforeach
-            @guest
-                <a class="mobile-nav-action" href="{{ route('register') }}">Create Account</a>
-            @endguest
         </div>
 
         <div class="actions">
@@ -53,7 +50,7 @@
                 <a class="login" href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard') }}">{{ $navigation['dashboard'] }}</a>
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="button" type="submit">{{ $navigation['log_out'] }}</button></form>
             @else
-                <a class="button" href="{{ route('register') }}">Create Account <span aria-hidden="true">→</span></a>
+                <a class="button guest-login" href="{{ route('login') }}">{{ $navigation['login'] }}</a>
             @endauth
             <label class="menu" for="nav-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
         </div>

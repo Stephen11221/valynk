@@ -143,7 +143,7 @@
         @if ($solutions || auth()->user()?->can('manage-admin'))
             <section class="home-featured" id="featured-solutions" aria-labelledby="featured-solutions-title">
                 <header>
-                    <h2 id="featured-solutions-title">Featured Solutions</h2>
+                    <h2 id="featured-solutions-title">{{ $copy['solutions']['featured'] }}</h2>
                     @can('manage-admin')
                         <a class="button" href="{{ route('admin.solutions.create', ['show_on_homepage' => 1]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create a solution</a>
                     @endcan
@@ -158,7 +158,7 @@
                                 <div class="home-featured-copy">
                                     <h3>{{ $details['title'] }}</h3>
                                     <p>{{ $details['description'] }}</p>
-                                    <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="Explore {{ $details['title'] }}">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                    <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="{{ $copy['solutions']['explore'] }} {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                         @endforeach
