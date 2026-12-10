@@ -36,7 +36,7 @@
 
     <div class="home-support-footer">
         <p><i class="fa-solid fa-{{ $summaryIcon }}" aria-hidden="true"></i>{{ $panel['summary'] }}</p>
-        <a class="home-support-action" href="{{ $actionUrl }}" @if($panelId === 'child-development') data-development-intro @endif>
+        <a class="home-support-action" href="{{ $actionUrl }}" @if($showAssessmentIntro ?? false) data-development-intro @endif>
             {{ $panel['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
     </div>

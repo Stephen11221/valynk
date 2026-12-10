@@ -46,32 +46,35 @@
                 'panelId' => 'child-development',
                 'questionIcon' => 'circle-xmark',
                 'summaryIcon' => 'bullseye',
-                'actionUrl' => route('development.landing'),
+                'actionUrl' => auth()->check() ? route('development.landing') : route('development.register', ['flow' => 'development']),
+                'showAssessmentIntro' => auth()->check(),
             ])
             @include('partials.home-support', [
                 'panel' => $copy['adult_support'],
                 'panelId' => 'parent-adult-support',
                 'questionIcon' => 'circle-question',
                 'summaryIcon' => 'seedling',
-                'actionUrl' => route('contact'),
+                'actionUrl' => auth()->check() ? route('contact') : route('register', ['account_type' => 'Individual']),
             ])
         </div>
 
-        <dialog class="home-development-dialog" id="development-intro" aria-labelledby="development-intro-title">
-            <div class="home-development-preview">
-                <img src="{{ asset($copy['child_support']['image_path']) }}" alt="{{ $copy['child_support']['image_description'] }}" loading="lazy">
-                <div>
-                    <form method="dialog"><button class="home-dialog-close" aria-label="Close assessment introduction">&times;</button></form>
-                    <p class="eyebrow">Child Development Support</p>
-                    <h2 id="development-intro-title">{{ $copy['child_support']['heading'] }} <span>{{ $copy['child_support']['heading_accent'] }}</span></h2>
-                    <p>The free 12-question assessment helps you identify strengths, choose development priorities and review practical next steps.</p>
-                    <div class="home-dialog-actions">
-                        <a class="home-support-action" href="{{ route('development.access') }}">Start My Child’s Free Assessment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        <a href="{{ route('development.landing') }}">Learn About Child Development</a>
+        @auth
+            <dialog class="home-development-dialog" id="development-intro" aria-labelledby="development-intro-title">
+                <div class="home-development-preview">
+                    <img src="{{ asset($copy['child_support']['image_path']) }}" alt="{{ $copy['child_support']['image_description'] }}" loading="lazy">
+                    <div>
+                        <form method="dialog"><button class="home-dialog-close" aria-label="Close assessment introduction">&times;</button></form>
+                        <p class="eyebrow">Child Development Support</p>
+                        <h2 id="development-intro-title">{{ $copy['child_support']['heading'] }} <span>{{ $copy['child_support']['heading_accent'] }}</span></h2>
+                        <p>The free 12-question assessment helps you identify strengths, choose development priorities and review practical next steps.</p>
+                        <div class="home-dialog-actions">
+                            <a class="home-support-action" href="{{ route('development.access') }}">Start My Child’s Free Assessment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="{{ route('development.landing') }}">Learn About Child Development</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </dialog>
+            </dialog>
+        @endauth
 
         <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
             <h2 id="home-category-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{ $copy['child_categories']['heading'] }}</h2>

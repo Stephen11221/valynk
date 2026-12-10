@@ -14,7 +14,10 @@ class DevelopmentAssessmentSectionsTest extends TestCase
 
     public function test_a_parent_can_continue_from_account_access_through_report_and_programme_enquiry(): void
     {
-        $this->get(route('home'))->assertSee(route('development.access'))->assertSee('Start My Child’s Free Assessment');
+        $this->get(route('home'))
+            ->assertSee('class="home-support-action" href="'.route('development.register', ['flow' => 'development']).'"', false)
+            ->assertSee('class="home-support-action" href="'.route('register', ['account_type' => 'Individual']).'"', false)
+            ->assertDontSee('data-development-intro');
         $this->get(route('development.access'))->assertSee(route('development.login'))->assertSee(route('development.register', ['flow' => 'development']));
         $this->get(route('development.register', ['flow' => 'development']))->assertSee('Create Your VALYNK Account');
         $this->post(route('development.register.store'), [
@@ -62,6 +65,15 @@ class DevelopmentAssessmentSectionsTest extends TestCase
         $this->get(route('development.home'))->assertSee('Programme enquiry saved');
         $this->get(route('account.section', 'reports'))->assertSee(route('development.report.plan', $assessment));
         $this->get(route('development.home', ['view' => 'programmes']))->assertSee(route('development.enquiry', [$assessment, 'confirmation']));
+    }
+
+    public function test_signed_in_users_keep_their_homepage_support_links(): void
+    {
+        $response = $this->actingAs(User::factory()->create())->get(route('home'));
+
+        $response->assertSee(route('development.access'))->assertSee('data-development-intro')
+            ->assertSee('class="home-support-action" href="'.route('contact').'"', false)
+            ->assertDontSee(route('development.register', ['flow' => 'development']));
     }
 
     public function test_drafts_restore_answers_and_cannot_skip_required_sections_or_use_the_legacy_submission(): void
