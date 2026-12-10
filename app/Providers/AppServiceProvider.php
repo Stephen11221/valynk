@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\SitePage;
 use App\Models\User;
 use App\Notifications\InstitutionActivity;
 use App\Notifications\ProviderActivity;
@@ -29,6 +30,20 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('use-institution-inbox', fn (User $user): bool => ! $user->is_admin && in_array($user->account_type, ['Institution', 'Provider', 'Family'], true));
         Gate::define('manage-institution', fn (User $user): bool => $user->account_type === 'Institution' && ! $user->is_admin);
         Gate::define('manage-provider', fn (User $user): bool => $user->account_type === 'Provider' && ! $user->is_admin);
+        View::composer('components.valynk-logo', function (BladeView $view): void {
+            if (filled($view->getData()['path'] ?? null)) {
+                return;
+            }
+
+            $attributes = request()->attributes;
+            if (! $attributes->has('valynkLogoPath')) {
+                $home = SitePage::query()->firstWhere('slug', 'home');
+                $attributes->set('valynkLogoPath', data_get($home?->content, 'copy.navigation.marketing_logo_path')
+                    ?: config('site-page-copy.home.navigation.marketing_logo_path', 'images/valynk-marketing-logo.webp'));
+            }
+
+            $view->with('path', $attributes->get('valynkLogoPath'));
+        });
         View::composer('account.partials.provider-header', function (BladeView $view): void {
             $user = request()->user();
             $view->with('providerUnreadCount', $user?->can('manage-provider')

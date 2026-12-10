@@ -19,9 +19,12 @@ class SolutionController extends Controller
         return view('admin.solutions', compact('solutions', 'solutionPage'));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('admin.solution-edit', ['solution' => null, 'details' => []]);
+        return view('admin.solution-edit', [
+            'solution' => null,
+            'details' => ['show_on_homepage' => $request->boolean('show_on_homepage')],
+        ]);
     }
 
     public function edit(string $solution): View

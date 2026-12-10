@@ -18,6 +18,42 @@ return [
         'goals' => ['bullseye', 'person-rays', 'chart-column', 'lightbulb', 'user-group', 'heart', 'star', 'ellipsis'],
     ],
     'report_subscriptions' => ['monthly' => ['name' => 'Monthly Access', 'fee' => 1500, 'period' => 'per month', 'days' => 30], 'three-month' => ['name' => '3-Month Access', 'fee' => 3500, 'period' => 'for 3 months', 'days' => 90]],
+    'development_packages' => [
+        'child-access' => ['name' => 'Individual Access', 'fee' => 200, 'profiles' => 1],
+        'family-duo' => ['name' => 'Family Duo', 'fee' => 350, 'profiles' => 2],
+        'family-plus' => ['name' => 'Family Plus', 'fee' => 450, 'profiles' => 3],
+    ],
+    'assessment_sections' => [
+        1 => ['title' => 'Mindset, Self-Belief & Emotional Resilience', 'questions' => [
+            'growth' => 'My child believes they can improve when they put in effort.',
+            'resilience' => 'My child recovers when things do not go as expected.',
+            'confidence' => 'My child is willing to try new and challenging tasks.',
+            'outlook' => 'My child generally has a positive view of themselves and their future.',
+        ]],
+        2 => ['title' => 'Behaviour, Self-Regulation & Personal Responsibility', 'questions' => [
+            'initiative' => 'My child starts tasks and responsibilities without repeated reminders.',
+            'distractions' => 'My child manages distractions such as games or screens when they need to focus.',
+            'self_regulation' => 'My child responds constructively when something does not go as planned.',
+            'responsibility' => 'My child takes responsibility for their choices and actions.',
+        ]],
+        3 => ['title' => 'Focus, Learning Habits & Performance', 'questions' => [
+            'focus' => 'My child stays focused on important tasks such as schoolwork or projects.',
+            'routines' => 'My child follows consistent study and learning routines.',
+            'strategies' => 'My child uses strategies such as planning, notes, revision or practice.',
+            'performance' => 'My child generally meets expectations on schoolwork, projects or assignments.',
+        ]],
+    ],
+    'assessment_ratings' => ['always' => 'Almost always', 'often' => 'Often', 'sometimes' => 'Sometimes', 'rarely' => 'Rarely', 'never' => 'Almost never', 'unobserved' => 'Not observed / unsure'],
+    'assessment_priorities' => [
+        'focus' => ['Focus and concentration', 'Choose one task, remove distractions and try a short focus interval. Increase the interval when it feels manageable.'],
+        'routines' => ['Discipline and consistency', 'Use a simple daily routine for study, rest and activity. Review what worked together each week.'],
+        'confidence' => ['Self-confidence and self-belief', 'Choose a manageable challenge together and reflect on effort and progress after each attempt.'],
+        'responsibility' => ['Responsibility and follow-through', 'Agree on one responsibility and use a pause, choose and review checklist.'],
+        'strategies' => ['Learning habits and study effectiveness', 'Pick one learning strategy, such as planning or practice questions, and review which tasks it helps with.'],
+        'distractions' => ['Healthy screen habits', 'Agree on a screen-free study period and choose an enjoyable alternative to some recreational screen time.'],
+        'self_regulation' => ['Emotional regulation', 'Practise naming feelings and choosing a calming activity before tackling a challenge.'],
+        'resilience' => ['Positive mindset and resilience', 'After a setback, discuss one thing learned and one small step to try next.'],
+    ],
     'plans' => ['Individual' => 1500, 'Family' => 2500, 'Provider' => 3500, 'Institution' => 7500],
     'mindset_questions' => [
         1 => [

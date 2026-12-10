@@ -71,11 +71,6 @@
     max-width: 100%;
     margin-top: -34px;
 }
-.register-orbit .login-orbit-center img {
-    width: 78px;
-    height: auto;
-    object-fit: contain;
-}
 .register-form-panel {
     display: flex;
     justify-content: center;

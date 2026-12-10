@@ -29,7 +29,7 @@ class SitePageController extends Controller
         abort_unless(array_key_exists($slug, self::VIEWS), 404);
 
         $slugs = [$slug, 'home'];
-        if ($slug === 'families') {
+        if (in_array($slug, ['home', 'families'], true)) {
             $slugs[] = 'solutions';
         }
 
@@ -44,13 +44,16 @@ class SitePageController extends Controller
 
         $solutionPage = match ($slug) {
             'solutions' => $page,
-            'families' => $pages->get('solutions') ?? new SitePage,
+            'home', 'families' => $pages->get('solutions') ?? new SitePage,
             default => null,
         };
 
         $solutions = $solutionPage && $solutionPage->is_published !== false
             ? array_filter($solutionPage->solutionDetails(), fn (array $solution): bool => $solution['is_published'])
             : [];
+        if ($slug === 'home') {
+            $solutions = array_filter($solutions, fn (array $solution): bool => (bool) ($solution['show_on_homepage'] ?? false));
+        }
 
         $data = compact('page', 'copy', 'sharedCopy', 'solutions');
         if ($slug === 'contact') {

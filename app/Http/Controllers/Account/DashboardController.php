@@ -58,7 +58,7 @@ class DashboardController extends Controller
             return redirect()->route('admin.dashboard');
         }
         abort_unless(in_array($user->account_type, ['Family', 'Partner / Other'], true), 403);
-        abort_unless(in_array($page, ['assessments', 'payments', 'progress', 'settings', 'help'], true), 404);
+        abort_unless(in_array($page, ['assessments', 'reports', 'payments', 'progress', 'settings', 'help'], true), 404);
 
         return view('account.sections', ['user' => $user, 'page' => $page] + $this->familyData($user));
     }
@@ -91,7 +91,12 @@ class DashboardController extends Controller
             ->with(['provider.user', 'child'])->latest()->limit(5)->get();
         $selectedChild = $children->first();
         $latestAssessment = $selectedChild?->assessments->sortByDesc('id')->first();
-        $assessmentProgress = $latestAssessment?->consented_at ? 100 : min(100, max(0, (($latestAssessment?->step ?? 1) - 1) * 25));
+        $sectionAnswers = data_get($latestAssessment?->answers, 'development_sections');
+        $assessmentProgress = match (true) {
+            (bool) $latestAssessment?->consented_at => 100,
+            is_array($sectionAnswers) => (int) round(count($sectionAnswers) / 12 * 100),
+            default => min(100, max(0, (($latestAssessment?->step ?? 1) - 1) * 25)),
+        };
         $solutionPage = SitePage::query()->where('slug', 'solutions')->first();
         $solutions = ($solutionPage ?? new SitePage)->solutionDetails();
         $selectedSolution = $solutions[$selectedChild?->solution ?? 'performance-confidence'] ?? null;

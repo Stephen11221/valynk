@@ -53,6 +53,7 @@
                 <label class="grid gap-1 text-sm font-semibold">Button destination<select name="cta_route" class="rounded-lg border border-slate-300 p-2 font-normal">@foreach(['get-connected' => 'Get connected — family and child details', 'contact' => 'Contact team', 'register' => 'Create an account', 'development.landing' => 'Performance and confidence programme', 'development.register' => 'Register a child'] as $route => $label)<option value="{{ $route }}" @selected(old('cta_route', $details['cta_route'] ?? 'get-connected') === $route)>{{ $label }}</option>@endforeach</select></label>
             </div>
             <label class="flex items-center gap-2"><input type="hidden" name="is_published" value="0"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $details['is_published'] ?? false))> Published on the Solutions page</label>
+            <label class="flex items-center gap-2"><input type="hidden" name="show_on_homepage" value="0"><input type="checkbox" name="show_on_homepage" value="1" @checked(old('show_on_homepage', $details['show_on_homepage'] ?? false))> Show on homepage when published</label>
         @endif
         <button type="submit" class="w-fit rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">{{ $submitLabel }}</button>
     </form>

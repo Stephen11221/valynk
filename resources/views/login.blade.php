@@ -40,7 +40,7 @@
                             <div class="login-orbit-node care"><i class="fa-solid fa-briefcase"></i><span>{{ $copy['service_areas']['care'] }}<br>{{ $copy['service_areas']['support'] }}</span></div>
                             <div class="login-orbit-node enrichment"><i class="fa-regular fa-star"></i><span>{{ $copy['service_areas']['enrichment'] }}<br>{{ $copy['service_areas']['talent'] }}</span></div>
                             <div class="login-orbit-node organization"><i class="fa-solid fa-building-columns"></i><span>{{ $copy['service_areas']['organization'] }}<br>{{ $copy['service_areas']['solutions'] }}</span></div>
-                            <div class="login-orbit-center">V<span>A</span><small>{{ $copy['service_areas']['the_link_that_delivers'] }}</small></div>
+                            <div class="login-orbit-center"><x-valynk-logo :path="$sharedCopy['navigation']['marketing_logo_path'] ?? null" alt="" /></div>
                         </div>
 
                         <div class="login-trust">

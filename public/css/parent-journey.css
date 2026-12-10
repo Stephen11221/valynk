@@ -23,7 +23,6 @@
 .parent-programme-page .focus-stepper { margin-bottom: 30px; }
 .parent-programme-page .focus-stepper span { z-index: 1; }
 .parent-programme-page .focus-stepper [aria-current]::before { background: linear-gradient(to right, #00a0ad 50%, #ff9400 50%); }
-.parent-programme-page .focus-header > a:first-child img { object-fit: cover; }
 .parent-programme-workspace { min-width: 0; }
 .parent-booking-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(285px, 1fr); gap: 14px; align-items: start; }
 .parent-programme-card { min-width: 0; padding: 18px; border: 1px solid #e0eaf4; border-radius: 10px; }
@@ -234,7 +233,7 @@ label.parent-programme-option { cursor: pointer; }
 .parent-sample-dashboard h1, .parent-sample-dashboard h2, .parent-sample-dashboard h3, .parent-sample-dashboard p { margin: 0; }
 .parent-sample-dashboard button, .parent-sample-dashboard input, .parent-sample-dashboard textarea { font: inherit; }
 .parent-dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 35px; min-height: 86px; padding: 16px 30px; background: linear-gradient(110deg, #001c25, #061e36); color: white; }
-.parent-dashboard-header > a:first-child img { display: block; width: 260px; height: 55px; object-fit: cover; }
+.parent-dashboard-header > a:first-child img { display: block; width: 260px; height: 55px; object-fit: contain; object-position: left center; }
 .parent-dashboard-header form { display: flex; align-items: center; gap: 12px; flex: 1; max-width: 630px; padding: 10px 16px; border-radius: 7px; background: #ffffff18; }
 .parent-dashboard-header input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: white; font-size: 14px; }
 .parent-dashboard-header input::placeholder { color: #f1f5f9; }
@@ -375,7 +374,6 @@ label.parent-programme-option { cursor: pointer; }
 }
 @media print { .parent-sample-dashboard .parent-dashboard-header, .parent-sample-dashboard .parent-dashboard-sidebar, .parent-sample-dashboard .parent-dashboard-actions, .parent-sample-dashboard .parent-preview-notice { display: none; } .parent-dashboard-shell { display: block; } .parent-dashboard-content { padding: 0; } }
 
-.reference-journey-page .focus-header > a:first-child img { object-fit: cover; }
 .reference-journey-page .focus-stepper span { z-index: 1; }
 .reference-journey-page .focus-stepper [aria-current]::before { background: linear-gradient(to right, #00a0ad 50%, #ff9400 50%); }
 .reference-journey-page .focus-story::before { inset: 0 0 auto; height: 150px; background: linear-gradient(65deg, #008494 18%, #ff9400 18% 70%, #008494 70%); border: 0; border-radius: 0; transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 28%); }

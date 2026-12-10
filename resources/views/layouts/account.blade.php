@@ -49,7 +49,7 @@
     @else
     <header class="border-b border-slate-200 bg-white{{ $usesBrandedAccountLayout ? ' account-brand-header' : '' }}">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <a href="{{ route('dashboard') }}" aria-label="VALYNK dashboard"><img src="{{ asset($usesBrandedAccountLayout ? 'images/valynk-marketing-logo.webp' : 'logo/logo.jpeg') }}" alt="VALYNK" class="h-10 w-auto"></a>
+            <a href="{{ route('dashboard') }}" aria-label="VALYNK dashboard"><x-valynk-logo alt="VALYNK" class="h-10 w-auto" /></a>
             <nav class="flex flex-wrap items-center gap-3 text-base font-semibold" aria-label="Account navigation">
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'text-indigo-700' : 'text-slate-600' }} hover:text-indigo-700" @if (request()->routeIs('dashboard')) aria-current="page" @endif>Dashboard</a>
                 @if (auth()->user()?->account_type === 'Family')
@@ -74,7 +74,7 @@
     @elseif($usesFamilyDashboard)
         @include('account.partials.footer')
     @elseif ($usesBrandedAccountLayout)
-        @include('account.partials.footer', ['footerLogo' => 'images/valynk-marketing-logo.webp', 'showProviderSupport' => $usesProviderDashboard])
+        @include('account.partials.footer', ['showProviderSupport' => $usesProviderDashboard])
     @endif
 @unless ($__env->hasSection('hide-floating-chat'))
     @include('partials.authenticated-chat')

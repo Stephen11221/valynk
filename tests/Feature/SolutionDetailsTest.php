@@ -67,13 +67,52 @@ class SolutionDetailsTest extends TestCase
 
     public function test_guests_and_non_admins_cannot_manage_solutions(): void
     {
+        $homepageCreate = route('admin.solutions.create', ['show_on_homepage' => 1]);
+        $this->get(route('home'))->assertDontSee($homepageCreate);
         $this->get(route('admin.solutions.index'))->assertRedirect(route('login'));
         $this->post(route('admin.solutions.store'), $this->payload())->assertRedirect(route('login'));
         $this->actingAs(User::factory()->create());
+        $this->get(route('home'))->assertDontSee($homepageCreate);
         $this->get(route('admin.solutions.edit', 'performance-confidence'))->assertForbidden();
         $this->post(route('admin.solutions.store'), $this->payload())->assertForbidden();
         $this->put(route('admin.solutions.update', 'performance-confidence'), $this->payload())->assertForbidden();
         $this->assertDatabaseCount('site_pages', 0);
+    }
+
+    public function test_admin_can_create_a_solution_from_the_homepage_and_control_its_placement(): void
+    {
+        $this->signInAdmin();
+        $create = route('admin.solutions.create', ['show_on_homepage' => 1]);
+        $payload = [...$this->payload(), 'title' => 'Creative Writing', 'show_on_homepage' => 1];
+
+        $this->get(route('home'))->assertSee($create);
+        $this->get($create)->assertSee('name="show_on_homepage" value="1" checked', false);
+        $this->post(route('admin.solutions.store'), $payload)->assertRedirect(route('admin.solutions.index'));
+        $this->get(route('admin.solutions.edit', 'creative-writing'))->assertSee('name="show_on_homepage" value="1" checked', false);
+
+        auth()->logout();
+        $this->get(route('home'))->assertSee('Creative Writing')->assertSee(route('solutions').'#solution-card-creative-writing')->assertDontSee($create);
+
+        $this->signInAdmin();
+        $update = route('admin.solutions.update', 'creative-writing');
+        $this->put($update, [...$payload, 'is_published' => 0])->assertSessionHasNoErrors();
+        $this->get(route('home'))->assertDontSee('Creative Writing');
+
+        $this->put($update, [...$payload, 'show_on_homepage' => 0])->assertSessionHasNoErrors();
+        $this->get(route('home'))->assertDontSee('Creative Writing');
+        $this->get(route('solutions'))->assertSee('Creative Writing');
+    }
+
+    public function test_homepage_placement_requires_a_published_catalogue_and_a_valid_selection(): void
+    {
+        $this->signInAdmin();
+        $payload = [...$this->payload(), 'title' => 'Creative Writing', 'show_on_homepage' => 1];
+        $this->post(route('admin.solutions.store'), [...$payload, 'show_on_homepage' => 'yes'])->assertSessionHasErrors('show_on_homepage');
+        $this->assertDatabaseCount('site_pages', 0);
+
+        $this->post(route('admin.solutions.store'), $payload)->assertSessionHasNoErrors();
+        SitePage::query()->where('slug', 'solutions')->update(['is_published' => false]);
+        $this->get(route('home'))->assertDontSee('Creative Writing');
     }
 
     public function test_provider_can_submit_a_solution_and_track_admin_publication(): void
@@ -84,6 +123,7 @@ class SolutionDetailsTest extends TestCase
             'title' => 'Creative Writing',
             'provider_user_id' => $otherProvider->id,
             'is_published' => 1,
+            'show_on_homepage' => 1,
             'cta_route' => 'admin.dashboard',
         ]);
 
@@ -111,6 +151,7 @@ class SolutionDetailsTest extends TestCase
             ...$this->payload(), 'title' => 'Creative Writing',
         ])->assertSessionHasNoErrors();
         $this->get(route('solutions'))->assertSee('Creative Writing');
+        $this->get(route('home'))->assertDontSee('Creative Writing');
         $this->actingAs($provider)->get(route('account.provider.solutions.index'))->assertSee('Creative Writing')->assertSee('Published');
     }
 

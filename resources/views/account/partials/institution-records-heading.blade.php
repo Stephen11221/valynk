@@ -1,6 +1,6 @@
 <header class="institution-page-heading institution-records-heading">
     <div class="institution-heading-label">
-        <button class="institution-menu-toggle" type="button" aria-label="Open institution navigation" aria-expanded="false" aria-controls="institution-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        @include('account.partials.institution-header-brand')
         <div>
             <h1>{{ $title }}</h1>
             <p>{{ $description }}</p>

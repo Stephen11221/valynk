@@ -111,8 +111,8 @@
                                 <div>
                                     <h3>{{ $title }}</h3>
                                     <p>{{ $description }}</p>
-                                    <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="Explore {{ $title }}">{{ $copy['solutions']['explore_solutions'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
+                                <a class="family-solution-explore" href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="Explore {{ $title }}">{{ $copy['solutions']['explore_solutions'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </article>
                         @endif
                     @endforeach

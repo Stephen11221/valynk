@@ -1,6 +1,6 @@
 @php($activeSection = $section ?? (request()->route('section') ?? 'overview'))
 <aside class="institution-sidebar" id="institution-sidebar" aria-label="Institution navigation">
-    <a class="institution-brand" href="{{ route('dashboard') }}" aria-label="VALYNK institution dashboard"><img src="{{ asset('images/valynk-marketing-logo.webp') }}" alt="VALYNK"><span>INSTITUTION DASHBOARD</span></a>
+    <a class="institution-brand" href="{{ route('dashboard') }}" aria-label="VALYNK institution dashboard"><x-valynk-logo alt="VALYNK" /><span>INSTITUTION DASHBOARD</span></a>
     <nav>
         <a href="{{ route('dashboard') }}" @if($activeSection === 'overview') aria-current="page" @endif><i class="fa-solid fa-house" aria-hidden="true"></i>Overview</a>
         <a href="{{ route('account.institution.students.index') }}" @if($activeSection === 'students') aria-current="page" @endif><i class="fa-solid fa-people-group" aria-hidden="true"></i>Students</a>

@@ -131,7 +131,7 @@ class ParentJourneyController extends Controller
             'activeStage' => 5, 'screenUrl' => $screenUrl, 'draft' => $draft,
             'programmeKey' => $programmeKey, 'programme' => config('development.programmes.'.$programmeKey),
             'programmes' => $this->eligibleProgrammes($assessment), 'formAction' => route('development.enquiry.save', [$assessment, $screen]),
-            'matchesUrl' => route('development.matches', $assessment), 'dashboardUrl' => route('dashboard'),
+            'matchesUrl' => route('development.matches', $assessment), 'dashboardUrl' => route('development.home'),
         ] + $this->programmeData($programmeKey, $draft, false));
     }
 

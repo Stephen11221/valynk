@@ -1,6 +1,53 @@
-@extends('development.layout')
-@section('title','Family Development Dashboard')
+@extends('layouts.account')
+@section('title', $showProgrammes ? 'Development Programmes' : 'My Children')
+@section('body-class', 'development-flow')
+@push('styles')
+    @include('development.partials.flow-styles')
+@endpush
 @section('content')
-<div class="page-heading"><div><p class="eyebrow">YOUR FAMILY’S GROWTH JOURNEY</p><h1>Welcome, {{ strtok(auth()->user()->name,' ') }}!</h1><p>A little support today. A brighter tomorrow.</p></div><a class="button" href="{{ route('development.child') }}">+ Add a Child</a></div>
-<div class="grid main-aside"><div><section class="card"><div class="section-heading"><h2>My Children</h2><a href="{{ route('development.child') }}">Add a child →</a></div><div class="grid two">@forelse($children as $child)<article class="child-card"><span class="avatar large">{{ mb_substr($child->name,0,1) }}</span><div><h3>{{ $child->name }}</h3><p>Age {{ $child->age }} · {{ $child->grade }}</p>@php($latest=$child->assessments->sortByDesc('id')->first())<a href="{{ route('development.journey', $child) }}">{{ $latest?'Review assessment':'Start assessment' }} →</a>@if($latest?->consented_at)<a class="report-link" href="{{ route('development.report',$latest) }}">View report →</a>@endif</div></article>@empty<div class="empty"><h3>Your family journey starts here</h3><p>Add your child to begin an assessment.</p></div>@endforelse</div></section><section class="card"><h2>Your Next Steps</h2><div class="grid three quick"><a href="{{ route('development.child') }}"><span>♧</span>Add a child</a><a href="{{ route('development.providers') }}"><span>⌕</span>Find providers</a><a href="{{ route('development.sample') }}"><span>▤</span>Sample report</a></div></section><section class="card"><h2>Explore Programme Examples</h2><p class="muted">Sample offerings from your design references. Availability and fees are illustrative.</p>@foreach(array_slice(config('development.programmes'),0,2) as $key=>$p)<div class="programme-row"><div><h3>{{ $p['name'] }}</h3><p>{{ $p['description'] }}</p><span class="pill">Ages {{ $p['ages'] }}</span></div><a class="button secondary" href="{{ route('development.preview',['page'=>'programme','programme'=>$key]) }}">Preview →</a></div>@endforeach</section></div><aside><section class="card purple"><h2>Understand Their Needs</h2><p>Start with a brief assessment and build a practical picture of the support your child needs.</p><a class="button white" href="{{ route('development.child') }}">Get started →</a></section><section class="card"><h2>Recent Connections</h2>@forelse($connections->take(4) as $connection)<div class="list-item"><h3>{{ $connection->provider->user->name }}</h3><p>{{ $connection->child->name }}</p><span class="pill">{{ $connection->status }}</span></div>@empty<p class="muted">No connection requests yet.</p>@endforelse<a href="{{ route('development.bookings') }}">View all →</a></section><section class="card warm"><h2>See the Complete Journey</h2><p>Explore the dashboard, programme booking and tracking designs using sample data.</p><a href="{{ route('development.preview','dashboard') }}">Open sample dashboard →</a></section></aside></div>
+<div class="development-screen">
+    <div class="development-heading">
+        <div><h1>{{ $showProgrammes ? 'Development Programmes' : 'My Children' }}</h1><p>{{ $showProgrammes ? 'Find recommended programmes and review saved enquiries for each child.' : 'Manage each child’s profile, assessment and programme enquiries.' }}</p></div>
+        <a class="development-action" href="{{ $showProgrammes && $children->isNotEmpty() ? route('development.home') : route('development.child', ['flow' => 'development']) }}">{{ $showProgrammes && $children->isNotEmpty() ? 'Go to My Children' : '+ Add a Child' }}</a>
+    </div>
+    @if (session('status'))
+        <p class="development-notice" role="status">{{ session('status') }}</p>
+    @endif
+    <div class="development-pair">
+        @forelse ($children as $child)
+            @php
+                $latest = $child->assessments->sortByDesc('id')->first();
+                $reviewed = $latest?->consented_at;
+                $sectionAnswers = data_get($latest?->answers, 'development_sections');
+                $enquiry = data_get($latest?->answers, 'programme_enquiry');
+            @endphp
+            <article class="development-card">
+                <div class="development-profile"><div>@include('development.partials.profile-summary', ['child' => $child])</div></div>
+                <p><strong>Assessment:</strong> {{ $reviewed ? 'Submitted' : (is_array($sectionAnswers) && count($sectionAnswers) ? count($sectionAnswers).' of 12 questions answered' : ($latest?->step > 1 ? 'In progress' : 'Ready to start')) }}</p>
+                @if ($reviewed && $enquiry)
+                    <p><strong>{{ data_get($enquiry, 'requested_at') ? 'Programme enquiry saved' : 'Programme enquiry in progress' }}</strong></p>
+                @endif
+                <div class="development-actions">
+                    @if ($reviewed)
+                        @unless($showProgrammes)
+                            <a class="development-action" href="{{ route('development.report', $latest) }}">View Report →</a>
+                        @endunless
+                        <a class="development-action {{ $showProgrammes ? '' : 'secondary' }}" href="{{ route('development.matches', $latest) }}">Recommended Programmes</a>
+                        @if ($enquiry)
+                            <a class="development-action secondary" href="{{ route('development.enquiry', [$latest, data_get($enquiry, 'requested_at') ? 'confirmation' : 'selection']) }}">View Programme Enquiry</a>
+                        @endif
+                    @else
+                        <a class="development-action" href="{{ route('development.journey', $child) }}">{{ $latest?->step > 1 || ! empty($sectionAnswers) ? 'Continue Assessment' : 'Start Assessment' }} →</a>
+                    @endif
+                </div>
+            </article>
+        @empty
+            <section class="development-card"><h2>Your family journey starts here</h2><p>Add your child to begin an assessment.</p></section>
+        @endforelse
+    </div>
+    <div class="development-actions">
+        <a class="development-action secondary" href="{{ route('development.bookings') }}">Bookings &amp; Connections</a>
+        <a class="development-action secondary" href="{{ route('development.sample') }}">View Sample Report</a>
+    </div>
+</div>
 @endsection

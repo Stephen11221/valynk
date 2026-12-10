@@ -6,7 +6,7 @@
     <section class="plans-preview" aria-labelledby="preview-title">
         <header><i class="fa-regular fa-file-lines" aria-hidden="true"></i><div><h2 id="preview-title">Preview Your Report</h2><p>Here’s an illustrative sample of a report. Explore insights, strengths and recommended support areas.</p></div></header>
         <div class="plans-report-cover">
-            <div class="plans-report-banner"><img class="plans-report-brand" src="{{ asset('logo/logo.jpeg') }}" alt="VALYNK"><h3>Child Development Insights</h3><p>Sample Report · Illustrative only</p></div>
+            <div class="plans-report-banner"><x-valynk-logo class="plans-report-brand" /><h3>Child Development Insights</h3><p>Sample Report · Illustrative only</p></div>
             <div class="plans-report-details"><section><p>Child’s Name: <strong>Amina Wanjiku</strong></p><p>Age: <strong>10 years</strong></p><h4>Key Strengths</h4>@foreach(['Curiosity & Learning', 'Creativity', 'Positive Social Skills'] as $strength)<div class="sample-strength"><span aria-hidden="true"></span>{{ $strength }}</div>@endforeach</section><section><h4>Areas for Growth</h4>@foreach(['Focus & Concentration', 'Emotional Regulation', 'Time Management'] as $area)<p class="sample-area"><i class="fa-solid fa-circle-arrow-up" aria-hidden="true"></i>{{ $area }}</p>@endforeach<h4>Recommended Support</h4><p>Mindset &amp; Confidence Coaching</p><p>Study Skills Development</p><p>Social and Emotional Learning</p></section></div>
         </div>
         <a class="plans-sample-link" href="{{ route('development.sample.pdf') }}" target="_blank" rel="noopener"><i class="fa-solid fa-eye" aria-hidden="true"></i> View Full Sample Report (PDF) <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>

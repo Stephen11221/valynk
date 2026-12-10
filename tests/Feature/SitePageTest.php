@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\SitePage;
+use App\Models\User;
 use Database\Seeders\SitePageSeeder;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -56,6 +58,58 @@ class SitePageTest extends TestCase
         $this->get(route('families'))
             ->assertSee(route('solutions').'#solution-card-academic-learning')
             ->assertDontSee(route('solutions').'#solution-card-wellbeing');
+    }
+
+    public function test_the_home_logo_setting_is_used_across_public_pages_and_dashboards(): void
+    {
+        $logo = 'images/valynk-custom-logo.webp';
+        SitePage::query()->create([
+            'slug' => 'home',
+            'title' => 'VALYNK',
+            'is_published' => true,
+            'content' => ['copy' => ['navigation' => [
+                'marketing_logo_path' => $logo,
+                'standard_logo_path' => 'logo/logo.jpeg',
+            ]]],
+        ]);
+
+        foreach (['home', 'solutions', 'login', 'register', 'get-connected'] as $name) {
+            $this->get(route($name))->assertOk()
+                ->assertSee(asset($logo))
+                ->assertDontSee(asset('logo/logo.jpeg'));
+        }
+
+        $development = $this->get(route('development.sample'))->assertOk();
+        $this->assertHeaderLogo($development->getContent(), 'header.topbar', $logo);
+
+        $provider = User::factory()->create(['account_type' => 'Provider']);
+        $this->actingAs($provider)->get(route('account.provider.overview'))->assertOk()
+            ->assertSee(asset($logo))
+            ->assertDontSee(asset('images/valynk-marketing-logo.webp'));
+
+        $institution = User::factory()->create(['account_type' => 'Institution']);
+        $this->actingAs($institution);
+        foreach ([
+            'dashboard' => 'header.institution-topbar',
+            'account.institution.students.index' => 'header.institution-records-heading',
+            'account.institution.students.create' => 'header.institution-records-heading',
+        ] as $name => $selector) {
+            $response = $this->get(route($name))->assertOk();
+            $this->assertHeaderLogo($response->getContent(), $selector, $logo);
+        }
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $response = $this->actingAs($admin)->get(route('admin.content'))->assertOk();
+        $this->assertHeaderLogo($response->getContent(), 'header', $logo);
+    }
+
+    private function assertHeaderLogo(string $html, string $headerSelector, string $logo): void
+    {
+        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+        $image = $document->querySelector($headerSelector.' img[alt="VALYNK"]');
+
+        $this->assertSame(asset($logo), $image?->getAttribute('src'), $headerSelector);
     }
 
     public function test_seeding_preserves_edits_and_populates_database_copy_for_public_pages(): void

@@ -469,7 +469,7 @@ html.account-ready-open { overflow: hidden; }
 /* Focused assessment journey. */
 .focused-assessment-page { padding: 0; background: #fff; color: #09163c; }
 .focus-header { min-height: 98px; padding: 16px 3%; display: flex; align-items: center; justify-content: space-between; gap: 30px; background: #001c25; color: white; }
-.focus-header > a:first-child img { display: block; width: 325px; max-width: 100%; height: 65px; object-fit: contain; }
+.focus-header > a:first-child img { display: block; width: 325px; max-width: 100%; height: 65px; object-fit: contain; object-position: left center; }
 .focus-header nav { display: flex; flex-wrap: wrap; gap: 26px; align-items: center; }
 .focus-header a { text-decoration: none; font-size: 14px; }
 .focus-account { display: flex; align-items: center; gap: 15px; }
@@ -744,7 +744,6 @@ html.account-ready-open { overflow: hidden; }
 @media (max-width: 650px) { .matches-content { padding: 20px 14px; } .matches-heading h1, .matches-content > h1 { font-size: 29px; } .matches-heading > div > p:last-child { font-size: 16px; } .matches-download { font-size: 14px; padding: 13px; } .matches-provider { grid-template-columns: 1fr; padding-top: 30px; } .matches-reasons { grid-column: auto; } .matches-programme-grid { grid-template-columns: 1fr; } .matches-provider-copy h2 { font-size: 22px; } .programme-detail-summary { grid-template-columns: 1fr; } .programme-detail-summary > img { width: 100%; } }
 
 /* Final report screens share the spacing of the assessment references. */
-:is(.assessment-complete-page, .personal-report-page, .subscription-preview-page) .focus-header > a:first-child img { object-fit: cover; }
 :is(.assessment-complete-page, .personal-report-page, .subscription-preview-page) .focus-stepper { max-width: 950px; margin-bottom: 30px; }
 :is(.assessment-complete-page, .personal-report-page, .subscription-preview-page) .focus-stepper span { z-index: 1; }
 :is(.assessment-complete-page, .personal-report-page, .subscription-preview-page) .focus-stepper [aria-current]::before { background: linear-gradient(to right, #00a0ad 50%, #ff9400 50%); }

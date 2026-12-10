@@ -1,6 +1,6 @@
 <header class="provider-topbar">
     <button class="provider-menu-toggle" type="button" aria-label="Toggle provider navigation" aria-expanded="false" aria-controls="provider-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-    <a class="provider-topbar-brand" href="{{ route('account.provider.overview') }}" aria-label="VALYNK Provider Overview"><img src="{{ asset('images/valynk-marketing-logo.webp') }}" alt="VALYNK" width="145" height="45"></a>
+    <a class="provider-topbar-brand" href="{{ route('account.provider.overview') }}" aria-label="VALYNK Provider Overview"><x-valynk-logo alt="VALYNK" width="145" height="45" /></a>
     <nav aria-label="Provider links">
         <a href="{{ route('account.provider.opportunities') }}">Opportunities</a>
         <a href="{{ route('account.provider.section', ['section' => 'messages', 'thread' => 'support']) }}">Help</a>

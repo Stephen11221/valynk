@@ -14,8 +14,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v={{ filemtime(public_path('css/home.css')) }}">
 </head>
-<body class="marketing-page">
+<body class="marketing-page home-page">
     @include('partials.navbar')
 
     <main id="top">
@@ -30,25 +31,72 @@
                             {!! nl2br(e(data_get($page, 'content.heading'))) !!}
                         @endif
                     </h1>
-                    <div class="rule"></div>
                     <p>
                         {{ data_get($page, 'content.intro', 'VALYNK connects people and organisations to the right expertise and opportunities through evidence-based matching, so every connection creates meaningful outcomes.') }}
                     </p>
-                    <div class="hero-buttons">
-                        <a class="button" href="{{ route('get-connected') }}">
-                            {{ $copy['hero']['find_a_match'] }} <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                        <a class="button outline" href="{{ route('institutions') }}">
-                            <i class="fa-solid fa-building-columns"></i> {{ $copy['hero']['for_institutions'] }}
-                        </a>
-                    </div>
                 </div>
 
                 <div class="hero-art" role="img" aria-label="{{ $copy['hero']['image_description'] }}" style="--page-image: url('{{ asset($copy['hero']['image_path']) }}')"></div>
             </div>
         </section>
 
-        <section class="trust-strip">
+        <div class="home-support-grid">
+            @include('partials.home-support', [
+                'panel' => $copy['child_support'],
+                'panelId' => 'child-development',
+                'questionIcon' => 'circle-xmark',
+                'summaryIcon' => 'bullseye',
+                'actionUrl' => route('development.landing'),
+            ])
+            @include('partials.home-support', [
+                'panel' => $copy['adult_support'],
+                'panelId' => 'parent-adult-support',
+                'questionIcon' => 'circle-question',
+                'summaryIcon' => 'seedling',
+                'actionUrl' => route('contact'),
+            ])
+        </div>
+
+        <dialog class="home-development-dialog" id="development-intro" aria-labelledby="development-intro-title">
+            <div class="home-development-preview">
+                <img src="{{ asset($copy['child_support']['image_path']) }}" alt="{{ $copy['child_support']['image_description'] }}" loading="lazy">
+                <div>
+                    <form method="dialog"><button class="home-dialog-close" aria-label="Close assessment introduction">&times;</button></form>
+                    <p class="eyebrow">Child Development Support</p>
+                    <h2 id="development-intro-title">{{ $copy['child_support']['heading'] }} <span>{{ $copy['child_support']['heading_accent'] }}</span></h2>
+                    <p>The free 12-question assessment helps you identify strengths, choose development priorities and review practical next steps.</p>
+                    <div class="home-dialog-actions">
+                        <a class="home-support-action" href="{{ route('development.access') }}">Start My Child’s Free Assessment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="{{ route('development.landing') }}">Learn About Child Development</a>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+
+        <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
+            <h2 id="home-category-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{ $copy['child_categories']['heading'] }}</h2>
+            <ul class="home-category-list">
+                @foreach ([
+                    ['academic', 'graduation-cap'],
+                    ['career', 'compass'],
+                    ['talent', 'trophy'],
+                    ['leadership', 'people-group'],
+                    ['digital', 'laptop'],
+                    ['specialised', 'heart-pulse'],
+                ] as [$category, $icon])
+                    <li class="home-category home-category-{{ $category }}">
+                        <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
+                        <h3>{{ $copy['child_categories'][$category.'_title'] }}</h3>
+                        <p>{{ $copy['child_categories'][$category.'_description'] }}</p>
+                    </li>
+                @endforeach
+            </ul>
+            <a class="home-support-action" href="{{ route('solutions') }}#solutions">
+                {{ $copy['child_categories']['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <section class="trust-strip" aria-label="Why choose VALYNK">
             <div class="shell trust-grid">
                 <div class="trust">
                     <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -91,6 +139,33 @@
                 </div>
             </div>
         </section>
+
+        @if ($solutions || auth()->user()?->can('manage-admin'))
+            <section class="home-featured" id="featured-solutions" aria-labelledby="featured-solutions-title">
+                <header>
+                    <h2 id="featured-solutions-title">Featured Solutions</h2>
+                    @can('manage-admin')
+                        <a class="button" href="{{ route('admin.solutions.create', ['show_on_homepage' => 1]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create a solution</a>
+                    @endcan
+                </header>
+                @if ($solutions)
+                    <div class="home-featured-grid">
+                        @foreach ($solutions as $key => $details)
+                            <article class="home-featured-card">
+                                @if (!empty($details['display_image_url']))
+                                    <img src="{{ $details['display_image_url'] }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                                @endif
+                                <div class="home-featured-copy">
+                                    <h3>{{ $details['title'] }}</h3>
+                                    <p>{{ $details['description'] }}</p>
+                                    <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="Explore {{ $details['title'] }}">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
+        @endif
 
         <section class="shell impact">
             <div class="impact-grid">

@@ -33,7 +33,7 @@
 <main class="connection-shell assessment-shell">
     <a class="connection-close" href="{{ route('development.home') }}" aria-label="Close and return to your dashboard"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
     <aside class="connection-story assessment-story">
-        <a class="connection-brand" href="{{ route('home') }}"><img src="{{ asset('logo/logo.jpeg') }}" alt="VALYNK — Connect, Empower, Transform"></a>
+        <a class="connection-brand" href="{{ route('home') }}"><x-valynk-logo /></a>
         <div class="connection-story-copy">
             @if(!in_array($step, [3, 4, 5], true))
             <h2><span>Welcome,</span> <br>Let’s Find the Right Support for Your Child.</h2>

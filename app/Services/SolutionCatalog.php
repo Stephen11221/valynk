@@ -38,6 +38,7 @@ class SolutionCatalog
                 'cta_label' => ['required', 'string', 'max:80'],
                 'cta_route' => ['required', Rule::in(['get-connected', 'contact', 'register', 'development.landing', 'development.register'])],
                 'is_published' => ['required', 'boolean'],
+                'show_on_homepage' => ['sometimes', 'boolean'],
             ];
         }
 
@@ -93,6 +94,8 @@ class SolutionCatalog
                     }
                 }
                 $data['provider_user_id'] = $providerUserId ?? $solutions[$solution]['provider_user_id'] ?? null;
+                $data['show_on_homepage'] = $providerUserId === null
+                    && (bool) ($data['show_on_homepage'] ?? $solutions[$solution]['show_on_homepage'] ?? false);
                 $oldImagePath = $solutions[$solution]['image_path'] ?? null;
                 $data['image_path'] = $removeImage ? null : $oldImagePath;
                 if ($image) {

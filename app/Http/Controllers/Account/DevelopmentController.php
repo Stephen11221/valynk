@@ -12,6 +12,7 @@ use App\Models\SitePage;
 use App\Models\User;
 use App\Notifications\ProviderActivity;
 use App\Services\PersonalDevelopmentReport;
+use App\Services\ProviderReportPdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class DevelopmentController extends Controller
 {
@@ -27,6 +29,17 @@ class DevelopmentController extends Controller
         $page = SitePage::query()->firstWhere('slug', 'solutions') ?? new SitePage(['slug' => 'solutions']);
 
         return view('development.landing', ['copy' => $page->publicCopy()]);
+    }
+
+    public function access(Request $request): View|RedirectResponse
+    {
+        if ($request->user()) {
+            return redirect()->route('development.home');
+        }
+
+        $home = SitePage::query()->firstWhere('slug', 'home') ?? new SitePage(['slug' => 'home']);
+
+        return view('development.access', ['sharedCopy' => $home->publicCopy()]);
     }
 
     public function login(Request $request, SitePageController $sitePages): View|RedirectResponse
@@ -56,6 +69,7 @@ class DevelopmentController extends Controller
             'register' => ! $request->user(),
             'solutionKey' => $solutionKey,
             'solution' => $solutions[$solutionKey],
+            'sectionedAssessment' => $solutionKey === 'performance-confidence' && $request->query('flow') === 'development',
         ]);
     }
 
@@ -78,6 +92,10 @@ class DevelopmentController extends Controller
 
         $child = DevelopmentChild::where('user_id', $user->id)->firstOrFail();
 
+        if (($data['flow'] ?? null) === 'development') {
+            return redirect()->route('development.home')->with('status', 'Your account and child profile are ready.');
+        }
+
         return redirect()->route('development.assessment', [$child, 1])->with('account_created_child', $child->id);
     }
 
@@ -87,6 +105,7 @@ class DevelopmentController extends Controller
         $solutions = $page && ! $page->is_published ? [] : array_filter(($page ?? new SitePage)->solutionDetails(), fn (array $solution): bool => $solution['is_published']);
 
         return [
+            'flow' => ['nullable', 'in:development', 'prohibited_unless:solution,performance-confidence'],
             'connection_form' => ['nullable', 'in:1'],
             'quick_questions' => ['required_if:connection_form,1', 'nullable', 'array:reasons,current_level,timeline,relationship'],
             'quick_questions.reasons' => ['required_with:quick_questions', 'array', 'min:3', 'max:6'],
@@ -133,16 +152,21 @@ class DevelopmentController extends Controller
     private function newChild(int $userId, array $data): DevelopmentChild
     {
         $child = DevelopmentChild::create(['user_id' => $userId, 'name' => $data['child_name'], 'age' => $data['age'], 'grade' => $data['grade'], 'school' => $data['school'] ?? null, 'solution' => $data['solution'] ?? null, 'pwd_status' => $data['pwd_status'] ?? null, 'pwd_details' => $data['pwd_details'] ?? null, 'support_notes' => $data['support_notes'] ?? null]);
-        if (isset($data['quick_questions'])) {
+        if (($data['flow'] ?? null) === 'development') {
+            $child->assessments()->create(['answers' => ['development_sections' => [], 'connection' => $data['quick_questions'] ?? []], 'step' => 1]);
+        } elseif (isset($data['quick_questions'])) {
             $child->assessments()->create(['answers' => ['connection' => $data['quick_questions']], 'step' => 1]);
         }
 
         return $child;
     }
 
-    public function home(Request $r)
+    public function home(Request $r): View
     {
-        return view('development.home', ['children' => DevelopmentChild::where('user_id', $r->user()->id)->with('assessments')->get(), 'connections' => DevelopmentConnection::where('user_id', $r->user()->id)->with(['child', 'provider.user'])->latest()->get()]);
+        return view('development.home', [
+            'children' => DevelopmentChild::where('user_id', $r->user()->id)->with('assessments')->get(),
+            'showProgrammes' => $r->query('view') === 'programmes',
+        ]);
     }
 
     public function child(Request $request): View
@@ -155,6 +179,10 @@ class DevelopmentController extends Controller
         $data = $this->validateChildCreation($r);
         $child = DB::transaction(fn (): DevelopmentChild => $this->newChild($r->user()->id, $data));
 
+        if (($data['flow'] ?? null) === 'development') {
+            return redirect()->route('development.sections', [$child, 1]);
+        }
+
         return redirect()->route('development.assessment', [$child, 1]);
     }
 
@@ -162,6 +190,11 @@ class DevelopmentController extends Controller
     {
         $child = $this->ownedChild($request, $child);
         $assessment = $this->assessmentFor($child);
+        if (is_array(data_get($assessment?->answers, 'development_sections'))) {
+            return $assessment->consented_at
+                ? redirect()->route('development.report', $assessment)
+                : redirect()->route('development.sections', [$child, min(4, $assessment->step)]);
+        }
         if (data_get($assessment?->answers, 'reasons') || ($assessment?->step > 1 && ! data_get($assessment->answers, 'details_confirmed'))) {
             return redirect()->route('development.assessment', [$child, $assessment->step]);
         }
@@ -269,11 +302,82 @@ class DevelopmentController extends Controller
         return $child->assessments()->latest('id')->first();
     }
 
+    public function assessmentSection(Request $request, int $child, int $section): View|RedirectResponse
+    {
+        abort_unless($section >= 1 && $section <= 4, 404);
+        $child = $this->ownedChild($request, $child);
+        $assessment = $this->assessmentFor($child);
+        abort_unless(is_array(data_get($assessment?->answers, 'development_sections')), 404);
+
+        if ($section > $assessment->step) {
+            return redirect()->route('development.sections', [$child, $assessment->step]);
+        }
+
+        return view('development.assessment-sections', ['child' => $child, 'assessment' => $assessment, 'section' => $section]);
+    }
+
+    public function saveAssessmentSection(Request $request, int $child, int $section): RedirectResponse
+    {
+        abort_unless($section >= 1 && $section <= 4, 404);
+
+        return DB::transaction(function () use ($request, $child, $section): RedirectResponse {
+            $child = DevelopmentChild::query()->where('user_id', $request->user()->id)->lockForUpdate()->findOrFail($child);
+            $assessment = $child->assessments()->latest('id')->lockForUpdate()->first();
+            abort_unless(is_array(data_get($assessment?->answers, 'development_sections')), 404);
+            abort_if($section > $assessment->step, 422);
+
+            $input = $request->validate(['action' => ['required', Rule::in(['save', 'continue'])], 'return_to_review' => ['sometimes', 'accepted']]);
+            $isDraft = $input['action'] === 'save';
+            $answers = $assessment->answers;
+            if ($section === 4) {
+                $data = $request->validate([
+                    'priorities' => ['nullable', 'array', 'max:3'],
+                    'priorities.*' => ['string', 'distinct', Rule::in(array_keys(config('development.assessment_priorities')))],
+                    'notes' => ['nullable', 'string', 'max:500'],
+                    'accessibility' => ['nullable', Rule::in(['yes', 'no', 'prefer_not_to_say'])],
+                    'guardian' => $isDraft ? ['sometimes', 'accepted'] : ['accepted'],
+                    'consent' => $isDraft ? ['sometimes', 'accepted'] : ['accepted'],
+                    'sharing' => $isDraft ? ['sometimes', 'accepted'] : ['accepted'],
+                ]);
+                $answers['development_priorities'] = $data['priorities'] ?? [];
+                $answers['development_notes'] = $data['notes'] ?? null;
+                $answers['development_accessibility'] = $data['accessibility'] ?? null;
+            } else {
+                $questions = array_keys(config('development.assessment_sections.'.$section.'.questions'));
+                $rules = ['responses' => ['array:'.implode(',', $questions)]];
+                foreach ($questions as $key) {
+                    $rules['responses.'.$key] = [$isDraft ? 'sometimes' : 'required', 'string', Rule::in(array_keys(config('development.assessment_ratings')))];
+                }
+                $data = $request->validate($rules);
+                $answers['development_sections'] = array_replace($answers['development_sections'], $data['responses'] ?? []);
+            }
+
+            $submitted = ! $isDraft && $section === 4;
+            $consentedAt = $answers === $assessment->answers ? $assessment->consented_at : null;
+            $assessment->update([
+                'answers' => $answers,
+                'step' => $isDraft ? $assessment->step : max($assessment->step, $section + 1),
+                'consented_at' => $submitted ? ($consentedAt ?? now()) : $consentedAt,
+            ]);
+
+            if ($isDraft) {
+                return redirect()->route('development.home')->with('status', 'Your assessment has been saved.');
+            }
+
+            return $submitted
+                ? redirect()->route('development.report', $assessment)
+                : redirect()->route('development.sections', [$child, isset($input['return_to_review']) && $assessment->step >= 4 ? 4 : $section + 1]);
+        });
+    }
+
     public function assessment(Request $r, int $child, int $step = 1): View|RedirectResponse
     {
         abort_unless($step >= 1 && $step <= 5, 404);
         $child = $this->ownedChild($r, $child);
         $assessment = $this->assessmentFor($child);
+        if (is_array(data_get($assessment?->answers, 'development_sections'))) {
+            return redirect()->route('development.journey', $child);
+        }
         if ($step > ($assessment?->step ?? 1)) {
             return redirect()->route('development.assessment', [$child, $assessment?->step ?? 1]);
         }
@@ -295,6 +399,7 @@ class DevelopmentController extends Controller
         return DB::transaction(function () use ($r, $child, $step): RedirectResponse {
             $child = DevelopmentChild::query()->where('user_id', $r->user()->id)->lockForUpdate()->findOrFail($child);
             $assessment = $this->assessmentFor($child);
+            abort_if(is_array(data_get($assessment?->answers, 'development_sections')), 422);
             abort_if($step > ($assessment?->step ?? 1), 422);
             if ($step === 5) {
                 $r->validate(['guardian' => 'accepted', 'consent' => 'accepted', 'sharing' => 'accepted']);
@@ -342,8 +447,11 @@ class DevelopmentController extends Controller
 
     public function report(Request $r, int $assessment, PersonalDevelopmentReport $personalReport): View
     {
-        $assessment = DevelopmentAssessment::whereHas('child', fn ($q) => $q->where('user_id', $r->user()->id))->with('child')->findOrFail($assessment);
-        abort_unless($assessment->consented_at, 404);
+        $assessment = $this->ownedConsentedAssessment($r, $assessment);
+
+        if (is_array(data_get($assessment->answers, 'development_sections'))) {
+            return view('development.section-report', ['assessment' => $assessment, 'report' => $personalReport->sectionSummary($assessment)]);
+        }
 
         if (data_get($assessment->answers, 'personal_development')) {
             return view('development.personal-report', [
@@ -353,6 +461,22 @@ class DevelopmentController extends Controller
         }
 
         return view('development.report', ['assessment' => $assessment, 'sample' => false]);
+    }
+
+    public function developmentPlan(Request $request, int $assessment, PersonalDevelopmentReport $reports): View
+    {
+        $assessment = $this->ownedConsentedAssessment($request, $assessment);
+        abort_unless(is_array(data_get($assessment->answers, 'development_sections')), 404);
+
+        return view('development.starter-plan', ['assessment' => $assessment, 'report' => $reports->sectionSummary($assessment)]);
+    }
+
+    public function downloadDevelopmentDocument(Request $request, int $assessment, string $document, PersonalDevelopmentReport $reports, ProviderReportPdf $pdf): Response
+    {
+        $assessment = $this->ownedConsentedAssessment($request, $assessment);
+        abort_unless(is_array(data_get($assessment->answers, 'development_sections')), 404);
+
+        return $pdf->download('VALYNK-development-'.$document.'.pdf', $reports->documentLines($assessment, $document));
     }
 
     public function matches(Request $request, int $assessment): View
@@ -482,25 +606,41 @@ class DevelopmentController extends Controller
 
     public function plans(Request $r): View
     {
-        $data = $r->validate(['assessment' => 'nullable|integer', 'plan' => ['nullable', Rule::in(array_merge(array_keys(config('development.plans')), array_keys(config('development.report_subscriptions'))))], 'method' => ['nullable', Rule::in(['M-PESA', 'Card', 'Bank transfer'])]]);
+        $data = $r->validate(['assessment' => 'nullable|integer', 'plan' => ['nullable', Rule::in($this->checkoutPlans())], 'method' => ['nullable', Rule::in(['M-PESA', 'Card', 'Bank transfer'])]]);
         $assessment = isset($data['assessment']) ? DevelopmentAssessment::whereHas('child', fn ($query) => $query->where('user_id', $r->user()->id))->whereNotNull('consented_at')->with('child')->findOrFail($data['assessment']) : null;
 
+        if (is_array(data_get($assessment?->answers, 'development_sections'))) {
+            return view('development.report-packages', ['assessment' => $assessment]);
+        }
         if (data_get($assessment?->answers, 'personal_development')) {
             return view('development.subscription-preview', ['assessment' => $assessment, 'child' => $assessment->child, 'activeStage' => 4]);
         }
-        abort_if(isset($data['plan']) && array_key_exists($data['plan'], config('development.report_subscriptions')), 422);
+        abort_if(isset($data['plan']) && ! array_key_exists($data['plan'], config('development.plans')), 422);
 
         return view('development.plans', ['assessment' => $assessment, 'child' => $assessment?->child]);
     }
 
-    public function checkout(Request $r)
+    public function checkout(Request $r): View
     {
-        $data = $r->validate(['plan' => ['required', Rule::in(array_merge(array_keys(config('development.plans')), array_keys(config('development.report_subscriptions'))))], 'method' => ['required', Rule::in(['M-PESA', 'Card', 'Bank transfer'])], 'assessment' => 'nullable|integer']);
-        $data['assessment'] = isset($data['assessment']) ? DevelopmentAssessment::whereHas('child', fn ($query) => $query->where('user_id', $r->user()->id))->whereNotNull('consented_at')->findOrFail($data['assessment']) : null;
+        $data = $r->validate(['plan' => ['required', Rule::in($this->checkoutPlans())], 'method' => ['required', Rule::in(['M-PESA', 'Card', 'Bank transfer'])], 'assessment' => 'nullable|integer']);
+        $data['assessment'] = isset($data['assessment']) ? $this->ownedConsentedAssessment($r, $data['assessment']) : null;
+
+        $package = config('development.development_packages.'.$data['plan']);
+        if ($package) {
+            abort_unless(is_array(data_get($data['assessment']?->answers, 'development_sections')), 422);
+
+            return view('development.report-packages', $data + ['package' => $package]);
+        }
 
         abort_if(array_key_exists($data['plan'], config('development.report_subscriptions')) && ! data_get($data['assessment']?->answers, 'personal_development'), 422);
 
         return view('development.checkout', $data);
+    }
+
+    /** @return list<string> */
+    private function checkoutPlans(): array
+    {
+        return array_keys(config('development.plans') + config('development.report_subscriptions') + config('development.development_packages'));
     }
 
     public function preview(Request $r, string $page)

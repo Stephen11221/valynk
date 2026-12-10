@@ -1,3 +1,4 @@
+@php($familyJourney = !($screenPreview ?? false) && in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -9,12 +10,22 @@
     <link rel="stylesheet" href="{{ asset('css/get-connected.css') }}?v={{ filemtime(public_path('css/get-connected.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/assessment.css') }}?v={{ filemtime(public_path('css/assessment.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/parent-journey.css') }}?v={{ filemtime(public_path('css/parent-journey.css')) }}">
+    @if($familyJourney)
+        <link rel="stylesheet" href="{{ asset('css/family-dashboard.css') }}?v={{ filemtime(public_path('css/family-dashboard.css')) }}">
+        <script src="{{ asset('js/family-dashboard.js') }}?v={{ filemtime(public_path('js/family-dashboard.js')) }}" defer></script>
+    @endif
+    @include('development.partials.flow-styles')
     <script src="{{ asset('js/parent-journey.js') }}?v={{ filemtime(public_path('js/parent-journey.js')) }}" defer></script>
 </head>
-<body class="assessment-page focused-assessment-page reference-journey-page @yield('body-class')">
+<body class="assessment-page focused-assessment-page reference-journey-page development-flow {{ $familyJourney ? 'family-dashboard family-assessment-page' : '' }} @yield('body-class')">
 <a class="connection-skip" href="#journey-form">Skip to form</a>
-@include('development.partials.journey-header')
-<main class="focus-shell">
+@if($familyJourney)
+    @include('account.partials.dashboard-header')
+    @include('account.partials.dashboard-sidebar')
+@else
+    @include('development.partials.journey-header')
+@endif
+<main class="focus-shell {{ $familyJourney ? 'family-journey-shell' : '' }}">
     <aside class="focus-story"><img src="{{ asset('images/about/family.png') }}" alt="A parent supporting her child"><div><h2>@if($activeStage === 2 && !isset($journeySteps))Let’s<br>Get to Know<br><em>Your Child</em>@else Let’s<br>Understand<br><em>Better</em>@endif</h2><p>{{ $activeStage === 2 && !isset($journeySteps) ? 'Please share a few details about your child so we can personalise the assessment and recommend the right support.' : 'A few simple questions (3–5 minutes) to understand your child’s current situation so we can recommend the most relevant support.' }}</p></div></aside>
     <section class="focus-content" aria-labelledby="journey-title">
         <ol class="focus-stepper" aria-label="Your progress">@foreach(($journeySteps ?? ['Sign Up & Quick Questions', 'Child’s Details', 'Full Assessment', 'Preview Report', 'Match & Programmes']) as $label)<li class="{{ $loop->iteration < $activeStage ? 'completed' : '' }}" @if($loop->iteration === $activeStage) aria-current="step" @endif><span>@if($loop->iteration < $activeStage)<i class="fa-solid fa-check" aria-hidden="true"></i>@else{{ $loop->iteration }}@endif</span><p>{{ $label }}</p></li>@endforeach</ol>

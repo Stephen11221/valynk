@@ -8,7 +8,10 @@
 @section('content')
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
-            <div class="institution-heading-label"><button class="institution-menu-toggle" type="button" aria-label="Open institution navigation" aria-expanded="false" aria-controls="institution-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><h1>Notification Settings</h1></div>
+            <div class="institution-heading-label">
+                @include('account.partials.institution-header-brand')
+                <h1>Notification Settings</h1>
+            </div>
             <a class="institution-outline-button" href="{{ route('account.institution.notifications.index') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Notifications</a>
         </header>
         @include('account.partials.status')

@@ -134,7 +134,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/{conversation}/files/{message}', [InstitutionInboxController::class, 'download'])->whereNumber(['conversation', 'message'])->name('download');
     });
     Route::get('/dashboard/institution/{section}', [AccountDashboardController::class, 'institutionSection'])->where('section', 'payments')->name('account.institution.section');
-    Route::get('/dashboard/{page}', [AccountDashboardController::class, 'section'])->where('page', 'assessments|payments|progress|settings|help')->name('account.section');
+    Route::get('/dashboard/{page}', [AccountDashboardController::class, 'section'])->where('page', 'assessments|reports|payments|progress|settings|help')->name('account.section');
     Route::put('/dashboard/profile', [AccountDashboardController::class, 'update'])->name('account.profile.update');
     Route::get('/dashboard/family/documents', [FamilyDocumentController::class, 'index'])->name('account.family.documents');
     Route::post('/dashboard/family/documents', [FamilyDocumentController::class, 'store'])->name('account.family.documents.store');

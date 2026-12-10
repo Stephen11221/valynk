@@ -21,10 +21,14 @@ class SitePage extends Model
     /** @return array<string, array<string, string|null>> */
     public function publicCopy(): array
     {
-        return array_replace_recursive(
-            config('site-page-copy.'.$this->slug, []),
-            $this->content['copy'] ?? [],
-        );
+        $defaults = config('site-page-copy.'.$this->slug, []);
+        $saved = $this->content['copy'] ?? [];
+
+        foreach ($defaults as $section => $fields) {
+            $defaults[$section] = array_replace($fields, array_intersect_key($saved[$section] ?? [], $fields));
+        }
+
+        return $defaults;
     }
 
     public function contactAddress(): string

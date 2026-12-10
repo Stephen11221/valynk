@@ -1,5 +1,5 @@
 <header class="institution-topbar">
-    <button class="institution-menu-toggle" type="button" aria-label="Open institution navigation" aria-expanded="false" aria-controls="institution-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    @include('account.partials.institution-header-brand')
     <form action="{{ route('development.providers') }}" method="GET" role="search" class="institution-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" maxlength="100" placeholder="Search providers and support" aria-label="Search providers"><button type="submit">Search</button></form>
     <a href="{{ route('account.institution.notifications.index') }}" aria-label="Notifications{{ ($institutionUnreadActivity ?? 0) ? ', '.$institutionUnreadActivity.' unread' : '' }}" class="institution-topbar-icon">
             <i class="fa-regular fa-bell" aria-hidden="true"></i>@if ($institutionUnreadActivity ?? 0)<small class="institution-unread-count" aria-hidden="true">{{ $institutionUnreadActivity > 99 ? '99+' : $institutionUnreadActivity }}</small>@endif

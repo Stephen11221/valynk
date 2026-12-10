@@ -11,7 +11,7 @@
     ];
 @endphp
 <div class="review-layout">
-    <div class="review-main">
+    <div class="review-main">  
         <section class="review-card" aria-labelledby="review-title">
             <header class="review-card-heading"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><div><h2 id="review-title">Summary of Your Child’s Information</h2><p>Please review the details below. You can go back to edit if needed.</p></div><a href="{{ route('development.assessment', [$child, 4]) }}" class="review-edit"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Edit</a></header>
             <dl class="review-summary">

@@ -1,5 +1,4 @@
 @php
-    $navigation = $sharedCopy['navigation'];
     $footer = $sharedCopy['footer'];
 @endphp
 
@@ -8,7 +7,7 @@
         <div class="footer-grid">
             <div>
                 <a class="brand footer-brand" href="{{ route('home') }}" aria-label="VALYNK home">
-                    <img src="{{ asset(request()->routeIs('home', 'about', 'how-it-works', 'families', 'providers', 'institutions', 'pricing', 'contact') ? $navigation['marketing_logo_path'] : $navigation['standard_logo_path']) }}" alt="VALYNK" class="brand-logo footer-logo">
+                    <x-valynk-logo :path="$sharedCopy['navigation']['marketing_logo_path'] ?? null" class="brand-logo footer-logo" />
                 </a>
                 <p class="footer-copy">{{ $footer['description'] }}</p>
             </div>

@@ -5,6 +5,10 @@
         @foreach([
             ['house', 'Overview', route('dashboard')],
             ['people-group', 'My Children', route('development.home')],
+            ['clipboard-list', 'Child Assessments', route('account.section', 'assessments')],
+            ['chart-column', 'Development Reports', route('account.section', 'reports')],
+            ['layer-group', 'Development Programmes', route('development.home', ['view' => 'programmes'])],
+            ['chart-line', 'Progress & Milestones', route('account.section', 'progress')],
             ['link', 'Matches', route('development.providers')],
             ['calendar-days', 'Appointments', route('development.bookings')],
             ['comments', 'Messages', ($user->account_type === 'Family' ? route('account.inbox.index') : route('account.chat.index'))],
@@ -12,12 +16,17 @@
             ['folder-open', 'Documents', route('account.family.documents')],
             ['gear', 'Settings', route('account.section', 'settings')],
         ] as [$icon, $label, $url])
-            @php($isActive = url()->current() === $url || ($label === 'My Children' && request()->routeIs('development.child')) || ($label === 'Assessments & Reports' && request()->routeIs('development.assessment', 'development.report')) || ($label === 'My Matches' && request()->routeIs('development.provider')))
+            @php($isActive = match ($label) {
+                'My Children' => request()->routeIs('development.child') || (request()->routeIs('development.home') && request('view') !== 'programmes'),
+                'Child Assessments' => url()->current() === $url || request()->routeIs('development.assessment*', 'development.sections', 'development.mindset', 'development.child.details'),
+                'Development Reports' => url()->current() === $url || request()->routeIs('development.report*', 'development.plans', 'development.checkout'),
+                'Development Programmes' => request()->routeIs('development.matches', 'development.programme', 'development.enquiry') || (request()->routeIs('development.home') && request('view') === 'programmes'),
+                default => url()->current() === $url,
+            })
             @if($label !== 'Documents' || $user->account_type === 'Family')
-                <a href="{{ $url }}" @if($isActive || ($label === 'Matches' && request()->routeIs('development.provider', 'development.matches')) || ($label === 'Appointments' && request()->routeIs('development.bookings')) || ($label === 'Messages' && request()->routeIs('account.chat.*', 'account.inbox.*')) || ($label === 'Payments' && request()->route('page') === 'payments')) aria-current="page" @endif><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>{{ $label }}</a>
+                <a href="{{ $url }}" @if($isActive || ($label === 'Matches' && request()->routeIs('development.provider')) || ($label === 'Messages' && request()->routeIs('account.chat.*', 'account.inbox.*'))) aria-current="page" @endif><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>{{ $label }}</a>
             @endif
         @endforeach
-        <a href="{{ route('account.section', 'assessments') }}" @if(request()->route('page') === 'assessments' || request()->routeIs('development.assessment', 'development.report')) aria-current="page" @endif><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Reports</a>
         <a href="{{ route('account.profile.edit') }}" @if(request()->routeIs('account.profile.*')) aria-current="page" @endif><i class="fa-solid fa-user" aria-hidden="true"></i>My Profile</a>
         <a href="{{ route('account.section', 'help') }}" @if(request()->route('page') === 'help') aria-current="page" @endif><i class="fa-solid fa-headset" aria-hidden="true"></i>Help &amp; Support</a>
     </nav>

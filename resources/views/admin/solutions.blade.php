@@ -6,7 +6,10 @@
 <div class="rounded-xl border border-slate-200 bg-white p-5">
     @if(session('status')) <p role="status" class="mb-4 text-emerald-700">{{ session('status') }}</p> @endif
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <a href="{{ route('solutions') }}" class="text-indigo-700">View public Solutions page →</a>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('solutions') }}" class="text-indigo-700">View public Solutions page →</a>
+            <a href="{{ route('home') }}#featured-solutions" class="text-indigo-700">View homepage solutions →</a>
+        </div>
         <a href="{{ route('admin.solutions.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">Add solution</a>
     </div>
         <section class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4">
@@ -19,7 +22,7 @@
         <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
             @include('admin.solution-image', ['details' => $details])
             <div class="flex flex-1 flex-col gap-3 p-4">
-                <p class="text-xs font-semibold text-indigo-700">{{ $details['is_published'] ? 'Published' : 'Draft' }} · {{ count($details['areas']) }} support areas @if (!empty($details['provider_user_id'])) · Provider submission @endif</p>
+                <p class="text-xs font-semibold text-indigo-700">{{ $details['is_published'] ? 'Published' : 'Draft' }} · {{ count($details['areas']) }} support areas @if (!empty($details['show_on_homepage'])) · Featured on homepage when published @endif @if (!empty($details['provider_user_id'])) · Provider submission @endif</p>
                 <h3 class="font-bold text-slate-900">{{ $details['title'] }}</h3>
                 <p class="text-sm text-slate-500">{{ \Illuminate\Support\Str::limit($details['description'], 150) }}</p>
                 <a href="{{ route('admin.solutions.edit', $key) }}" class="mt-auto rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-semibold text-white">Edit solution<span class="sr-only">: {{ $details['title'] }}</span></a>

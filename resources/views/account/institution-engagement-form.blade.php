@@ -29,7 +29,7 @@
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
             <div class="institution-heading-label">
-                <button class="institution-menu-toggle" type="button" aria-label="Open institution navigation" aria-expanded="false" aria-controls="institution-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+                @include('account.partials.institution-header-brand')
                 <div><h1>{{ $title }}</h1>@if ($record->exists)<p>{{ $record->reference() }}</p>@endif</div>
             </div>
             <a class="institution-outline-button" href="{{ $indexUrl }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Engagements</a>

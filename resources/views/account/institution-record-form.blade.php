@@ -34,7 +34,7 @@
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
             <div class="institution-heading-label">
-                <button class="institution-menu-toggle" type="button" aria-label="Open institution navigation" aria-expanded="false" aria-controls="institution-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+                @include('account.partials.institution-header-brand')
                 <h1>{{ $title }}</h1>
             </div>
             <a class="institution-outline-button" href="{{ route($routePrefix.'.index') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ $isStudent ? 'Students' : 'Referrals & Matches' }}</a>

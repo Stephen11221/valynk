@@ -18,7 +18,7 @@
 <main class="connection-shell assessment-shell">
     <a class="connection-close" href="{{ route('solutions') }}" aria-label="Close and return to solutions"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
     <aside class="connection-story assessment-story">
-        <a class="connection-brand" href="{{ route('home') }}"><img src="{{ asset('logo/logo.jpeg') }}" alt="VALYNK — Connect, Empower, Transform"></a>
+        <a class="connection-brand" href="{{ route('home') }}"><x-valynk-logo /></a>
         <div class="connection-story-copy">
             @if(!in_array($step, [3, 4, 5], true))
             <h2><span>Welcome,</span> <br>Let’s Find the Right Support for Your Child.</h2>
@@ -44,7 +44,7 @@
         <div class="success-report-grid">
             <section class="success-download"><header class="success-card-title"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><div><h2>Your Full Report is Ready</h2><p>Explore a sample report with strengths, growth areas and recommended support.</p></div></header><a class="success-primary" href="{{ route('development.sample.pdf') }}"><i class="fa-solid fa-download" aria-hidden="true"></i> Download Sample Report (PDF)</a><div class="success-download-options"><a href="{{ route('development.sample') }}"><i class="fa-solid fa-eye" aria-hidden="true"></i> View Report Online</a><button type="button" disabled aria-describedby="email-unavailable"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email Me a Copy</button></div><p class="success-email-note" id="email-unavailable">Email delivery is not available in this preview.</p></section>
             <section class="success-samples"><header><h2>Sample Pages from Your Report</h2><a href="{{ route('development.sample') }}">View Full Report →</a></header><div class="success-page-previews">
-                <a class="success-cover" href="{{ route('development.sample.pdf') }}" aria-label="Open sample report PDF"><img src="{{ asset('logo/logo.jpeg') }}" alt="VALYNK"><h3>Child<br>Development<br>Insights</h3><p>A Brighter<br>Tomorrow.<br>Together.</p><span>Sample report</span></a>
+                <a class="success-cover" href="{{ route('development.sample.pdf') }}" aria-label="Open sample report PDF"><x-valynk-logo alt="VALYNK" /><h3>Child<br>Development<br>Insights</h3><p>A Brighter<br>Tomorrow.<br>Together.</p><span>Sample report</span></a>
                 <article class="success-mini-page"><h3>Key Strengths</h3>@foreach(['Curiosity & Learning', 'Creativity', 'Social Skills', 'Learning Attitude'] as $strength)<p><span class="success-mini-bar" aria-hidden="true"></span>{{ $strength }}</p>@endforeach<small>Illustrative examples</small></article>
                 <article class="success-mini-page"><h3>Recommended Support</h3>@foreach(['Mindset Coaching', 'Study Skills Development', 'Emotional Wellbeing', 'Enrichment Activities'] as $support)<p><i class="fa-regular fa-heart" aria-hidden="true"></i>{{ $support }}</p>@endforeach<small>Illustrative examples</small></article>
             </div></section>

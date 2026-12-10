@@ -21,6 +21,14 @@
             background-color: #F8FAFC;
             color: #0F172A;
         }
+        .admin-header-brand {
+            flex: 0 0 clamp(84px, 12vw, 140px);
+        }
+        .admin-header-brand img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
         .admin-sidebar {
             background: linear-gradient(180deg, #050923 0%, #080d2e 100%);
             border-right: 1px solid rgba(148, 163, 184, 0.12);
@@ -66,7 +74,7 @@
                     <div class="flex items-center justify-between gap-3">
                         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
                             <div class="bg-white p-1 rounded-md shadow-sm">
-                                <img src="{{ asset('logo/logo.jpeg') }}" alt="VALYNK Logo" class="h-7 w-auto object-contain">
+                                <x-valynk-logo alt="VALYNK Logo" class="h-7 w-auto object-contain" />
                             </div>
                             <div class="flex flex-col">
                                 <span class="text-sm font-extrabold text-white tracking-wider">VALYNK</span>
@@ -239,6 +247,10 @@
                         <button id="openMobileSidebar" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
                             <i class="fa-solid fa-bars"></i>
                         </button>
+
+                        <a href="{{ route('admin.dashboard') }}" class="admin-header-brand">
+                            <x-valynk-logo />
+                        </a>
 
                         <div class="min-w-0">
                             <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">@yield('header_title', 'Overview')</h1>

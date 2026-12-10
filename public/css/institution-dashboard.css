@@ -734,6 +734,11 @@ body.institution-records main {
     --inst-chart-label: #bac2df;
     --inst-chart-line: #c4abff;
 }
+
+.institution-header-brand { flex: 0 0 clamp(86px, 11vw, 140px); }
+.institution-header-brand img { display: block; width: 100%; height: auto; }
+.institution-topbar .institution-search { min-width: 0; }
+.institution-heading-label { min-width: 0; }
 @media (prefers-color-scheme: dark) {
     [data-institution-theme="system"] .institution-dashboard {
         --inst-chart-grid: #343d61;
