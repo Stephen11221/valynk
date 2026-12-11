@@ -224,3 +224,5 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-admin'])
 });
 
 require __DIR__.'/development.php';
+
+require __DIR__.'/masterclasses.php';

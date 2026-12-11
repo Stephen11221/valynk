@@ -46,54 +46,20 @@
                 'panelId' => 'child-development',
                 'questionIcon' => 'circle-xmark',
                 'summaryIcon' => 'bullseye',
-                'actionUrl' => auth()->check() ? route('development.landing') : route('development.register', ['flow' => 'development']),
-                'showAssessmentIntro' => auth()->check(),
+                'actionUrl' => route('development.landing'),
             ])
             @include('partials.home-support', [
                 'panel' => $copy['adult_support'],
                 'panelId' => 'parent-adult-support',
                 'questionIcon' => 'circle-question',
                 'summaryIcon' => 'seedling',
-                'actionUrl' => auth()->check() ? route('contact') : route('register', ['account_type' => 'Individual']),
+                'actionUrl' => route('parent-support'),
             ])
         </div>
 
-        @auth
-            <dialog class="home-development-dialog" id="development-intro" aria-labelledby="development-intro-title">
-                <div class="home-development-preview">
-                    <img src="{{ asset($copy['child_support']['image_path']) }}" alt="{{ $copy['child_support']['image_description'] }}" loading="lazy">
-                    <div>
-                        <form method="dialog"><button class="home-dialog-close" aria-label="Close assessment introduction">&times;</button></form>
-                        <p class="eyebrow">Child Development Support</p>
-                        <h2 id="development-intro-title">{{ $copy['child_support']['heading'] }} <span>{{ $copy['child_support']['heading_accent'] }}</span></h2>
-                        <p>The free 12-question assessment helps you identify strengths, choose development priorities and review practical next steps.</p>
-                        <div class="home-dialog-actions">
-                            <a class="home-support-action" href="{{ route('development.access') }}">Start My Child’s Free Assessment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                            <a href="{{ route('development.landing') }}">Learn About Child Development</a>
-                        </div>
-                    </div>
-                </div>
-            </dialog>
-        @endauth
-
         <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
             <h2 id="home-category-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{ $copy['child_categories']['heading'] }}</h2>
-            <ul class="home-category-list">
-                @foreach ([
-                    ['academic', 'graduation-cap'],
-                    ['career', 'compass'],
-                    ['talent', 'trophy'],
-                    ['leadership', 'people-group'],
-                    ['digital', 'laptop'],
-                    ['specialised', 'heart-pulse'],
-                ] as [$category, $icon])
-                    <li class="home-category home-category-{{ $category }}">
-                        <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
-                        <h3>{{ $copy['child_categories'][$category.'_title'] }}</h3>
-                        <p>{{ $copy['child_categories'][$category.'_description'] }}</p>
-                    </li>
-                @endforeach
-            </ul>
+            @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
             <a class="home-support-action" href="{{ route('solutions') }}#solutions">
                 {{ $copy['child_categories']['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -219,68 +185,6 @@
                         <em>{{ $copy['impact']['together'] }}</em>
                     </b>
                 </div>
-            </div>
-        </section>
-
-        <section class="shell process" id="how-it-works">
-            <div class="process-intro">
-                <p class="section-label">{{ $copy['matching_process']['how_it_works'] }}</p>
-                <h2><a href="{{ route('how-it-works') }}">{{ $copy['matching_process']['simple_smart_seamless'] }}</a></h2>
-            </div>
-
-            <ol class="steps">
-                @foreach ([
-                    ['clipboard-list', $copy['matching_process']['tell_us_your_need_title'], $copy['matching_process']['tell_us_your_need_description']],
-                    ['chart-pie', $copy['matching_process']['we_match_title'], $copy['matching_process']['we_match_description']],
-                    ['clipboard-check', $copy['matching_process']['review_connect_title'], $copy['matching_process']['review_connect_description']],
-                    ['chart-line', $copy['matching_process']['deliver_impact_title'], $copy['matching_process']['deliver_impact_description']],
-                ] as [$icon, $title, $description])
-                    <li class="step">
-                        <div class="home-step-icon"><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><span class="step-number">{{ $loop->iteration }}</span></div>
-                        <div><strong>{{ $title }}</strong><p>{{ $description }}</p></div>
-                    </li>
-                @endforeach
-            </ol>
-        </section>
-
-        <section class="shell solutions" id="solutions">
-            <p class="section-label">{{ $copy['solutions']['solutions'] }}</p>
-
-            <div class="solution-grid">
-                <article class="solution" id="families">
-                    <div class="solution-icon"><i class="fa-solid fa-people-roof"></i></div>
-                    <h3>{{ $copy['solutions']['for_families'] }}</h3>
-                    <p>{{ $copy['solutions']['for_families_description'] }}</p>
-                    <a href="{{ route('families') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
-
-                <article class="solution" id="providers">
-                    <div class="solution-icon"><i class="fa-solid fa-user-tie"></i></div>
-                    <h3>{{ $copy['solutions']['for_providers'] }}</h3>
-                    <p>{{ $copy['solutions']['for_providers_description'] }}</p>
-                    <a href="{{ route('providers') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
-
-                <article class="solution" id="institutions">
-                    <div class="solution-icon"><i class="fa-solid fa-building-columns"></i></div>
-                    <h3>{{ $copy['solutions']['for_institutions'] }}</h3>
-                    <p>{{ $copy['solutions']['for_institutions_description'] }}</p>
-                    <a href="{{ route('institutions') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
-
-                <article class="solution">
-                    <div class="solution-icon"><i class="fa-solid fa-briefcase"></i></div>
-                    <h3>{{ $copy['solutions']['corporate_solutions'] }}</h3>
-                    <p>{{ $copy['solutions']['corporate_solutions_description'] }}</p>
-                    <a href="{{ route('contact') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
-
-                <article class="solution">
-                    <div class="solution-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-                    <h3>{{ $copy['solutions']['community_impact'] }}</h3>
-                    <p>{{ $copy['solutions']['community_impact_description'] }}</p>
-                    <a href="{{ route('contact') }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
             </div>
         </section>
     </main>

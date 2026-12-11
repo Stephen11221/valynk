@@ -15,9 +15,12 @@ class DevelopmentAssessmentSectionsTest extends TestCase
     public function test_a_parent_can_continue_from_account_access_through_report_and_programme_enquiry(): void
     {
         $this->get(route('home'))
+            ->assertSee('class="home-support-action" href="'.route('development.landing').'"', false)
+            ->assertSee('class="home-support-action" href="'.route('parent-support').'"', false);
+        $this->get(route('development.landing'))
+            ->assertSee('Full Potential.')
             ->assertSee('class="home-support-action" href="'.route('development.register', ['flow' => 'development']).'"', false)
-            ->assertSee('class="home-support-action" href="'.route('register', ['account_type' => 'Individual']).'"', false)
-            ->assertDontSee('data-development-intro');
+            ->assertSee(route('solutions').'#solutions');
         $this->get(route('development.access'))->assertSee(route('development.login'))->assertSee(route('development.register', ['flow' => 'development']));
         $this->get(route('development.register', ['flow' => 'development']))->assertSee('Create Your VALYNK Account');
         $this->post(route('development.register.store'), [
@@ -71,8 +74,11 @@ class DevelopmentAssessmentSectionsTest extends TestCase
     {
         $response = $this->actingAs(User::factory()->create())->get(route('home'));
 
-        $response->assertSee(route('development.access'))->assertSee('data-development-intro')
-            ->assertSee('class="home-support-action" href="'.route('contact').'"', false)
+        $response->assertSee('class="home-support-action" href="'.route('development.landing').'"', false)
+            ->assertSee('class="home-support-action" href="'.route('parent-support').'"', false)
+            ->assertDontSee(route('development.register', ['flow' => 'development']));
+        $this->get(route('development.landing'))
+            ->assertSee('class="home-support-action" href="'.route('development.home').'"', false)
             ->assertDontSee(route('development.register', ['flow' => 'development']));
     }
 

@@ -14,29 +14,33 @@
         <img src="{{ asset($panel['image_path']) }}" alt="{{ $panel['image_description'] }}" decoding="async">
     </div>
 
-    <div class="home-support-details">
-        @foreach (['question' => [$panel['questions_heading'], $questionIcon], 'intervention' => [$panel['interventions_heading'], 'circle-check']] as $type => [$heading, $icon])
-            <div class="home-support-{{ $type }}">
-                <h3>{{ $heading }}</h3>
-                <ul>
-                    @foreach ($panel as $key => $description)
-                        @if (str_starts_with($key, $type.'_'))
-                            <li><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><span>{{ $description }}</span></li>
-                        @endif
-                    @endforeach
-                </ul>
-            </div>
-        @endforeach
-    </div>
+    @isset($comparisonCopy)
+        @include('partials.child-support-comparison', ['panel' => $panel, 'comparisonCopy' => $comparisonCopy])
+    @else
+        <div class="home-support-details">
+            @foreach (['question' => [$panel['questions_heading'], $questionIcon], 'intervention' => [$panel['interventions_heading'], 'circle-check']] as $type => [$heading, $icon])
+                <div class="home-support-{{ $type }}">
+                    <h3>{{ $heading }}</h3>
+                    <ul>
+                        @foreach ($panel as $key => $description)
+                            @if (str_starts_with($key, $type.'_'))
+                                <li><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><span>{{ $description }}</span></li>
+                            @endif
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
+        </div>
+    @endisset
 
     <aside class="home-support-callout">
         <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
-        <p><strong>{{ $panel['callout'] }}</strong> {{ $panel['callout_description'] }}</p>
+        <p><strong>{{ $panel['callout'] }}</strong> <span>{{ $panel['callout_description'] }}</span></p>
     </aside>
 
     <div class="home-support-footer">
         <p><i class="fa-solid fa-{{ $summaryIcon }}" aria-hidden="true"></i>{{ $panel['summary'] }}</p>
-        <a class="home-support-action" href="{{ $actionUrl }}" @if($showAssessmentIntro ?? false) data-development-intro @endif>
+        <a class="home-support-action" href="{{ $actionUrl }}">
             {{ $panel['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
     </div>

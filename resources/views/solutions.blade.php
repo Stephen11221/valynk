@@ -34,14 +34,9 @@
                     <a class="solutions-guide-link" href="{{ route('development.landing') }}"><span>{{ $copy['hero']['not_sure_where_to_start'] }}<strong>{{ $copy['hero']['take_the_guide'] }}</strong></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
-            <p class="solutions-motto">{{ $copy['hero']['motto_line_1'] }}<br>{{ $copy['hero']['motto_line_2'] }}<br>{{ $copy['hero']['motto_line_3'] }}<br>{{ $copy['hero']['motto_line_4'] }}</p>
         </section>
 
-        <section class="solutions-trust" aria-label="Our promise">
-            @foreach ([['shield-halved', $copy['trust']['trusted_providers_title'], $copy['trust']['trusted_providers_description'], 'navy'], ['people-group', $copy['trust']['personalised_matching_title'], $copy['trust']['personalised_matching_description'], 'blue'], ['seedling', $copy['trust']['relevant_at_every_stage_title'], $copy['trust']['relevant_at_every_stage_description'], 'green'], ['star', $copy['trust']['a_brighter_future_title'], $copy['trust']['a_brighter_future_description'], 'gold']] as [$icon, $title, $description, $tone])
-                <div class="trust-item tone-{{ $tone }}"><span class="solution-icon"><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i></span><div><h2>{{ $title }}</h2><p>{{ $description }}</p></div></div>
-            @endforeach
-        </section>
+        @include('partials.child-development-trust', ['trust' => $copy['trust']])
 
         <div class="solutions-layout">
             <div class="solutions-primary">

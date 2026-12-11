@@ -40,13 +40,3 @@ document.querySelectorAll('.site-header a[href^="#"]').forEach((link) => {
         }
     });
 });
-
-const developmentIntro = document.querySelector('#development-intro');
-document.querySelector('[data-development-intro]')?.addEventListener('click', (event) => {
-    if (!developmentIntro?.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-        return;
-    }
-
-    event.preventDefault();
-    developmentIntro.showModal();
-});

@@ -26,9 +26,26 @@ class DevelopmentController extends Controller
 {
     public function landing(): View
     {
-        $page = SitePage::query()->firstWhere('slug', 'solutions') ?? new SitePage(['slug' => 'solutions']);
+        $pages = SitePage::query()->whereIn('slug', ['home', 'solutions'])->get()->keyBy('slug');
+        $page = $pages->get('solutions') ?? new SitePage(['slug' => 'solutions']);
+        $home = $pages->get('home') ?? new SitePage(['slug' => 'home']);
+        $copy = $page->publicCopy();
+        $legacyOverviewDefaults = [
+            'browser_title' => 'Performance, Confidence & Personal Development',
+            'eyebrow' => 'OUR SOLUTIONS',
+            'heading' => 'Performance, Confidence',
+            'heading_accent' => 'Personal Development',
+            'introduction' => 'Build the mindset, habits and personal capabilities for consistent high performance and a fulfilling life.',
+            'find_support' => 'Find support for my child →',
+            'image_path' => 'images/about/family.png',
+            'image_description' => 'A family spending time together',
+        ];
+        $copy['performance_confidence_landing'] = array_replace(
+            config('site-page-copy.solutions.performance_confidence_landing'),
+            array_diff_assoc($copy['performance_confidence_landing'], $legacyOverviewDefaults),
+        );
 
-        return view('development.landing', ['copy' => $page->publicCopy()]);
+        return view('development.landing', ['copy' => $copy, 'sharedCopy' => $home->publicCopy()]);
     }
 
     public function access(Request $request): View|RedirectResponse

@@ -12,6 +12,7 @@
             ['link', 'Matches', route('development.providers')],
             ['calendar-days', 'Appointments', route('development.bookings')],
             ['comments', 'Messages', ($user->account_type === 'Family' ? route('account.inbox.index') : route('account.chat.index'))],
+            ['circle-play', 'Masterclasses', route('masterclasses.dashboard')],
             ['credit-card', 'Payments', route('account.section', 'payments')],
             ['folder-open', 'Documents', route('account.family.documents')],
             ['gear', 'Settings', route('account.section', 'settings')],

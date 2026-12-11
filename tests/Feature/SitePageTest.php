@@ -112,6 +112,37 @@ class SitePageTest extends TestCase
         $this->assertSame(asset($logo), $image?->getAttribute('src'), $headerSelector);
     }
 
+    public function test_public_navbar_links_to_and_marks_the_child_development_page(): void
+    {
+        $home = HTMLDocument::createFromString($this->get(route('home'))->getContent(), LIBXML_NOERROR);
+        $overview = HTMLDocument::createFromString($this->get(route('development.landing'))->getContent(), LIBXML_NOERROR);
+        $link = '#primary-links a[href="'.route('development.landing').'"]';
+
+        $this->assertSame('Child Development', $home->querySelector($link)?->textContent);
+        $this->assertNotNull($overview->querySelector($link.'.active[aria-current="page"]'));
+        $this->assertSame(1, $overview->querySelectorAll('#primary-links [aria-current="page"]')->length);
+    }
+
+    public function test_child_development_replaces_legacy_design_defaults_and_keeps_custom_copy(): void
+    {
+        SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions',
+            'is_published' => true,
+            'content' => ['copy' => ['performance_confidence_landing' => [
+                'heading' => 'Performance, Confidence',
+                'image_path' => 'images/about/family.png',
+                'introduction' => 'Support built around your family’s needs.',
+            ]]],
+        ]);
+
+        $this->get(route('development.landing'))
+            ->assertSee('Unleash Your Child’s')
+            ->assertSee(asset('images/child-development-hero.webp'))
+            ->assertSee(asset('images/child-development-students.webp'))
+            ->assertSee('Support built around your family’s needs.');
+    }
+
     public function test_seeding_preserves_edits_and_populates_database_copy_for_public_pages(): void
     {
         $home = SitePage::query()->create([

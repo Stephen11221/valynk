@@ -6,6 +6,7 @@
 
 @section('content')
 <div class="space-y-6">
+    <a class="inline-flex rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold" href="{{ route('admin.masterclass-payments.index') }}">Masterclass Payments</a>
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-4">
         @foreach($stats as $stat)
             <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
