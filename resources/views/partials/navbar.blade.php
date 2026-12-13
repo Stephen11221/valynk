@@ -4,8 +4,6 @@
         'about' => $navigation['about'],
         'development.landing' => $navigation['child_development'],
         'parent-support' => $navigation['parent_adult_support'],
-        'solutions' => $navigation['solutions'],
-        'families' => $navigation['families'],
         'providers' => $navigation['providers'],
         'institutions' => $navigation['institutions'],
         'contact' => $navigation['contact'],

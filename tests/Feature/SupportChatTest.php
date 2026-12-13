@@ -94,7 +94,7 @@ class SupportChatTest extends TestCase
         $parent = User::factory()->create(['account_type' => 'Family']);
         $this->actingAs($parent);
 
-        foreach (['home', 'about', 'families', 'providers', 'institutions', 'contact', 'solutions', 'development.landing', 'get-connected', 'development.home', 'development.child', 'development.providers', 'development.bookings', 'account.profile.edit', 'dashboard'] as $route) {
+        foreach (['home', 'about', 'providers', 'institutions', 'contact', 'development.landing', 'get-connected', 'development.home', 'development.child', 'development.providers', 'development.bookings', 'account.profile.edit', 'dashboard'] as $route) {
             $response = $this->get(route($route))->assertOk()
                 ->assertSee('Chat with Support')->assertSee(route('account.chat.store'));
             $this->assertSame(1, substr_count($response->getContent(), 'data-support-chat data-feed-url='), $route);
@@ -104,7 +104,7 @@ class SupportChatTest extends TestCase
 
     public function test_guests_do_not_see_chat_box_on_public_pages(): void
     {
-        foreach (['home', 'about', 'contact', 'solutions', 'login', 'development.landing', 'get-connected'] as $route) {
+        foreach (['home', 'about', 'contact', 'login', 'development.landing', 'get-connected'] as $route) {
             $this->get(route($route))->assertOk()->assertDontSee('data-support-chat', false)
                 ->assertDontSee('Support Chat Inbox')->assertDontSee('support-chat.js');
         }
@@ -115,7 +115,7 @@ class SupportChatTest extends TestCase
         $admin = User::factory()->create();
         $admin->forceFill(['is_admin' => true])->save();
 
-        foreach (['home', 'solutions', 'admin.dashboard', 'admin.chat.index'] as $route) {
+        foreach (['home', 'admin.dashboard', 'admin.chat.index'] as $route) {
             $this->actingAs($admin)->get(route($route))->assertOk()
                 ->assertSee('Support Chat Inbox')->assertSee(route('admin.chat.index'))
                 ->assertDontSee('data-support-chat', false);

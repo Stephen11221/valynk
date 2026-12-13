@@ -15,7 +15,7 @@ class SolutionDetailsTest extends TestCase
 
     public function test_each_default_solution_has_its_own_popup(): void
     {
-        $response = $this->get(route('solutions'))->assertOk();
+        $response = $this->get(route('development.landing'))->assertOk();
 
         $response->assertSee('id="solution-performance-confidence"', false)
             ->assertSee('Positive Mindset &amp; Self-Belief', false)
@@ -44,7 +44,7 @@ class SolutionDetailsTest extends TestCase
         $this->assertSame('Keep this heading', $saved['heading']);
         $this->assertSame(['More confidence', 'Better focus'], $saved['solutions']['performance-confidence']['benefits']);
         $this->assertSame('https://example.com/hero.jpg', $saved['solutions']['performance-confidence']['image_url']);
-        $this->get(route('solutions'))->assertOk()->assertSee('Confidence for every child')->assertSee('Personal goals')->assertSee('Find your strengths')->assertSee('Academic, Learning &amp; Excellence', false);
+        $this->get(route('development.landing'))->assertOk()->assertSee('Confidence for every child')->assertSee('Personal goals')->assertSee('Find your strengths')->assertSee('Academic, Learning &amp; Excellence', false);
         $this->get(route('admin.solutions.edit', 'performance-confidence'))->assertSee('Confidence for every child');
     }
 
@@ -56,11 +56,11 @@ class SolutionDetailsTest extends TestCase
         $this->get(route('admin.solutions.create'))->assertOk();
 
         $this->post(route('admin.solutions.store'), $payload)->assertSessionHasNoErrors()->assertRedirect();
-        $this->get(route('solutions'))->assertOk()->assertSee('id="solution-creative-writing"', false);
+        $this->get(route('development.landing'))->assertOk()->assertSee('id="solution-creative-writing"', false);
 
         $payload['is_published'] = 0;
         $this->put(route('admin.solutions.update', 'creative-writing'), $payload)->assertSessionHasNoErrors();
-        $this->get(route('solutions'))->assertDontSee('Creative Writing');
+        $this->get(route('development.landing'))->assertDontSee('Creative Writing');
         $this->get(route('admin.solutions.index'))->assertSee('Creative Writing')->assertSee('Draft');
         $this->assertFalse(SitePage::query()->where('slug', 'solutions')->firstOrFail()->content['solutions']['creative-writing']['is_published']);
     }
@@ -91,7 +91,7 @@ class SolutionDetailsTest extends TestCase
         $this->get(route('admin.solutions.edit', 'creative-writing'))->assertSee('name="show_on_homepage" value="1" checked', false);
 
         auth()->logout();
-        $this->get(route('home'))->assertSee('Creative Writing')->assertSee(route('solutions').'#solution-card-creative-writing')->assertDontSee($create);
+        $this->get(route('home'))->assertSee('Creative Writing')->assertSee(route('development.landing').'#solution-card-creative-writing')->assertDontSee($create);
 
         $this->signInAdmin();
         $update = route('admin.solutions.update', 'creative-writing');
@@ -100,7 +100,7 @@ class SolutionDetailsTest extends TestCase
 
         $this->put($update, [...$payload, 'show_on_homepage' => 0])->assertSessionHasNoErrors();
         $this->get(route('home'))->assertDontSee('Creative Writing');
-        $this->get(route('solutions'))->assertSee('Creative Writing');
+        $this->get(route('development.landing'))->assertSee('Creative Writing');
     }
 
     public function test_homepage_placement_requires_a_published_catalogue_and_a_valid_selection(): void
@@ -140,8 +140,7 @@ class SolutionDetailsTest extends TestCase
         $this->assertSame('get-connected', $submitted['cta_route']);
         $this->assertFalse($submitted['is_published']);
         $this->get(route('account.provider.solutions.index'))->assertSee('Creative Writing')->assertSee('Pending review');
-        $this->get(route('solutions'))->assertDontSee('Creative Writing');
-        $this->get(route('families'))->assertDontSee('Creative Writing');
+        $this->get(route('development.landing'))->assertDontSee('Creative Writing');
         $this->get(route('get-connected', ['solution' => 'creative-writing']))->assertNotFound();
         $this->actingAs($otherProvider)->get(route('account.provider.solutions.index'))->assertDontSee('Creative Writing');
 
@@ -150,7 +149,7 @@ class SolutionDetailsTest extends TestCase
         $this->put(route('admin.solutions.update', 'creative-writing'), [
             ...$this->payload(), 'title' => 'Creative Writing',
         ])->assertSessionHasNoErrors();
-        $this->get(route('solutions'))->assertSee('Creative Writing');
+        $this->get(route('development.landing'))->assertSee('Creative Writing');
         $this->get(route('home'))->assertDontSee('Creative Writing');
         $this->actingAs($provider)->get(route('account.provider.solutions.index'))->assertSee('Creative Writing')->assertSee('Published');
     }
@@ -228,7 +227,7 @@ class SolutionDetailsTest extends TestCase
         $payload['areas'][0]['points'] = '<img src=x onerror=alert(1)>';
         $this->put(route('admin.solutions.update', 'performance-confidence'), $payload)->assertSessionHasNoErrors();
 
-        $this->get(route('solutions'))->assertOk()->assertSee($payload['title'])->assertDontSee($payload['title'], false)
+        $this->get(route('development.landing'))->assertOk()->assertSee($payload['title'])->assertDontSee($payload['title'], false)
             ->assertSee($payload['areas'][0]['points'])->assertDontSee($payload['areas'][0]['points'], false);
     }
 
@@ -244,7 +243,7 @@ class SolutionDetailsTest extends TestCase
         ])->assertSessionHasNoErrors();
 
         $this->assertSame($details, $page->fresh()->content['solutions']);
-        $this->get(route('solutions'))->assertOk()->assertSee('New headline')->assertSee('Find your strengths');
+        $this->get(route('development.landing'))->assertOk()->assertSee('Find your strengths');
     }
 
     public function test_uploaded_image_is_displayed_preserved_replaced_and_removed(): void
@@ -258,7 +257,7 @@ class SolutionDetailsTest extends TestCase
         $page = SitePage::where('slug', 'solutions')->firstOrFail();
         $path = $page->content['solutions']['performance-confidence']['image_path'];
         Storage::disk('public')->assertExists($path);
-        foreach ([route('admin.solutions.index'), route('admin.solutions.edit', 'performance-confidence'), route('solutions')] as $pageUrl) {
+        foreach ([route('admin.solutions.index'), route('admin.solutions.edit', 'performance-confidence'), route('development.landing')] as $pageUrl) {
             $this->get($pageUrl)->assertOk()->assertSee(Storage::disk('public')->url($path));
         }
         unset($payload['image']);

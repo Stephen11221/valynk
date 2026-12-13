@@ -20,7 +20,7 @@ class GetConnectedTest extends TestCase
         $this->get(route('get-connected', ['solution' => 'academic-learning']))->assertOk()
             ->assertSee('Academic, Learning &amp; Excellence', false)->assertSee('Create Your Account')
             ->assertSee('value="academic-learning"', false)->assertSee('PWD Status');
-        $this->get(route('solutions'))->assertOk()->assertSee(route('get-connected', ['solution' => 'academic-learning']));
+        $this->get(route('development.landing'))->assertOk()->assertSee(route('register'));
         $this->get(route('get-connected', ['solution' => 'missing']))->assertNotFound();
     }
 

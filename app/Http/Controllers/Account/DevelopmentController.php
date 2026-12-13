@@ -44,8 +44,9 @@ class DevelopmentController extends Controller
             config('site-page-copy.solutions.performance_confidence_landing'),
             array_diff_assoc($copy['performance_confidence_landing'], $legacyOverviewDefaults),
         );
+        $solutions = $page->publicSolutionDetails();
 
-        return view('development.landing', ['copy' => $copy, 'sharedCopy' => $home->publicCopy()]);
+        return view('development.landing', ['copy' => $copy, 'sharedCopy' => $home->publicCopy(), 'solutions' => $solutions]);
     }
 
     public function access(Request $request): View|RedirectResponse

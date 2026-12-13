@@ -171,7 +171,6 @@ class FamilyDocumentTest extends TestCase
         $this->actingAs($user)->get(route('account.family.documents'))->assertOk()
             ->assertSee('Upload your first document')->assertViewHas('usedBytes', 0)->assertViewHas('fileCount', 0);
         $this->get(route('dashboard'))->assertSee(route('account.family.documents'));
-        $this->get(route('families'))->assertSee(route('account.family.documents'));
     }
 
     public function test_user_provided_file_folder_and_child_names_are_escaped(): void

@@ -64,7 +64,7 @@
                 <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
                     <h2 id="home-category-title">{{ $copy['child_categories']['heading'] }}</h2>
                     @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
-                    <a class="home-support-action" href="{{ route('solutions') }}#solutions">
+                    <a class="home-support-action" href="{{ route('development.landing') }}#solutions">
                         {{ $copy['child_categories']['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </section>
@@ -118,7 +118,7 @@
                                     <div class="home-featured-copy">
                                         <h3>{{ $details['title'] }}</h3>
                                         <p>{{ $details['description'] }}</p>
-                                        <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="{{ $copy['solutions']['explore'] }} {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a href="{{ route('development.landing') }}#solution-card-{{ $key }}" aria-label="{{ $copy['solutions']['explore'] }} {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                     </div>
                                 </article>
                             @endforeach

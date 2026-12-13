@@ -50,7 +50,7 @@
     @elseif($page === 'settings')
         <section class="family-card"><h2>Account & Security</h2><p class="family-muted">Keep your contact details current and manage your account password.</p><div class="family-section-links"><a href="{{ route('account.profile.edit') }}">Edit My Profile & Password →</a>@if($user->account_type === 'Family')<a href="{{ route('account.family.documents') }}">Manage Private Documents →</a>@endif<a href="{{ route('development.home') }}">Manage Child Profiles →</a><a href="{{ route('contact') }}">Request Account Help →</a></div><form action="{{ route('logout') }}" method="POST" class="family-list-item">@csrf<button type="submit">Log Out</button></form></section>
     @else
-        <section class="family-card"><h2>How can we help?</h2><p class="family-muted">Find guidance for your family’s support journey or get in touch with our team.</p><div class="family-section-links"><a href="{{ route('contact') }}">Contact the Support Team →</a><a href="{{ route('families') }}">Family Support →</a><a href="{{ route('development.providers') }}">Find Providers →</a></div></section>
+        <section class="family-card"><h2>How can we help?</h2><p class="family-muted">Find guidance for your family’s support journey or get in touch with our team.</p><div class="family-section-links"><a href="{{ route('contact') }}">Contact the Support Team →</a><a href="{{ route('development.landing') }}">Family Support →</a><a href="{{ route('development.providers') }}">Find Providers →</a></div></section>
     @endif
 </div>
 @endsection

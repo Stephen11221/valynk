@@ -33,7 +33,7 @@ Route::get('/', [SitePageController::class, 'show'])->defaults('slug', 'home')->
 
 Route::get('/about', [SitePageController::class, 'show'])->defaults('slug', 'about')->name('about');
 
-Route::get('/families', [SitePageController::class, 'show'])->defaults('slug', 'families')->name('families');
+Route::permanentRedirect('/families', '/solutions/performance-confidence')->name('families');
 
 Route::get('/providers', [SitePageController::class, 'show'])->defaults('slug', 'providers')->name('providers');
 
@@ -42,7 +42,7 @@ Route::get('/institutions', [SitePageController::class, 'show'])->defaults('slug
 Route::get('/contact', [SitePageController::class, 'show'])->defaults('slug', 'contact')->name('contact');
 Route::post('/contact', ContactController::class)->middleware('throttle:5,1')->name('contact.send');
 
-Route::get('/solutions', [SitePageController::class, 'show'])->defaults('slug', 'solutions')->name('solutions');
+Route::redirect('/solutions', '/solutions/performance-confidence')->name('solutions');
 
 Route::get('/login', [SitePageController::class, 'show'])->defaults('slug', 'login')->name('login');
 

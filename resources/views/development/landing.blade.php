@@ -1,6 +1,5 @@
 @php
     $landing = $copy['performance_confidence_landing'];
-    $categories = $sharedCopy['child_categories'];
 @endphp
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -51,13 +50,28 @@
                 'actionUrl' => auth()->check() ? route('development.home') : route('development.register', ['flow' => 'development']),
             ])
 
-            <section class="child-overview-categories" aria-labelledby="other-support-title">
-                <h2 id="other-support-title">{{ $categories['heading'] }}</h2>
+            <section id="solutions" class="child-overview-categories" aria-labelledby="other-support-title">
+                <h2 id="other-support-title">Explore Child Development Support</h2>
                 <p>{{ $landing['other_support_intro'] }}</p>
-                @include('partials.child-support-categories', ['categories' => $categories])
-                <a class="home-support-action" href="{{ route('solutions') }}#solutions">
-                    {{ $categories['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
+                <div class="solutions-grid">
+                    @foreach ($solutions as $key => $details)
+                        <article id="solution-card-{{ $key }}" class="solution-card tone-{{ $details['tone'] }}">
+                            @if ($details['display_image_url'])
+                                <img class="solution-photo solution-custom-photo" src="{{ $details['display_image_url'] }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                            @else
+                                <div class="solution-photo solution-photo-{{ $details['photo'] }}" aria-hidden="true"></div>
+                            @endif
+                            <div class="solution-card-copy">
+                                <span class="solution-icon"><i class="fa-solid fa-{{ $details['icon'] }}" aria-hidden="true"></i></span>
+                                <h3>{{ $details['title'] }}</h3>
+                                <p>{{ $copy['solutions']['card_descriptions'][$key] ?? $details['description'] }}</p>
+                                <button type="button" class="solution-explore" data-solution-open="solution-{{ $key }}" aria-haspopup="dialog" aria-controls="solution-{{ $key }}" aria-label="Explore {{ $details['title'] }}">
+                                    {{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
             </section>
 
             <details class="child-overview-support-details">
@@ -85,6 +99,10 @@
         </div>
     </main>
 
+    @foreach ($solutions as $key => $details)
+        @include('partials.solution-dialog', ['key' => $key, 'details' => $details, 'copy' => $copy, 'loop' => $loop])
+    @endforeach
+    <script src="{{ asset('js/solutions.js') }}?v={{ filemtime(public_path('js/solutions.js')) }}" defer></script>
     @include('partials.footer')
     @include('partials.authenticated-chat')
 </body>

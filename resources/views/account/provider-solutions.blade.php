@@ -21,7 +21,7 @@
                     </header>
                     <p class="break-words">{{ $solution['description'] }}</p>
                     @if ($solution['is_published'] && $catalogPublished)
-                        <a class="provider-text-link mt-3 inline-block" href="{{ route('solutions') }}#solution-card-{{ $slug }}">View on Solutions →</a>
+                        <a class="provider-text-link mt-3 inline-block" href="{{ route('development.landing') }}#solution-card-{{ $slug }}">View on Child Development →</a>
                     @endif
                 </article>
             @empty

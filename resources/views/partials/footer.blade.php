@@ -15,15 +15,8 @@
             <div class="footer-column">
                 <h3>{{ $footer['platform'] }}</h3>
                 <a href="{{ route('get-connected') }}">{{ $footer['find_the_right_provider'] }}</a>
-                <a href="{{ route('solutions') }}">{{ $footer['solutions'] }}</a>
+                <a href="{{ route('development.landing') }}#solutions">{{ $footer['child_development_journey'] }}</a>
                 <a href="{{ route('development.sample') }}">{{ $footer['match_evidence_report'] }}</a>
-            </div>
-
-            <div class="footer-column">
-                <h3>{{ $footer['for_families'] }}</h3>
-                <a href="{{ route('families') }}">{{ $footer['for_families_overview'] }}</a>
-                <a href="{{ route('development.landing') }}">{{ $footer['child_development_journey'] }}</a>
-                <a href="{{ route('families') }}#family-solutions">{{ $footer['all_family_solutions'] }}</a>
             </div>
 
             <div class="footer-column">

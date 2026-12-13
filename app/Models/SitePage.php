@@ -63,6 +63,30 @@ class SitePage extends Model
         return $solutions;
     }
 
+    /** @return array<string, array<string, mixed>> */
+    public function publicSolutionDetails(): array
+    {
+        $solutions = array_filter(
+            $this->solutionDetails(),
+            fn (array $solution): bool => (bool) ($solution['is_published'] ?? false),
+        );
+
+        foreach ($solutions as &$solution) {
+            $usesLegacyDefaultCta = ! isset($solution['cta_route']) || $solution['cta_route'] === 'get-connected';
+            if ($usesLegacyDefaultCta) {
+                $solution['cta_route'] = 'register';
+            }
+            if (! isset($solution['cta_label'])) {
+                $solution['cta_label'] = $solution['cta_route'] === 'register' ? 'Create Account' : 'Continue';
+            } elseif ($usesLegacyDefaultCta && $solution['cta_label'] === 'Get Connected') {
+                $solution['cta_label'] = 'Create Account';
+            }
+        }
+        unset($solution);
+
+        return $solutions;
+    }
+
     protected function casts(): array
     {
         return [

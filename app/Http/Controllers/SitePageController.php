@@ -17,21 +17,8 @@ class SitePageController extends Controller
         'providers' => 'providers',
         'institutions' => 'institutions',
         'contact' => 'contact',
-        'solutions' => 'solutions',
         'login' => 'login',
         'register' => 'register',
-    ];
-
-    /**
-     * @var list<string>
-     */
-    private const CHILD_DEVELOPMENT_SOLUTION_KEYS = [
-        'academic-learning',
-        'career-discovery',
-        'talent-ability',
-        'leadership-life',
-        'digital-skills',
-        'specialised-support',
     ];
 
     public function show(string $slug): View
@@ -53,28 +40,15 @@ class SitePageController extends Controller
         abort_if($page->exists && ! $page->is_published, 404);
 
         $solutionPage = match ($slug) {
-            'solutions' => $page,
             'home', 'families' => $pages->get('solutions') ?? new SitePage,
             default => null,
         };
 
         $solutions = $solutionPage && $solutionPage->is_published !== false
-            ? array_filter($solutionPage->solutionDetails(), fn (array $solution): bool => $solution['is_published'])
+            ? $solutionPage->publicSolutionDetails()
             : [];
         if ($slug === 'home') {
             $solutions = array_filter($solutions, fn (array $solution): bool => (bool) ($solution['show_on_homepage'] ?? false));
-        }
-        if ($slug === 'solutions') {
-            $solutions = array_intersect_key($solutions, array_flip(self::CHILD_DEVELOPMENT_SOLUTION_KEYS));
-            foreach ($solutions as &$solution) {
-                if ($solution['cta_route'] === 'get-connected') {
-                    $solution['cta_route'] = 'register';
-                    if ($solution['cta_label'] === 'Get Connected') {
-                        $solution['cta_label'] = 'Create Account';
-                    }
-                }
-            }
-            unset($solution);
         }
 
         $data = compact('page', 'copy', 'sharedCopy', 'solutions');

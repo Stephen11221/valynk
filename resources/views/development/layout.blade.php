@@ -29,7 +29,7 @@
 <div class="workspace">
 @endif
 <main id="main">
-@if(isset($wizard))<a class="journey-close" href="{{ route('solutions') }}" aria-label="Close and return to solutions">×</a>@endif
+@if(isset($wizard))<a class="journey-close" href="{{ route('development.landing') }}" aria-label="Close and return to Child Development">×</a>@endif
 @if(isset($preview))<div class="notice preview-notice"><strong>Sample journey</strong> Illustrative programmes, people, scores and transactions. No payment is taken and no booking is created. <a href="{{ route('development.home') }}">Open my account →</a></div>@endif
 @if(session('status'))<div class="notice success" role="status">{{ session('status') }}</div>@endif
 @if($errors->any())<div class="notice error" role="alert"><strong>Please check these details:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif

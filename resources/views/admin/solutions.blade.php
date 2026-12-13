@@ -1,20 +1,20 @@
 @extends('layouts.admin')
 @section('title', 'Solutions')
 @section('header_title', 'Solutions')
-@section('header_subtitle', 'Add solutions, edit their details, and manage the Solutions landing page.')
+@section('header_subtitle', 'Manage the support catalog displayed on the Child Development page.')
 @section('content')
 <div class="rounded-xl border border-slate-200 bg-white p-5">
     @if(session('status')) <p role="status" class="mb-4 text-emerald-700">{{ session('status') }}</p> @endif
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-3">
-            <a href="{{ route('solutions') }}" class="text-indigo-700">View public Solutions page →</a>
+            <a href="{{ route('development.landing') }}" class="text-indigo-700">View Child Development page →</a>
             <a href="{{ route('home') }}#featured-solutions" class="text-indigo-700">View homepage solutions →</a>
         </div>
         <a href="{{ route('admin.solutions.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">Add solution</a>
     </div>
         <section class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4">
-            <div><h2 class="font-bold text-slate-900">Solutions landing page</h2><p class="mt-1 text-sm text-slate-500">Edit the page heading, introduction, search description and publishing status.</p></div>
-            <a href="{{ route('admin.pages.edit', 'solutions') }}" class="rounded-lg border border-indigo-200 px-4 py-2 text-sm font-semibold text-indigo-700">Edit landing page</a>
+            <div><h2 class="font-bold text-slate-900">Child Development page content</h2><p class="mt-1 text-sm text-slate-500">Edit the page copy and its publication settings.</p></div>
+            <a href="{{ route('admin.pages.edit', 'solutions') }}" class="rounded-lg border border-indigo-200 px-4 py-2 text-sm font-semibold text-indigo-700">Edit page content</a>
         </section>
     <h2 class="text-base font-bold text-slate-900">Solution details</h2>
     <div class="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

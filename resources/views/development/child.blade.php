@@ -26,7 +26,7 @@
 @endif
 <a class="connection-skip" href="#connection-form">Skip to account form</a>
 <main class="connection-shell">
-    <a class="connection-close" href="{{ $sectionedAssessment ? route($register ? 'development.access' : 'development.home') : route('solutions') }}" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+    <a class="connection-close" href="{{ $sectionedAssessment ? route($register ? 'development.access' : 'development.home') : route('development.landing') }}" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
     <aside class="connection-story" aria-label="Your selected solution">
         <a class="connection-brand" href="{{ route('home') }}"><x-valynk-logo /></a>
         <div class="connection-story-copy">
@@ -48,7 +48,7 @@
             <ol class="connection-stepper" aria-label="Your progress">@foreach(['Sign Up & Quick Questions', 'Full Assessment', 'Preview Report', 'Match & Programmes'] as $step)<li @if($loop->first) aria-current="step" @endif><span>{{ $loop->iteration }}</span><p>{{ $step }}</p></li>@endforeach</ol>
             <div><h1 id="connection-title">{{ $register ? ($sectionedAssessment ? 'Create Your VALYNK Account' : 'Get Connected') : 'Add Your Child' }}</h1><p>{{ $sectionedAssessment ? 'Add your child’s profile to start the assessment.' : ($register ? 'Create your account and answer a few quick questions so we can understand your needs better. This will only take a few minutes.' : 'Answer a few quick questions so we can understand your child’s needs better.') }}</p></div>
         </header>
-        <div class="connection-selected"><span><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><div><p>Selected Solution</p><h2>{{ $solution['title'] }}</h2></div><a href="{{ route('solutions') }}#solutions">Change</a></div>
+        <div class="connection-selected"><span><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><div><p>Selected Solution</p><h2>{{ $solution['title'] }}</h2></div><a href="{{ route('development.landing') }}#solutions">Change</a></div>
         <div class="connection-columns">
             <form id="connection-form" class="connection-form" method="POST" action="{{ route($register ? 'development.register.store' : 'development.child.store') }}">
                 @csrf

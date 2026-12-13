@@ -43,26 +43,24 @@ class SitePageTest extends TestCase
             ->assertSee("We're Here to Help.");
     }
 
-    public function test_family_solution_links_respect_the_catalogue_publication_status(): void
+    public function test_the_legacy_families_url_permanently_redirects_to_child_development(): void
     {
-        SitePage::query()->create([
-            'slug' => 'solutions',
-            'title' => 'Solutions',
-            'content' => [
-                'solutions' => [
-                    'wellbeing' => array_replace(config('solutions.wellbeing'), ['is_published' => false]),
-                ],
-            ],
-            'is_published' => true,
-        ]);
-
         $this->get(route('families'))
-            ->assertSee(route('solutions').'#solution-card-academic-learning')
-            ->assertDontSee(route('solutions').'#solution-card-wellbeing');
+            ->assertMovedPermanently()
+            ->assertRedirect(route('development.landing'));
     }
 
-    public function test_child_development_solutions_page_shows_the_six_other_support_areas(): void
+    public function test_the_public_homepage_does_not_link_to_the_removed_families_page(): void
     {
+        $this->get(route('home'))
+            ->assertDontSee(route('families'));
+    }
+
+    public function test_child_development_page_shows_all_published_solutions_and_preserves_ctas(): void
+    {
+        $incompleteCta = config('solutions.talent-ability');
+        unset($incompleteCta['cta_label'], $incompleteCta['cta_route']);
+
         SitePage::query()->create([
             'slug' => 'solutions',
             'title' => 'Solutions | VALYNK',
@@ -78,16 +76,16 @@ class SitePageTest extends TestCase
                         'cta_label' => 'Contact Support',
                         'cta_route' => 'contact',
                     ]),
+                    'talent-ability' => $incompleteCta,
                 ],
             ],
             'is_published' => true,
         ]);
 
-        $response = $this->get(route('solutions'))->assertOk()
-            ->assertSee('Other Child')
-            ->assertSee('Development')
-            ->assertSee('Every child is unique.')
-            ->assertSee('Flexible & Accessible');
+        $response = $this->get(route('development.landing'))->assertOk()
+            ->assertSee('Explore Child Development Support')
+            ->assertSee('Academic, Learning &amp; Excellence', false)
+            ->assertSee('Assessments, Therapy &amp; Specialised Support', false);
 
         $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
         $cardIds = [];
@@ -96,14 +94,15 @@ class SitePageTest extends TestCase
         }
 
         $this->assertSame([
+            'solution-card-performance-confidence',
             'solution-card-academic-learning',
             'solution-card-career-discovery',
             'solution-card-talent-ability',
             'solution-card-leadership-life',
+            'solution-card-wellbeing',
             'solution-card-digital-skills',
             'solution-card-specialised-support',
         ], $cardIds);
-        $this->assertSame(5, $document->querySelectorAll('.solutions-promise-item')->length);
 
         $dialogCtas = [];
         foreach ($document->querySelectorAll('dialog.solution-dialog') as $dialog) {
@@ -115,30 +114,20 @@ class SitePageTest extends TestCase
         }
 
         $this->assertSame([
+            'solution-performance-confidence' => ['href' => route('register'), 'label' => 'Create Account'],
             'solution-academic-learning' => ['href' => route('register'), 'label' => 'Create Account'],
             'solution-career-discovery' => ['href' => route('contact'), 'label' => 'Contact Support'],
             'solution-talent-ability' => ['href' => route('register'), 'label' => 'Create Account'],
             'solution-leadership-life' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-wellbeing' => ['href' => route('register'), 'label' => 'Create Account'],
             'solution-digital-skills' => ['href' => route('register'), 'label' => 'Create Account'],
             'solution-specialised-support' => ['href' => route('register'), 'label' => 'Create Account'],
         ], $dialogCtas);
     }
 
-    public function test_child_development_solutions_page_keeps_custom_page_heading_and_intro(): void
+    public function test_legacy_solutions_url_redirects_to_child_development(): void
     {
-        SitePage::query()->create([
-            'slug' => 'solutions',
-            'title' => 'Solutions | VALYNK',
-            'content' => [
-                'heading' => 'Custom Child Development Heading',
-                'intro' => 'Custom support introduction.',
-            ],
-            'is_published' => true,
-        ]);
-
-        $this->get(route('solutions'))
-            ->assertSee('Custom Child Development Heading')
-            ->assertSee('Custom support introduction.');
+        $this->get(route('solutions'))->assertRedirect(route('development.landing'));
     }
 
     public function test_public_pages_and_portals_use_one_navbar_with_the_same_links_and_configured_logo(): void
@@ -159,7 +148,7 @@ class SitePageTest extends TestCase
         $this->assertContains([route('parent-support'), 'Parent Learning'], $links);
 
         $pages = [
-            route('home'), route('solutions'), route('login'), route('register'), route('get-connected'),
+            route('home'), route('development.landing'), route('login'), route('register'), route('get-connected'),
             route('development.sample'), route('development.screens'), route('development.preview', 'success'),
             route('development.screens.show', 'dashboard'), route('masterclasses.index'),
             route('masterclasses.details', ['digital-parenting', 'single']),
@@ -167,6 +156,7 @@ class SitePageTest extends TestCase
         foreach ($pages as $url) {
             $this->assertSharedNavbar($url, $links, $logo);
         }
+        $this->get(route('home'))->assertDontSee('href="'.route('solutions').'"', false);
 
         foreach ([
             'Individual' => ['dashboard', 'account.profile.edit', 'development.child'],
@@ -283,6 +273,7 @@ class SitePageTest extends TestCase
         $link = '#primary-links a[href="'.route('development.landing').'"]';
 
         $this->assertSame('Child Development', $home->querySelector($link)?->textContent);
+        $this->assertNull($home->querySelector('#primary-links a[href="'.route('solutions').'"]'));
         $this->assertNotNull($overview->querySelector($link.'.active[aria-current="page"]'));
         $this->assertSame(1, $overview->querySelectorAll('#primary-links [aria-current="page"]')->length);
     }

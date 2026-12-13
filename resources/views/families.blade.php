@@ -89,7 +89,7 @@
                         <h2>{{ $copy['journey']['explore_all_family_solutions'] }}</h2>
                         <p>{{ $copy['journey']['explore_all_family_solutions_description'] }}</p>
                     </div>
-                    <a href="{{ route('solutions') }}#solutions">{{ $copy['journey']['view_all_solutions'] }} <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('development.landing') }}#solutions">{{ $copy['journey']['view_all_solutions'] }} <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
                 <div class="family-solutions" id="family-solutions">
@@ -112,7 +112,7 @@
                                     <h3>{{ $title }}</h3>
                                     <p>{{ $description }}</p>
                                 </div>
-                                <a class="family-solution-explore" href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="Explore {{ $title }}">{{ $copy['solutions']['explore_solutions'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <a class="family-solution-explore" href="{{ route('development.landing') }}#solution-card-{{ $key }}" aria-label="Explore {{ $title }}">{{ $copy['solutions']['explore_solutions'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </article>
                         @endif
                     @endforeach
