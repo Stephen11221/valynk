@@ -54,8 +54,8 @@ class DevelopmentAssessmentSectionsTest extends TestCase
         $this->get(route('development.report.download', [$assessment, 'report']))->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertSee('Complimentary Summary');
         $this->get(route('development.report.download', [$assessment, 'plan']))->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertSee('Focus and concentration');
 
-        $this->get(route('development.plans', ['assessment' => $assessment->id]))->assertSee('Group Impact Access')->assertSee('Family Duo');
-        $this->get(route('development.checkout', ['assessment' => $assessment->id, 'plan' => 'family-duo', 'method' => 'M-PESA']))
+        $this->get(route('development.plans', ['assessment' => $assessment->getKey()]))->assertSee('Group Impact Access')->assertSee('Family Duo');
+        $this->get(route('development.checkout', ['assessment' => $assessment->getKey(), 'plan' => 'family-duo', 'method' => 'M-PESA']))
             ->assertSee('Payment preview')->assertSee('KSh 350')->assertSee('You selected M-PESA');
 
         $this->get(route('development.matches', $assessment))->assertSee(route('development.programme', [$assessment, 'pap']));
@@ -126,7 +126,7 @@ class DevelopmentAssessmentSectionsTest extends TestCase
         $this->post(route('development.sections.save', [$assessment->child, 1]), ['action' => 'save'])->assertNotFound();
         $this->get(route('development.report.plan', $assessment))->assertNotFound();
         $this->get(route('development.report.download', [$assessment, 'plan']))->assertNotFound();
-        $this->get(route('development.checkout', ['assessment' => $assessment->id, 'plan' => 'child-access', 'method' => 'Card']))->assertNotFound();
+        $this->get(route('development.checkout', ['assessment' => $assessment->getKey(), 'plan' => 'child-access', 'method' => 'Card']))->assertNotFound();
     }
 
     /** @return array<int, array<string, string>> */

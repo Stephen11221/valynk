@@ -56,6 +56,14 @@ class SitePageTest extends TestCase
             ->assertDontSee(route('families'));
     }
 
+    public function test_the_homepage_omits_the_process_and_trust_sections(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('How it works')
+            ->assertDontSee('Why Choose VALYNK?');
+    }
+
     public function test_child_development_page_shows_all_published_solutions_and_preserves_ctas(): void
     {
         $incompleteCta = config('solutions.talent-ability');

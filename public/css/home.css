@@ -621,7 +621,7 @@
     .home-page .home-support-action { min-height: 25px; padding: 3px 8px; }
 
     .home-information {
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
         gap: 8px;
         align-items: start;
     }
@@ -633,7 +633,7 @@
         background: #fff;
     }
 
-    .home-page .home-category-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .home-page .home-category-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .home-page .home-category {
         grid-template-columns: 28px minmax(0, 1fr);
         gap: 6px 8px;

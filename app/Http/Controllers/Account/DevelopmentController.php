@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Notifications\ProviderActivity;
 use App\Services\PersonalDevelopmentReport;
 use App\Services\ProviderReportPdf;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,8 +28,8 @@ class DevelopmentController extends Controller
     public function landing(): View
     {
         $pages = SitePage::query()->whereIn('slug', ['home', 'solutions'])->get()->keyBy('slug');
-        $page = $pages->get('solutions') ?? new SitePage(['slug' => 'solutions']);
-        $home = $pages->get('home') ?? new SitePage(['slug' => 'home']);
+        $page = $pages->get('solutions') ?? SitePage::query()->make(['slug' => 'solutions']);
+        $home = $pages->get('home') ?? SitePage::query()->make(['slug' => 'home']);
         $copy = $page->publicCopy();
         $legacyOverviewDefaults = [
             'browser_title' => 'Performance, Confidence & Personal Development',
@@ -55,7 +56,7 @@ class DevelopmentController extends Controller
             return redirect()->route('development.home');
         }
 
-        $home = SitePage::query()->firstWhere('slug', 'home') ?? new SitePage(['slug' => 'home']);
+        $home = SitePage::query()->firstWhere('slug', 'home') ?? SitePage::query()->make(['slug' => 'home']);
 
         return view('development.access', ['sharedCopy' => $home->publicCopy()]);
     }
@@ -500,7 +501,9 @@ class DevelopmentController extends Controller
     public function matches(Request $request, int $assessment): View
     {
         $assessment = $this->ownedConsentedAssessment($request, $assessment);
-        $providers = ProviderProfile::query()->matchable()->with('user')->get()
+        $providerProfiles = ProviderProfile::query()->matchable()->with('user')->get();
+        /** @var Collection<int, ProviderProfile> $providerProfiles */
+        $providers = $providerProfiles
             ->map(function (ProviderProfile $provider) use ($assessment): array {
                 $evidence = $this->providerRelevance($provider, $assessment->child);
 
@@ -614,11 +617,15 @@ class DevelopmentController extends Controller
 
     public function bookings(Request $r)
     {
+        $enquiries = DevelopmentAssessment::query()->whereHas('child', fn ($query) => $query->where('user_id', $r->user()->id))
+            ->whereNotNull('consented_at')->with('child')->latest()->get();
+        /** @var Collection<int, DevelopmentAssessment> $enquiries */
+        $enquiries = $enquiries
+            ->filter(fn (DevelopmentAssessment $assessment): bool => filled(data_get($assessment->answers, 'programme_enquiry.programme')));
+
         return view('development.bookings', [
             'connections' => DevelopmentConnection::where('user_id', $r->user()->id)->with(['provider.user', 'child', 'appointments'])->latest()->get(),
-            'enquiries' => DevelopmentAssessment::query()->whereHas('child', fn ($query) => $query->where('user_id', $r->user()->id))
-                ->whereNotNull('consented_at')->with('child')->latest()->get()
-                ->filter(fn (DevelopmentAssessment $assessment): bool => filled(data_get($assessment->answers, 'programme_enquiry.programme'))),
+            'enquiries' => $enquiries,
         ]);
     }
 

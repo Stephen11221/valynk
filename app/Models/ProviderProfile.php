@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string|null $category
+ * @property string|null $service
+ */
 class ProviderProfile extends Model
 {
     public const VERIFICATION_STEPS = [
@@ -31,6 +35,10 @@ class ProviderProfile extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @param  Builder<ProviderProfile>  $query
+     * @return Builder<ProviderProfile>
+     */
     #[Scope]
     protected function matchable(Builder $query): Builder
     {

@@ -69,35 +69,6 @@
                     </a>
                 </section>
 
-                <section id="home-process" class="home-process" aria-labelledby="home-process-title">
-                    <div class="home-section-heading">
-                        <h2 id="home-process-title">{{ $copy['matching_process']['how_it_works'] }}</h2>
-                    </div>
-                    <ol class="home-process-steps">
-                        @foreach (['tell_us_your_need', 'we_match', 'review_connect', 'deliver_impact'] as $step)
-                            <li>
-                                <span aria-hidden="true">{{ $loop->iteration }}</span>
-                                <h3>{{ $copy['matching_process'][$step.'_title'] }}</h3>
-                                <p>{{ $copy['matching_process'][$step.'_description'] }}</p>
-                            </li>
-                        @endforeach
-                    </ol>
-                </section>
-
-                <section id="home-trust" class="home-trust" aria-labelledby="home-trust-title">
-                    <h2 id="home-trust-title">Why Choose VALYNK?</h2>
-                    <ul class="home-trust-list">
-                        @foreach (['trusted_verified' => 'shield-halved', 'save_time' => 'clock', 'better_outcomes' => 'people-group', 'wide_network' => 'globe', 'proven_impact' => 'award'] as $point => $icon)
-                            <li>
-                                <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
-                                <div>
-                                    <h3>{{ $copy['trust'][$point] }}</h3>
-                                    <p>{{ $copy['trust'][$point.'_description'] }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                </section>
             </div>
 
             @if ($solutions || auth()->user()?->can('manage-admin'))

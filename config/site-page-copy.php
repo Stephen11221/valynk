@@ -90,7 +90,7 @@ return [
             'digital_description' => 'Develop digital and entrepreneurial skills for a changing world.',
             'specialised_title' => 'Assessments, Therapy & Specialised Support',
             'specialised_description' => 'Find tailored support for specific learning, behavioural or developmental needs.',
-            'action' => 'Explore Other Development Support for Your Child',
+            'action' => 'Explore Other Development Support',
         ],
         'trust' => [
             'trusted_verified' => 'Trusted & Verified',
