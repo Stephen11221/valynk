@@ -68,7 +68,24 @@ class SitePageAdminController extends Controller
         foreach ($copyDefaults as $section => $fields) {
             $rules['copy.'.$section] = ['sometimes', 'array:'.implode(',', array_keys($fields))];
             foreach ($fields as $field => $default) {
-                $rules['copy.'.$section.'.'.$field] = match (true) {
+                $fieldPath = "copy.$section.$field";
+                if (is_array($default)) {
+                    $rules[$fieldPath] = ['sometimes', 'array:'.implode(',', array_keys($default))];
+                    foreach ($default as $key => $nestedDefault) {
+                        $nestedPath = "$fieldPath.$key";
+                        if (is_array($nestedDefault)) {
+                            $rules[$nestedPath] = ['sometimes', 'array:title,description'];
+                            $rules["$nestedPath.title"] = ['required_with:'.$nestedPath, 'string', 'max:180'];
+                            $rules["$nestedPath.description"] = ['required_with:'.$nestedPath, 'string', 'max:2000'];
+                        } else {
+                            $rules[$nestedPath] = ['sometimes', 'required', 'string', 'max:2000'];
+                        }
+                    }
+
+                    continue;
+                }
+
+                $rules[$fieldPath] = match (true) {
                     str_ends_with($field, '_path') => [
                         'sometimes', 'required', 'string', 'max:255',
                         'regex:~\A(?:images|logo|storage)/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:webp|avif|jpe?g|png|gif)\z~i',

@@ -49,7 +49,7 @@ class AdminContentTest extends TestCase
 
         $this->get(route('admin.content'))->assertOk()
             ->assertDontSee('Solution landing content')
-            ->assertViewHas('pages', fn ($pages): bool => $pages->keys()->all() === array_values(array_diff(array_keys(config('site-pages')), ['solutions'])))
+            ->assertViewHas('pages', fn ($pages): bool => $pages->keys()->all() === array_values(array_diff(array_keys(config('site-pages')), ['solutions', 'how-it-works', 'pricing'])))
             ->assertSee(route('admin.solutions.index'));
         $this->get(route('admin.solutions.index'))->assertOk()
             ->assertSee(route('admin.pages.edit', 'solutions'))
@@ -59,6 +59,45 @@ class AdminContentTest extends TestCase
             'title' => 'Updated solutions', 'heading' => 'Find support', 'intro' => 'Explore support areas', 'is_published' => '1',
         ])->assertRedirect(route('admin.solutions.index'));
         $this->assertDatabaseHas('site_pages', ['id' => $page->id, 'title' => 'Updated solutions']);
+    }
+
+    public function test_solutions_page_editor_renders_and_saves_structured_copy(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        $this->get(route('admin.pages.edit', 'solutions'))->assertOk()
+            ->assertSee('copy[solutions][card_descriptions][academic-learning]', false)
+            ->assertSee('copy[solutions][promise_items][0][title]', false)
+            ->assertSee('copy[solutions][promise_items][0][description]', false);
+
+        $this->put(route('admin.pages.update', 'solutions'), [
+            'title' => 'Solutions',
+            'meta_description' => 'Updated solutions page',
+            'heading' => 'Find the right support',
+            'intro' => 'Explore support for your child.',
+            'is_published' => '1',
+            'copy' => [
+                'solutions' => [
+                    'card_descriptions' => [
+                        'academic-learning' => 'Updated learning support description.',
+                    ],
+                    'promise_items' => [
+                        0 => [
+                            'title' => 'Personalised Guidance',
+                            'description' => 'Tailored support for every child.',
+                        ],
+                    ],
+                ],
+            ],
+        ])->assertSessionHasNoErrors()->assertRedirect(route('admin.solutions.index'));
+
+        $copy = SitePage::query()->where('slug', 'solutions')->firstOrFail()->content['copy'];
+        $this->assertSame('Updated learning support description.', $copy['solutions']['card_descriptions']['academic-learning']);
+        $this->assertSame('Personalised Guidance', $copy['solutions']['promise_items'][0]['title']);
+        $this->assertSame('Tailored support for every child.', $copy['solutions']['promise_items'][0]['description']);
+        $this->assertSame('bullseye', $copy['solutions']['promise_items'][0]['icon']);
     }
 
     public function test_every_public_page_has_an_individual_editor_and_saves_without_seeding(): void

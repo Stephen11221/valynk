@@ -89,21 +89,62 @@
                         @php
                             $inputName = "copy[$section][$field]";
                             $errorKey = "copy.$section.$field";
+                            $fieldLabelId = 'field-label-'.str_replace('.', '-', $errorKey);
                             $oldValue = old($errorKey, $value);
                             $inputValue = is_string($oldValue) ? $oldValue : $value;
                         @endphp
-                        <label class="grid gap-1 text-sm font-semibold">
-                            {{ \Illuminate\Support\Str::headline($field) }}
-                            @if (str_ends_with($field, '_path'))
-                                <input name="{{ $inputName }}" value="{{ $inputValue }}" maxlength="255" required class="rounded-lg border border-slate-300 p-2 font-normal">
+                        <div class="grid gap-1 text-sm font-semibold">
+                            <span id="{{ $fieldLabelId }}">{{ \Illuminate\Support\Str::headline($field) }}</span>
+                            @if ($sitePage->slug === 'solutions' && $section === 'solutions' && $field === 'card_descriptions')
+                                <span class="text-xs font-normal text-slate-500">Set the description shown on each solution card.</span>
+                                @foreach (is_array($value) ? $value : [] as $solutionKey => $description)
+                                    @php
+                                        $description = is_string($description) ? $description : '';
+                                        $descriptionPath = "copy.solutions.card_descriptions.$solutionKey";
+                                        $descriptionValue = old($descriptionPath, $description);
+                                        $descriptionValue = is_string($descriptionValue) ? $descriptionValue : $description;
+                                    @endphp
+                                    <label class="mt-2 grid gap-1 text-xs font-semibold">{{ \Illuminate\Support\Str::headline($solutionKey) }}
+                                        <textarea name="copy[solutions][card_descriptions][{{ $solutionKey }}]" maxlength="2000" rows="2" required class="rounded-lg border border-slate-300 p-2 text-sm font-normal">{{ $descriptionValue }}</textarea>
+                                    </label>
+                                    @error($descriptionPath) <span class="text-xs text-rose-700">{{ $message }}</span> @enderror
+                                @endforeach
+                            @elseif ($sitePage->slug === 'solutions' && $section === 'solutions' && $field === 'promise_items')
+                                <span class="text-xs font-normal text-slate-500">Edit the trust-point titles and descriptions shown with the solutions page.</span>
+                                @foreach (is_array($value) ? $value : [] as $index => $item)
+                                    @php
+                                        $item = is_array($item) ? $item : [];
+                                        $titlePath = "copy.solutions.promise_items.$index.title";
+                                        $descriptionPath = "copy.solutions.promise_items.$index.description";
+                                        $title = is_string($item['title'] ?? null) ? $item['title'] : '';
+                                        $description = is_string($item['description'] ?? null) ? $item['description'] : '';
+                                        $titleValue = old($titlePath, $title);
+                                        $descriptionValue = old($descriptionPath, $description);
+                                        $titleValue = is_string($titleValue) ? $titleValue : $title;
+                                        $descriptionValue = is_string($descriptionValue) ? $descriptionValue : $description;
+                                    @endphp
+                                    <fieldset class="mt-2 grid gap-2 rounded-lg border border-slate-200 p-3">
+                                        <legend class="px-1 text-xs font-semibold">Trust point {{ $index + 1 }}</legend>
+                                        <label class="grid gap-1 text-xs font-semibold">Title
+                                            <input name="copy[solutions][promise_items][{{ $index }}][title]" value="{{ $titleValue }}" maxlength="180" required class="rounded-lg border border-slate-300 p-2 text-sm font-normal">
+                                        </label>
+                                        @error($titlePath) <span class="text-xs text-rose-700">{{ $message }}</span> @enderror
+                                        <label class="grid gap-1 text-xs font-semibold">Description
+                                            <textarea name="copy[solutions][promise_items][{{ $index }}][description]" maxlength="2000" rows="2" required class="rounded-lg border border-slate-300 p-2 text-sm font-normal">{{ $descriptionValue }}</textarea>
+                                        </label>
+                                        @error($descriptionPath) <span class="text-xs text-rose-700">{{ $message }}</span> @enderror
+                                    </fieldset>
+                                @endforeach
+                            @elseif (str_ends_with($field, '_path'))
+                                <input name="{{ $inputName }}" value="{{ $inputValue }}" aria-labelledby="{{ $fieldLabelId }}" maxlength="255" required class="rounded-lg border border-slate-300 p-2 font-normal">
                                 <span class="text-xs font-normal text-slate-500">Enter a public image path such as images/home-hero.webp.</span>
                             @elseif ($section === 'contact_details' && $field === 'email_address')
-                                <input type="email" name="{{ $inputName }}" value="{{ $inputValue }}" maxlength="254" class="rounded-lg border border-slate-300 p-2 font-normal">
+                                <input type="email" name="{{ $inputName }}" value="{{ $inputValue }}" aria-labelledby="{{ $fieldLabelId }}" maxlength="254" class="rounded-lg border border-slate-300 p-2 font-normal">
                                 <span class="text-xs font-normal text-slate-500">Leave blank to use the configured contact address.</span>
                             @else
-                                <textarea name="{{ $inputName }}" maxlength="2000" rows="{{ strlen($value ?? '') > 80 ? 3 : 1 }}" required class="rounded-lg border border-slate-300 p-2 font-normal">{{ $inputValue }}</textarea>
+                                <textarea name="{{ $inputName }}" aria-labelledby="{{ $fieldLabelId }}" maxlength="2000" rows="{{ strlen($value ?? '') > 80 ? 3 : 1 }}" required class="rounded-lg border border-slate-300 p-2 font-normal">{{ $inputValue }}</textarea>
                             @endif
-                        </label>
+                        </div>
                         @error($errorKey) <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
                     @endforeach
                 </div>
