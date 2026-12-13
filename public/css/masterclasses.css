@@ -157,10 +157,23 @@
     font-size: 1.12rem;
 }
 .mc-comparison { display: grid; gap: .34rem; margin: 1rem 0; }
-.mc-comparison > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.mc-comparison > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+    align-items: stretch;
+}
+.mc-comparison > div::after {
+    grid-column: 2;
+    grid-row: 1;
+    place-self: center;
+    color: var(--mc-teal);
+    content: ">";
+    font-size: 1.2rem;
+    font-weight: 900;
+}
 .mc-comparison :is(dt, dd) { display: flex; align-items: center; gap: .65rem; margin: 0; padding: .48rem .75rem; border-radius: 12px; }
-.mc-comparison dt { background: #ffedf0; font-weight: 750; }
-.mc-comparison dd { background: #e8f7f7; }
+.mc-comparison dt { grid-column: 1; background: #ffedf0; font-weight: 750; }
+.mc-comparison dd { grid-column: 3; background: #e8f7f7; }
 .mc-comparison dt span { display: grid; place-items: center; flex: 0 0 1.55rem; height: 1.55rem; background: #a42637; color: white; border-radius: 50%; font-weight: 800; }
 .mc-comparison dd i, .mc-checks li::before { color: #087a38; }
 .mc-section { margin-top: clamp(1rem, 3vw, 2.1rem); }
@@ -319,7 +332,11 @@
     .mc-booking-actions { gap: .4rem; }
     .mc-booking-actions .mc-back { border: 0; padding: .18rem; line-height: 1.1; font-size: .75rem; }
     .mc-booking-actions .mc-close { width: 2rem; height: 2rem; }
-    .mc-hero, .mc-checkout, .mc-grid.mc-two, .mc-event, .mc-comparison > div { grid-template-columns: 1fr; }
+    .mc-hero, .mc-checkout, .mc-grid.mc-two, .mc-event { grid-template-columns: 1fr; }
+    .mc-comparison > div { grid-template-columns: 1fr; grid-template-rows: auto 18px auto; }
+    .mc-comparison > div::after { grid-column: 1; grid-row: 2; transform: rotate(90deg); }
+    .mc-comparison dt { grid-column: 1; grid-row: 1; }
+    .mc-comparison dd { grid-column: 1; grid-row: 3; }
     .mc-hero-full > img { border: 0; border-radius: 0; }
     .mc-hero > img { max-height: 235px; min-height: 0; }
     .mc-package-hero { gap: .3rem; }
