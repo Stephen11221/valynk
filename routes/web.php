@@ -206,7 +206,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-admin'])
     Route::get('/transactions', [DashboardController::class, 'transactions'])->name('transactions');
     Route::get('/payments', [DashboardController::class, 'payments'])->name('payments');
     Route::get('/subscriptions', [DashboardController::class, 'subscriptions'])->name('subscriptions');
-    Route::resource('solutions', SolutionController::class)->except(['show', 'destroy']);
+    Route::resource('solutions', SolutionController::class)->except(['show']);
     Route::get('/content', [SitePageAdminController::class, 'index'])->name('content');
     Route::get('/pages/{slug}/edit', [SitePageAdminController::class, 'editPage'])->name('pages.edit');
     Route::put('/pages/{slug}', [SitePageAdminController::class, 'updatePage'])->name('pages.update');

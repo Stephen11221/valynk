@@ -48,4 +48,11 @@ class SolutionController extends Controller
 
         return redirect()->route('admin.solutions.index')->with('status', 'Solution details saved.');
     }
+
+    public function destroy(SolutionCatalog $catalog, string $solution): RedirectResponse
+    {
+        $catalog->delete($solution);
+
+        return redirect()->route('admin.solutions.index')->with('status', 'Solution deleted.');
+    }
 }

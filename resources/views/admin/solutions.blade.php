@@ -25,7 +25,14 @@
                 <p class="text-xs font-semibold text-indigo-700">{{ $details['is_published'] ? 'Published' : 'Draft' }} · {{ count($details['areas']) }} support areas @if (!empty($details['show_on_homepage'])) · Featured on homepage when published @endif @if (!empty($details['provider_user_id'])) · Provider submission @endif</p>
                 <h3 class="font-bold text-slate-900">{{ $details['title'] }}</h3>
                 <p class="text-sm text-slate-500">{{ \Illuminate\Support\Str::limit($details['description'], 150) }}</p>
-                <a href="{{ route('admin.solutions.edit', $key) }}" class="mt-auto rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-semibold text-white">Edit solution<span class="sr-only">: {{ $details['title'] }}</span></a>
+                <div class="mt-auto flex gap-2">
+                    <a href="{{ route('admin.solutions.edit', $key) }}" class="flex-1 rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-semibold text-white">Edit solution<span class="sr-only">: {{ $details['title'] }}</span></a>
+                    <form method="POST" action="{{ route('admin.solutions.destroy', $key) }}" onsubmit="return confirm('Delete this solution?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="rounded-lg border border-rose-200 px-4 py-2 text-sm font-semibold text-rose-700">Delete<span class="sr-only">: {{ $details['title'] }}</span></button>
+                    </form>
+                </div>
             </div>
         </article>
     @endforeach

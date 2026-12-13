@@ -65,17 +65,60 @@ class SolutionDetailsTest extends TestCase
         $this->assertFalse(SitePage::query()->where('slug', 'solutions')->firstOrFail()->content['solutions']['creative-writing']['is_published']);
     }
 
+    public function test_admin_can_delete_and_recreate_a_default_solution(): void
+    {
+        $this->signInAdmin();
+        $this->get(route('admin.solutions.index'))
+            ->assertSee(route('admin.solutions.destroy', 'academic-learning'), false)
+            ->assertSee('name="_method" value="DELETE"', false);
+        $this->delete(route('admin.solutions.destroy', 'academic-learning'))
+            ->assertRedirect(route('admin.solutions.index'))
+            ->assertSessionHas('status', 'Solution deleted.');
+
+        $page = SitePage::query()->where('slug', 'solutions')->firstOrFail();
+        $this->assertContains('academic-learning', $page->content['deleted_solutions']);
+        $this->get(route('admin.solutions.index'))->assertDontSee('Academic, Learning &amp; Excellence', false);
+        $this->get(route('development.landing'))->assertDontSee('Academic, Learning &amp; Excellence', false);
+        $this->get(route('admin.solutions.edit', 'academic-learning'))->assertNotFound();
+
+        $payload = [...$this->payload(), 'title' => 'Academic Learning'];
+        $this->post(route('admin.solutions.store'), $payload)->assertSessionHasNoErrors();
+        $this->assertNotContains('academic-learning', SitePage::query()->where('slug', 'solutions')->firstOrFail()->content['deleted_solutions']);
+        $this->get(route('development.landing'))->assertSee('Academic Learning');
+    }
+
+    public function test_admin_can_delete_a_custom_solution_and_its_uploaded_image(): void
+    {
+        Storage::fake('public');
+        $this->signInAdmin();
+        $payload = [...$this->payload(), 'title' => 'Creative Writing', 'image' => UploadedFile::fake()->image('creative.jpg')];
+        $this->post(route('admin.solutions.store'), $payload)->assertSessionHasNoErrors();
+
+        $page = SitePage::query()->where('slug', 'solutions')->firstOrFail();
+        $imagePath = $page->content['solutions']['creative-writing']['image_path'];
+        Storage::disk('public')->assertExists($imagePath);
+        $this->delete(route('admin.solutions.destroy', 'creative-writing'))
+            ->assertRedirect(route('admin.solutions.index'));
+
+        Storage::disk('public')->assertMissing($imagePath);
+        $this->assertArrayNotHasKey('creative-writing', $page->fresh()->content['solutions']);
+        $this->get(route('admin.solutions.index'))->assertDontSee('Creative Writing');
+        $this->get(route('development.landing'))->assertDontSee('Creative Writing');
+    }
+
     public function test_guests_and_non_admins_cannot_manage_solutions(): void
     {
         $homepageCreate = route('admin.solutions.create', ['show_on_homepage' => 1]);
         $this->get(route('home'))->assertDontSee($homepageCreate);
         $this->get(route('admin.solutions.index'))->assertRedirect(route('login'));
         $this->post(route('admin.solutions.store'), $this->payload())->assertRedirect(route('login'));
+        $this->delete(route('admin.solutions.destroy', 'performance-confidence'))->assertRedirect(route('login'));
         $this->actingAs(User::factory()->create());
         $this->get(route('home'))->assertDontSee($homepageCreate);
         $this->get(route('admin.solutions.edit', 'performance-confidence'))->assertForbidden();
         $this->post(route('admin.solutions.store'), $this->payload())->assertForbidden();
         $this->put(route('admin.solutions.update', 'performance-confidence'), $this->payload())->assertForbidden();
+        $this->delete(route('admin.solutions.destroy', 'performance-confidence'))->assertForbidden();
         $this->assertDatabaseCount('site_pages', 0);
     }
 

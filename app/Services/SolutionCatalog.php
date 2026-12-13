@@ -106,6 +106,12 @@ class SolutionCatalog
                     $data['image_path'] = $uploadedPath;
                 }
                 $content = $page->content ?? [];
+                if (isset($content['deleted_solutions'])) {
+                    $content['deleted_solutions'] = array_values(array_filter(
+                        (array) $content['deleted_solutions'],
+                        fn ($deletedSolution): bool => is_string($deletedSolution) && $deletedSolution !== $solution,
+                    ));
+                }
                 $content['solutions'][$solution] = $data;
                 $page->update(['content' => $content]);
             });
@@ -117,6 +123,37 @@ class SolutionCatalog
         }
         if ($oldImagePath && ($uploadedPath || $removeImage)) {
             Storage::disk('public')->delete($oldImagePath);
+        }
+    }
+
+    public function delete(string $solution): void
+    {
+        $imagePath = null;
+
+        DB::transaction(function () use ($solution, &$imagePath): void {
+            SitePage::query()->firstOrCreate(['slug' => 'solutions'], [
+                'title' => 'Solutions | VALYNK', 'content' => [], 'is_published' => true,
+            ]);
+            $page = SitePage::query()->where('slug', 'solutions')->lockForUpdate()->firstOrFail();
+            $solutions = $page->solutionDetails();
+            abort_unless(array_key_exists($solution, $solutions), 404);
+
+            $imagePath = $solutions[$solution]['image_path'] ?? null;
+            $content = $page->content ?? [];
+            if (isset($content['solutions']) && is_array($content['solutions'])) {
+                unset($content['solutions'][$solution]);
+            }
+            if (array_key_exists($solution, config('solutions'))) {
+                $deletedSolutions = array_filter((array) ($content['deleted_solutions'] ?? []), 'is_string');
+                $deletedSolutions[] = $solution;
+                $content['deleted_solutions'] = array_values(array_unique($deletedSolutions));
+            }
+
+            $page->update(['content' => $content]);
+        });
+
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
         }
     }
 

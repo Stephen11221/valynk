@@ -53,6 +53,11 @@ class SitePage extends Model
     public function solutionDetails(): array
     {
         $solutions = array_replace(config('solutions'), $this->content['solutions'] ?? []);
+        $deletedSolutions = array_filter((array) ($this->content['deleted_solutions'] ?? []), 'is_string');
+        foreach ($deletedSolutions as $deletedSolution) {
+            unset($solutions[$deletedSolution]);
+        }
+
         foreach ($solutions as &$details) {
             $details['display_image_url'] = ! empty($details['image_path'])
                 ? Storage::disk('public')->url($details['image_path'])
