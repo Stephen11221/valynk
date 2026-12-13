@@ -1,8 +1,7 @@
-<header class="mc-top">
+<div class="mc-booking-actions">
     <a class="mc-back" href="{{ $backUrl }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ $backLabel }}</a>
-    <a href="{{ route('home') }}" aria-label="VALYNK home"><x-valynk-logo class="mc-logo" /></a>
     <a class="mc-close" href="{{ $closeUrl ?? route('masterclasses.index') }}" aria-label="Close and return"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
-</header>
+</div>
 @if (isset($step))
     <ol class="mc-steps" aria-label="Booking progress">
         @foreach (['Choose Package', 'Enter Details', 'Confirm & Pay', 'Booking Complete'] as $label)

@@ -19,8 +19,6 @@
     <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="text-lg font-bold text-slate-900">Find your next step</h2>
         <p class="mt-3 text-sm text-slate-600">Learn how VALYNK connects you with suitable services.</p>
-        <a href="{{ route('how-it-works') }}" class="mt-5 inline-block text-sm font-semibold text-indigo-700 hover:underline">How it works →</a>
-        <a href="{{ route('pricing') }}" class="mt-3 block text-sm font-semibold text-indigo-700 hover:underline">View pricing →</a>
     </section>
 </div>
 @endsection

@@ -17,10 +17,19 @@
 }
 
 .development-screen {
+    --development-gutter: clamp(16px, 2.5vw, 34px);
     display: grid;
     gap: 14px;
-    padding: clamp(16px, 2.5vw, 34px);
+    padding: var(--development-gutter);
     font-family: 'DM Sans', sans-serif;
+}
+
+.development-plan-top {
+    width: calc(100% + var(--development-gutter) + var(--development-gutter));
+    margin: calc(0px - var(--development-gutter)) calc(0px - var(--development-gutter)) 0;
+    padding: var(--development-gutter);
+    border-bottom: 1px solid var(--development-border);
+    background: #fff;
 }
 
 .development-flow.family-dashboard > main > .development-screen { margin: 0; }

@@ -14,7 +14,9 @@ class SitePageAdminController extends Controller
     public function index(): View
     {
         $saved = SitePage::query()->whereIn('slug', array_keys(config('site-pages')))->get()->keyBy('slug');
-        $pages = collect(config('site-pages'))->except('solutions')->map(fn (array $defaults, string $slug): SitePage => $saved->get($slug) ?? new SitePage($defaults));
+        $pages = collect(config('site-pages'))
+            ->except(['solutions', 'how-it-works', 'pricing'])
+            ->map(fn (array $defaults, string $slug): SitePage => $saved->get($slug) ?? new SitePage($defaults));
 
         return view('admin.content', compact('pages'));
     }
@@ -26,7 +28,11 @@ class SitePageAdminController extends Controller
         $sitePage->content = array_replace(config('site-pages.'.$sitePage->slug.'.content', []), $sitePage->content ?? []);
         $copy = $sitePage->publicCopy();
 
-        return view('admin.content-edit', compact('sitePage', 'copy'));
+        return view('admin.content-edit', [
+            'sitePage' => $sitePage,
+            'copy' => $copy,
+            'masterclassRates' => $sitePage->slug === 'pricing' ? $sitePage->masterclassRates() : null,
+        ]);
     }
 
     public function editPage(string $slug): View
@@ -73,23 +79,48 @@ class SitePageAdminController extends Controller
             }
         }
 
-        $data = $request->validate($rules);
+        if ($sitePage->slug === 'pricing') {
+            $rules += [
+                'masterclass_rates' => ['sometimes', 'array:single,growth,group,group_discount'],
+                'masterclass_rates.single' => ['sometimes', 'required', 'integer', 'min:1', 'max:1000000'],
+                'masterclass_rates.growth' => ['sometimes', 'required', 'integer', 'min:1', 'max:1000000'],
+                'masterclass_rates.group' => ['sometimes', 'required', 'integer', 'min:1', 'max:10000'],
+                'masterclass_rates.group_discount' => ['sometimes', 'required', 'integer', 'min:0', 'max:99'],
+            ];
+        }
+
+        $data = $request->validate($rules, [], [
+            'masterclass_rates.single' => 'single masterclass price',
+            'masterclass_rates.growth' => 'Growth Pass price',
+            'masterclass_rates.group' => 'group rate per credit',
+            'masterclass_rates.group_discount' => 'group discount',
+        ]);
 
         DB::transaction(function () use ($sitePage, $data): void {
             SitePage::query()->firstOrCreate(['slug' => $sitePage->slug], config('site-pages.'.$sitePage->slug));
             $sitePage = SitePage::query()->where('slug', $sitePage->slug)->lockForUpdate()->firstOrFail();
+            $content = array_replace($sitePage->content ?? [], [
+                'eyebrow' => $data['eyebrow'] ?? '',
+                'heading' => $data['heading'],
+                'intro' => $data['intro'],
+                'copy' => array_replace_recursive($sitePage->publicCopy(), $data['copy'] ?? []),
+            ]);
+
+            if (isset($data['masterclass_rates'])) {
+                $content['masterclass_rates'] = array_replace($sitePage->masterclassRates(), array_map(intval(...), $data['masterclass_rates']));
+            }
+
             $sitePage->update([
                 'title' => $data['title'],
                 'meta_description' => $data['meta_description'] ?? null,
-                'content' => array_replace($sitePage->content ?? [], [
-                    'eyebrow' => $data['eyebrow'] ?? '',
-                    'heading' => $data['heading'],
-                    'intro' => $data['intro'],
-                    'copy' => array_replace_recursive($sitePage->publicCopy(), $data['copy'] ?? []),
-                ]),
+                'content' => $content,
                 'is_published' => (bool) $data['is_published'],
             ]);
         });
+
+        if ($sitePage->slug === 'pricing') {
+            return redirect()->route('admin.pages.edit', 'pricing')->with('status', 'Pricing saved.');
+        }
 
         return redirect()->route($sitePage->slug === 'solutions' ? 'admin.solutions.index' : 'admin.content')->with('status', 'Page saved.');
     }

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/payment-success.css') }}?v={{ filemtime(public_path('css/payment-success.css')) }}">
 </head>
 <body class="assessment-page assessment-support-page payment-success-page">
+@include('partials.navbar')
 <a class="connection-skip" href="#success-content">Skip to report options</a>
 <main class="connection-shell assessment-shell">
     <a class="connection-close" href="{{ route('solutions') }}" aria-label="Close and return to solutions"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>

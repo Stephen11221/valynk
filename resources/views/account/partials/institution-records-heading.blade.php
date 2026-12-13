@@ -1,6 +1,5 @@
 <header class="institution-page-heading institution-records-heading">
     <div class="institution-heading-label">
-        @include('account.partials.institution-header-brand')
         <div>
             <h1>{{ $title }}</h1>
             <p>{{ $description }}</p>

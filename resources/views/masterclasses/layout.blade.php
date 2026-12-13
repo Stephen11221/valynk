@@ -17,9 +17,7 @@
     <link rel="stylesheet" href="{{ asset('css/masterclasses.css') }}?v={{ filemtime(public_path('css/masterclasses.css')) }}">
 </head>
 <body @class(['mc-site', 'marketing-page' => isset($sharedCopy), 'mc-dashboard-body' => $dashboardLayout ?? false])>
-    @if (isset($sharedCopy))
-        @include('partials.navbar')
-    @endif
+    @include('partials.navbar')
     @yield('content')
     @if (isset($sharedCopy))
         @include('partials.footer')

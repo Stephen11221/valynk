@@ -23,3 +23,9 @@
 .development-header-brand img { display: block; width: 100%; height: auto; }
 .topbar .search { min-width: 0; }
 .topbar .search input { flex: 1; min-width: 0; }
+
+
+.development-sidebar-search { display: grid; gap: .35rem; padding: 0 14px; margin: 15px 0; }
+.development-sidebar-search div { display: flex; gap: .35rem; }
+.development-sidebar-search input { width: 100%; min-width: 0; border: 1px solid #8ea1ba; border-radius: 6px; }
+.development-sidebar-search button { padding: .32rem .5rem; color: #fff; background: transparent; border: 1px solid #8ea1ba; border-radius: 6px; }

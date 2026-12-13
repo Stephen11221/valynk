@@ -1,5 +1,3 @@
-@include('development.partials.journey-header')
-
 <main class="focus-shell">
     <aside class="focus-story">
         <img src="{{ asset('images/about/family.png') }}" alt="A parent supporting her child">

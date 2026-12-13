@@ -15,7 +15,6 @@
             <div class="footer-column">
                 <h3>{{ $footer['platform'] }}</h3>
                 <a href="{{ route('get-connected') }}">{{ $footer['find_the_right_provider'] }}</a>
-                <a href="{{ route('how-it-works') }}">{{ $footer['how_it_works'] }}</a>
                 <a href="{{ route('solutions') }}">{{ $footer['solutions'] }}</a>
                 <a href="{{ route('development.sample') }}">{{ $footer['match_evidence_report'] }}</a>
             </div>
@@ -44,7 +43,6 @@
             <div class="footer-column">
                 <h3>{{ $footer['company'] }}</h3>
                 <a href="{{ route('about') }}">{{ $footer['about_valynk'] }}</a>
-                <a href="{{ route('pricing') }}">{{ $footer['pricing'] }}</a>
                 <a href="{{ route('contact') }}">{{ $footer['contact_us'] }}</a>
             </div>
 

@@ -1,6 +1,12 @@
 .register-page {
     --orange: #f47b00;
     --ink: #071534;
+    --valynk-type-title: clamp(1.875rem, 2.5vw, 2.375rem);
+    --valynk-type-section: 1.25rem;
+    --valynk-type-card: 1.0625rem;
+    --valynk-type-body: 0.875rem;
+    --valynk-type-action: 0.8125rem;
+    --valynk-type-supporting: 0.75rem;
     min-height: 100vh;
     background: #f5f7fa;
     color: var(--ink);

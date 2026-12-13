@@ -31,6 +31,19 @@ class SitePage extends Model
         return $defaults;
     }
 
+    /** @return array{single: int, growth: int, group: int, group_discount: int} */
+    public function masterclassRates(): array
+    {
+        $defaults = [
+            'single' => config('masterclasses.plans.single.price'),
+            'growth' => config('masterclasses.plans.growth.price'),
+            'group' => config('masterclasses.plans.group.price'),
+            'group_discount' => config('masterclasses.group_discount'),
+        ];
+
+        return array_replace($defaults, array_intersect_key($this->content['masterclass_rates'] ?? [], $defaults));
+    }
+
     public function contactAddress(): string
     {
         return ($this->content['copy']['contact_details']['email_address'] ?? null) ?: config('mail.contact_address');

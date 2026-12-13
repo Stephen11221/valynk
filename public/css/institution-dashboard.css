@@ -746,3 +746,5 @@ body.institution-records main {
         --inst-chart-line: #c4abff;
     }
 }
+
+body.institution-dashboard .institution-sidebar { inset-block-start: var(--valynk-nav-height); }

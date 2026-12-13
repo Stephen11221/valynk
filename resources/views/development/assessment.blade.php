@@ -22,8 +22,9 @@
 @endif
 </head>
 <body class="{{ $focusedAssessment ? 'focused-assessment-page' : '' }} {{ $usesFamilyDashboard ? 'family-dashboard family-assessment-page' : '' }} assessment-page {{ $step === 2 ? 'assessment-needs-page' : ($step >= 3 ? 'assessment-support-page'.($step === 4 ? ' assessment-child-page' : ($step === 5 ? ' assessment-review-page'.($plansPage ? ' assessment-plans-page'.($checkoutPage ? ' assessment-checkout-page' : '') : '') : '')) : '') }}">
+@include('partials.navbar')
 @if($usesFamilyDashboard)
-@include('account.partials.dashboard-header')
+@include('partials.workspace-menu', ['toggleClass' => 'family-menu-toggle', 'sidebarId' => 'family-sidebar'])
 @include('account.partials.dashboard-sidebar')
 @endif
 <a class="connection-skip" href="#assessment-form">Skip to assessment</a>

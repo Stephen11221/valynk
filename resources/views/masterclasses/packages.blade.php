@@ -1,6 +1,7 @@
 @extends('masterclasses.layout')
 @section('title', 'Masterclass Booking Options')
 @section('content')
+@php($growthSavings = $plans['single']['price'] * $plans['growth']['credits'] - $plans['growth']['price'])
 <main class="mc-shell">
     @include('masterclasses.header', ['backUrl' => route('masterclasses.index'), 'backLabel' => 'Back to Masterclasses', 'step' => 1])
     <section class="mc-hero mc-package-hero">
@@ -18,13 +19,13 @@
                 <article class="mc-card mc-option {{ $key }}">
                     <i class="fa-solid fa-{{ $package['icon'] }} mc-option-icon" aria-hidden="true"></i>
                     <h3>{{ $package['name'] }}</h3>
-                    <p class="mc-price">{{ $key === 'group' ? 'Volume discounts' : 'KSh '.number_format($package['price']) }}</p>
+                    <p class="mc-price">{{ $key === 'group' ? 'KSh '.number_format($package['price']).' per credit' : 'KSh '.number_format($package['price']) }}</p>
                     <p>{{ $package['description'] }}</p>
                     <ul class="mc-checks">
                         @foreach (match ($key) {
                             'single' => ['Attend live or watch later', 'Gift one person free', 'Ask questions from your account'],
-                            'growth' => ['Save KSh 200 on six sessions', 'Gift one person per masterclass', 'Credits valid for 12 months'],
-                            'group' => ['Sponsor employees, parents or members', 'Flexible allocations of 6, 12 or 24 credits', 'Track access and credit use'],
+                            'growth' => [$growthSavings > 0 ? 'Save KSh '.number_format($growthSavings).' on six sessions' : 'Use credits across six sessions', 'Gift one person per masterclass', 'Credits valid for 12 months'],
+                            'group' => [$discount > 0 ? $discount.'% group discount' : 'Sponsor employees, parents or members', 'Flexible allocations of 6, 12 or 24 credits', 'Track access and credit use'],
                         } as $benefit)
                             <li>{{ $benefit }}</li>
                         @endforeach

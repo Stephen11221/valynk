@@ -1,0 +1,144 @@
+:root { --valynk-nav-height: 64px; }
+
+body > .site-header.valynk-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: block;
+    width: 100%;
+    height: var(--valynk-nav-height);
+    margin: 0;
+    padding: 0;
+    background: #05182c;
+    color: white;
+    border-bottom: 1px solid #294156;
+    box-shadow: 0 4px 18px #00141b24;
+    backdrop-filter: none;
+    font: 700 var(--valynk-type-navigation)/1.25 "DM Sans", system-ui, sans-serif;
+}
+
+.valynk-nav *, .valynk-nav *::before, .valynk-nav *::after { box-sizing: border-box; }
+
+.valynk-nav-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(.6rem, 1.15vw, 1.15rem);
+    width: min(100% - 36px, 1540px);
+    height: 100%;
+    margin-inline: auto;
+}
+
+.valynk-nav :is(a, button, summary) { color: inherit; font: inherit; text-decoration: none; }
+.valynk-nav :is(button, summary) { cursor: pointer; }
+.valynk-nav :is(a, button, summary, input):focus-visible { outline: 2px solid #ffb440; outline-offset: 3px; }
+.valynk-nav-brand { flex: 0 0 clamp(106px, 10.5vw, 160px); }
+.valynk-nav-brand img { display: block; width: 100%; height: 44px; object-fit: contain; object-position: left; }
+.valynk-nav-links, .valynk-nav-actions { display: flex; align-items: center; }
+.valynk-nav-links { flex: 1 1 auto; justify-content: center; gap: clamp(.55rem, 1vw, 1rem); }
+.valynk-nav-links > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: .2rem 0;
+    border-block: 2px solid transparent;
+    text-align: center;
+}
+.valynk-nav-links > a:is(.active, :hover) { border-bottom-color: #ff931c; color: #ffac44; }
+.valynk-nav-actions { gap: .55rem; margin-left: auto; }
+.valynk-nav :is(.valynk-nav-icon-button, .valynk-nav-button, .valynk-nav-toggle) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 38px;
+    padding: .4rem .66rem;
+    border: 1px solid #50657a;
+    border-radius: 7px;
+    background: transparent;
+    white-space: nowrap;
+}
+.valynk-nav .valynk-nav-login { background: #ff9b19; border-color: #ff9b19; color: #101924; }
+.valynk-nav .valynk-nav-toggle { display: none; width: 38px; }
+.valynk-menu-icon { width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px currentColor, 0 5px currentColor; }
+.valynk-search-icon { position: relative; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; margin: 0 3px 3px 0; }
+.valynk-search-icon::after { content: ""; position: absolute; left: 8px; top: 8px; width: 6px; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(45deg); transform-origin: left; }
+.valynk-nav-popover { position: static; }
+.valynk-nav-popover summary { list-style: none; }
+.valynk-nav-popover summary::-webkit-details-marker { display: none; }
+.valynk-nav-popover > .valynk-nav-panel {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: max(12px, calc((100% - 1540px) / 2));
+    width: min(296px, calc(100vw - 24px));
+    max-height: min(440px, calc(100dvh - var(--valynk-nav-height) - 15px));
+    overflow: auto;
+    padding: .6rem;
+    border: 1px solid #d6e0e8;
+    border-radius: 9px;
+    background: white;
+    color: #061a32;
+    box-shadow: 0 12px 32px #00182935;
+}
+.valynk-account-menu > .valynk-nav-panel { width: min(215px, calc(100vw - 24px)); }
+.valynk-nav-panel label, .valynk-account-name { display: block; margin: .3rem; }
+.valynk-account-name { overflow-wrap: anywhere; }
+.valynk-nav-panel input { width: 100%; margin-bottom: .35rem; padding: .5rem; border: 1px solid #9cafc0; border-radius: 5px; color: #061a32; font: inherit; }
+.valynk-nav-panel ul { list-style: none; margin: 0; padding: 0; }
+.valynk-nav-panel :is(a, button) { display: block; width: 100%; padding: .48rem .5rem; border: 0; border-radius: 4px; background: transparent; text-align: left; }
+.valynk-nav-panel :is(a, button):hover { background: #e9f2fb; color: #061a32; }
+.valynk-nav [hidden] { display: none !important; }
+
+body:is(.marketing-page, .solutions-page) > .valynk-nav ~ main,
+body > .valynk-nav + main { margin-top: 0; }
+html:has(.valynk-nav) { scroll-padding-top: var(--valynk-nav-height); }
+body:has(> .valynk-nav) { min-width: 0; overflow-x: clip; }
+body:is(.connection-onboarding, .assessment-page):has(> .valynk-nav) { padding: 0; }
+body:is(.connection-onboarding, .assessment-page):not(.family-dashboard) > .valynk-nav ~ .connection-shell {
+    width: min(1580px, calc(100% - clamp(16px, 4vw, 48px)));
+    margin: 14px auto;
+}
+body > .valynk-workspace-menu {
+    display: none;
+    align-items: center;
+    gap: .55rem;
+    margin: .5rem 0 .7rem .8rem;
+    padding: .45rem .65rem;
+    border: 1px solid #8298ab;
+    border-radius: 6px;
+    background: white;
+    color: #05182c;
+    font: 700 var(--valynk-type-navigation)/1.25 "DM Sans", system-ui, sans-serif;
+}
+.valynk-development-sidebar { top: var(--valynk-nav-height); }
+.valynk-admin-page #adminSidebar { top: var(--valynk-nav-height); height: calc(100dvh - var(--valynk-nav-height)); }
+
+@media (max-width: 1120px) {
+    .valynk-nav .valynk-nav-toggle { display: inline-flex; order: 3; }
+    .valynk-nav-links {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100dvh - var(--valynk-nav-height));
+        overflow: auto;
+        padding: .45rem max(14px, 3vw) .65rem;
+        background: #05182c;
+        box-shadow: 0 12px 32px #00182950;
+    }
+    .valynk-nav-toggle[aria-expanded="true"] + .valynk-nav-links { display: grid; }
+    .valynk-nav-links > a { justify-content: flex-start; min-height: 35px; text-align: left; }
+}
+@media (max-width: 780px) {
+    :root { --valynk-nav-height: 60px; }
+    .valynk-nav-inner { width: calc(100% - 20px); gap: .42rem; }
+    .valynk-nav-actions { gap: .42rem; }
+    .valynk-nav :is(.valynk-nav-icon-button, .valynk-nav-button, .valynk-nav-toggle) { min-height: 36px; padding-inline: .48rem; }
+    .valynk-nav-brand { flex-basis: 92px; }
+    body > .valynk-workspace-menu.provider-menu-toggle { display: inline-flex; }
+}
+@media (max-width: 760px) {
+    body > .valynk-workspace-menu:is(.family-menu-toggle, .institution-menu-toggle, .menu-toggle) { display: inline-flex; }
+}
+@media print {
+    body > .site-header.valynk-nav, .valynk-workspace-menu { display: none !important; }
+}

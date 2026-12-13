@@ -33,15 +33,11 @@ Route::get('/', [SitePageController::class, 'show'])->defaults('slug', 'home')->
 
 Route::get('/about', [SitePageController::class, 'show'])->defaults('slug', 'about')->name('about');
 
-Route::get('/how-it-works', [SitePageController::class, 'show'])->defaults('slug', 'how-it-works')->name('how-it-works');
-
 Route::get('/families', [SitePageController::class, 'show'])->defaults('slug', 'families')->name('families');
 
 Route::get('/providers', [SitePageController::class, 'show'])->defaults('slug', 'providers')->name('providers');
 
 Route::get('/institutions', [SitePageController::class, 'show'])->defaults('slug', 'institutions')->name('institutions');
-
-Route::get('/pricing', [SitePageController::class, 'show'])->defaults('slug', 'pricing')->name('pricing');
 
 Route::get('/contact', [SitePageController::class, 'show'])->defaults('slug', 'contact')->name('contact');
 Route::post('/contact', ContactController::class)->middleware('throttle:5,1')->name('contact.send');

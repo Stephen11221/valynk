@@ -41,30 +41,29 @@
     box-shadow: 0 24px 75px #02132299;
 }
 .mc-body { padding: clamp(1rem, 2.4vw, 2.2rem); }
-.mc-top {
+.mc-booking-actions {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 1rem;
     padding: .65rem clamp(.7rem, 2.3vw, 1.8rem);
-    background: radial-gradient(ellipse at center, #065561, #041d2d 75%);
-    color: white;
-    border-bottom: 1px solid #ffffff72;
+    background: #f4f8fc;
+    color: var(--mc-deep-teal);
+    border-bottom: 1px solid var(--mc-line);
 }
-.mc-logo { width: clamp(115px, 19vw, 235px); height: 48px; object-fit: contain; }
-.mc-top .mc-back, .mc-top .mc-close {
+.mc-booking-actions .mc-back, .mc-booking-actions .mc-close {
     justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: .45rem;
     padding: .46rem .8rem;
-    border: 1px solid #ffffffbc;
+    border: 1px solid #8aa5b6;
     border-radius: 99rem;
     text-decoration: none;
     font-size: .86rem;
     font-weight: 700;
 }
-.mc-top .mc-close { justify-self: end; width: 2.6rem; height: 2.6rem; justify-content: center; font-size: 1.25rem; }
+.mc-booking-actions .mc-close { justify-self: end; width: 2.6rem; height: 2.6rem; justify-content: center; font-size: 1.25rem; }
 .mc-steps {
     display: flex;
     flex-wrap: wrap;
@@ -277,26 +276,17 @@
 .mc-document { width: min(740px, calc(100% - 32px)); }
 
 .mc-dashboard-body { background: #f2f6fa; }
-.mc-dashboard-header {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-    padding: .55rem 1rem;
-    background: #032735;
-    color: white;
-}
-.mc-dashboard-header > strong { font-size: clamp(.9rem, 1.8vw, 1.25rem); }
-.mc-account-name { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
-.mc-account-name span, .mc-child > span { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: #d5f6f5; color: #04363f; font-weight: 800; }
-.mc-dashboard { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - 67px); }
+.mc-child > span { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: #d5f6f5; color: #04363f; font-weight: 800; }
+.mc-dashboard { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - var(--valynk-nav-height)); }
 .mc-sidebar { background: linear-gradient(160deg, #04323f, #03202d); padding: .8rem; color: white; }
 .mc-sidebar nav { display: grid; gap: .35rem; margin-bottom: 1rem; }
 .mc-sidebar nav a { display: flex; align-items: center; gap: .55rem; padding: .65rem .55rem; border-radius: 9px; text-decoration: none; font-weight: 700; }
 .mc-sidebar nav a[aria-current], .mc-sidebar nav a:hover { color: #042b38; background: var(--mc-yellow); }
 .mc-dashboard-content { display: grid; align-content: start; gap: 1rem; padding: 1rem; min-width: 0; }
 .mc-dashboard .mc-hero { border-radius: 15px; }
+.mc-dashboard .mc-dashboard-title { font-size: clamp(1.3rem, 2.4vw, 1.95rem); }
 .mc-dashboard .mc-hero img { max-height: 205px; }
-.mc-dashboard .mc-hero h1 { font-size: clamp(1.7rem, 3vw, 2.9rem); }
+.mc-dashboard .mc-hero h2 { font-size: clamp(1.7rem, 3vw, 2.9rem); }
 .mc-dashboard .mc-hero > div { padding: clamp(1rem, 2.4vw, 2rem); }
 .mc-dashboard .mc-feature-strip a { font-weight: 800; text-decoration: none; }
 .mc-panel-heading, .mc-order-row, .mc-child { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
@@ -326,9 +316,9 @@
 }
 @media (max-width: 740px) {
     .mc-shell { width: calc(100% - 16px); margin: 8px auto; border-width: 2px; border-radius: 17px; }
-    .mc-top { gap: .4rem; }
-    .mc-top .mc-back { border: 0; padding: .18rem; line-height: 1.1; font-size: .75rem; }
-    .mc-top .mc-close { width: 2rem; height: 2rem; }
+    .mc-booking-actions { gap: .4rem; }
+    .mc-booking-actions .mc-back { border: 0; padding: .18rem; line-height: 1.1; font-size: .75rem; }
+    .mc-booking-actions .mc-close { width: 2rem; height: 2rem; }
     .mc-hero, .mc-checkout, .mc-grid.mc-two, .mc-event, .mc-comparison > div { grid-template-columns: 1fr; }
     .mc-hero-full > img { border: 0; border-radius: 0; }
     .mc-hero > img { max-height: 235px; min-height: 0; }
@@ -342,7 +332,6 @@
     .mc-sponsor-heading { align-items: start; flex-direction: column; }
     .mc-sponsor-heading img { width: min(100%, 320px); max-height: 140px; }
     .mc-dashboard { grid-template-columns: 1fr; }
-    .mc-dashboard-header { flex-wrap: wrap; gap: .25rem .6rem; }
     .mc-sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mc-sidebar nav a { padding: .4rem; font-size: .86rem; }
     .mc-dashboard-content { padding: .65rem; }
@@ -357,5 +346,5 @@
 @media print {
     .mc-site, .mc-shell, .mc-body { color: black; background: white; box-shadow: none; }
     .mc-shell { width: 100%; margin: 0; border: 0; }
-    .mc-top, .mc-actions { display: none; }
+    .mc-booking-actions, .mc-actions { display: none; }
 }

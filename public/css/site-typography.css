@@ -1,0 +1,88 @@
+:root {
+    --valynk-type-title: clamp(2.125rem, 3.2vw, 3.375rem);
+    --valynk-type-section: 1.5625rem;
+    --valynk-type-card: 1.3125rem;
+    --valynk-type-body: 1rem;
+    --valynk-type-action: .9375rem;
+    --valynk-type-supporting: .875rem;
+    --valynk-type-navigation: .83rem;
+}
+
+@media (max-width: 480px) {
+    :root { --valynk-type-title: 2.25rem; }
+}
+
+@media screen {
+    /* This layer takes precedence over legacy page-specific font-size overrides. */
+    @layer valynk-typography {
+        body {
+            font-size: var(--valynk-type-body) !important;
+        }
+
+        :where(h1, h2, h3, h4) {
+            overflow-wrap: anywhere;
+        }
+
+        :where(h1) {
+            font-size: var(--valynk-type-title) !important;
+            line-height: 1.12 !important;
+        }
+
+        :where(h2) {
+            font-size: var(--valynk-type-section) !important;
+            line-height: 1.25 !important;
+        }
+
+        :where(h3, .about-purpose h2) {
+            font-size: var(--valynk-type-card) !important;
+            line-height: 1.3 !important;
+        }
+
+        :where(h4, .about-values-grid h3) {
+            font-size: var(--valynk-type-action) !important;
+            line-height: 1.3 !important;
+        }
+
+        :where(main p, main ul:not([class]) > li, main ol:not([class]) > li, main dd) {
+            font-size: var(--valynk-type-body) !important;
+            line-height: var(--valynk-type-body-leading, 1.5) !important;
+        }
+
+        :where(
+            small, figcaption, th, td, footer p,
+            .about-story p, .about-purpose-card p, .about-values-grid p,
+            .connection-stepper p, .focus-stepper p, .support-chat-panel p
+        ) {
+            font-size: var(--valynk-type-supporting) !important;
+            line-height: 1.55 !important;
+        }
+
+        :where(main .button, main .mc-button, main .development-action, main .about-button, main .price-button, main button:not([aria-label])) {
+            font-size: var(--valynk-type-action) !important;
+        }
+
+        :where(input:not([type="checkbox"], [type="radio"], [type="hidden"]), textarea, select) {
+            font-size: var(--valynk-type-body) !important;
+        }
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .family-tabs button,
+    .institution-summary-grid article > div,
+    .provider-stat-grid .provider-stat-link > span:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .institution-summary-grid,
+    .provider-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .family-tabs button { white-space: normal; }
+}
+
+@media screen and (max-width: 360px) {
+    .family-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

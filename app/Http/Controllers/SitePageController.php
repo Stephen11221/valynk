@@ -13,15 +13,25 @@ class SitePageController extends Controller
     private const VIEWS = [
         'home' => 'welcome',
         'about' => 'about',
-        'how-it-works' => 'how-it-works',
         'families' => 'families',
         'providers' => 'providers',
         'institutions' => 'institutions',
-        'pricing' => 'pricing',
         'contact' => 'contact',
         'solutions' => 'solutions',
         'login' => 'login',
         'register' => 'register',
+    ];
+
+    /**
+     * @var list<string>
+     */
+    private const CHILD_DEVELOPMENT_SOLUTION_KEYS = [
+        'academic-learning',
+        'career-discovery',
+        'talent-ability',
+        'leadership-life',
+        'digital-skills',
+        'specialised-support',
     ];
 
     public function show(string $slug): View
@@ -53,6 +63,18 @@ class SitePageController extends Controller
             : [];
         if ($slug === 'home') {
             $solutions = array_filter($solutions, fn (array $solution): bool => (bool) ($solution['show_on_homepage'] ?? false));
+        }
+        if ($slug === 'solutions') {
+            $solutions = array_intersect_key($solutions, array_flip(self::CHILD_DEVELOPMENT_SOLUTION_KEYS));
+            foreach ($solutions as &$solution) {
+                if ($solution['cta_route'] === 'get-connected') {
+                    $solution['cta_route'] = 'register';
+                    if ($solution['cta_label'] === 'Get Connected') {
+                        $solution['cta_label'] = 'Create Account';
+                    }
+                }
+            }
+            unset($solution);
         }
 
         $data = compact('page', 'copy', 'sharedCopy', 'solutions');

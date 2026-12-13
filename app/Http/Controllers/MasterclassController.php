@@ -22,17 +22,17 @@ class MasterclassController extends Controller
     {
         $home = SitePage::query()->firstWhere('slug', 'home') ?? new SitePage(['slug' => 'home']);
 
-        return view('masterclasses.landing', ['sharedCopy' => $home->publicCopy(), 'plans' => config('masterclasses.plans')]);
+        return view('masterclasses.landing', ['sharedCopy' => $home->publicCopy(), ...$this->pricing()]);
     }
 
     public function index(): View
     {
-        return view('masterclasses.index', ['sessions' => $this->sessions(), 'plans' => config('masterclasses.plans')]);
+        return view('masterclasses.index', ['sessions' => $this->sessions(), ...$this->pricing()]);
     }
 
     public function packages(string $class): View
     {
-        return view('masterclasses.packages', $this->selection($class));
+        return view('masterclasses.packages', [...$this->selection($class), ...$this->pricing()]);
     }
 
     public function details(Request $request, string $class, string $plan): View
@@ -40,13 +40,14 @@ class MasterclassController extends Controller
         return view('masterclasses.details', [
             ...$this->selection($class, $plan),
             'draft' => $this->draft($request, $class, $plan),
-            'discount' => config('masterclasses.group_discount'),
+            ...$this->pricing(),
         ]);
     }
 
     public function save(Request $request, string $class, string $plan): RedirectResponse
     {
-        $selection = $this->selection($class, $plan);
+        $this->selection($class, $plan);
+        ['plans' => $plans, 'discount' => $discount] = $this->pricing();
         $draft = $this->draft($request, $class, $plan);
         $isGroup = $plan === 'group';
 
@@ -81,11 +82,9 @@ class MasterclassController extends Controller
         ];
 
         $details = $request->validate($rules);
-        $credits = $isGroup ? $details['beneficiaries'] * $details['credits_per_beneficiary'] : $selection['plans'][$plan]['credits'];
-        $standardAmount = $selection['plans']['single']['price'] * $credits;
-        $amount = $isGroup
-            ? intdiv($standardAmount * (100 - config('masterclasses.group_discount')), 100)
-            : $selection['plans'][$plan]['price'];
+        $credits = $isGroup ? $details['beneficiaries'] * $details['credits_per_beneficiary'] : $plans[$plan]['credits'];
+        $standardAmount = $plans[$isGroup ? 'group' : 'single']['price'] * $credits;
+        $amount = $isGroup ? $standardAmount - intdiv($standardAmount * $discount, 100) : $plans[$plan]['price'];
 
         $wasGuest = ! $request->user();
         $booking = DB::transaction(function () use ($request, $details, $isGroup, $draft, $class, $plan, $credits, $amount, $standardAmount): MasterclassBooking {
@@ -326,6 +325,20 @@ class MasterclassController extends Controller
 
             return $session;
         })->sortBy('start')->all();
+    }
+
+    /** @return array{plans: array<string, array<string, mixed>>, discount: int} */
+    private function pricing(): array
+    {
+        $page = SitePage::query()->firstWhere('slug', 'pricing') ?? new SitePage;
+        $rates = $page->masterclassRates();
+        $plans = config('masterclasses.plans');
+
+        foreach (array_keys($plans) as $key) {
+            $plans[$key]['price'] = $rates[$key];
+        }
+
+        return ['plans' => $plans, 'discount' => $rates['group_discount']];
     }
 
     private function selection(string $class, ?string $plan = null): array

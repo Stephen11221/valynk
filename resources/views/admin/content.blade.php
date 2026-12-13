@@ -17,7 +17,6 @@
             <p class="text-xs text-slate-500">/{{ $page->slug === 'home' ? '' : $page->slug }} · {{ $page->exists ? ($page->is_published ? 'Published' : 'Draft') : 'Default content' }}</p>
             <div class="mt-auto flex flex-wrap gap-3">
                 <a href="{{ route('admin.pages.edit', $page->slug) }}" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Edit {{ \Illuminate\Support\Str::headline($page->slug) }}</a>
-                <a href="{{ route($page->slug) }}" target="_blank" rel="noopener" class="px-3 py-2 text-sm text-indigo-700">View page ↗</a>
             </div>
         </article>
     @endforeach

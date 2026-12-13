@@ -107,8 +107,8 @@ return [
             'Better preparation for assessments',
         ],
         'support_intro' => 'Explore tailored support for your child’s needs, interests and stage of development.',
-        'cta_label' => 'Get Connected',
-        'cta_route' => 'get-connected',
+        'cta_label' => 'Create Account',
+        'cta_route' => 'register',
         'is_published' => true,
         'areas' => [
             [
@@ -187,8 +187,8 @@ return [
             'A practical plan for the next stage',
         ],
         'support_intro' => 'Explore tailored support for your child’s needs, interests and stage of development.',
-        'cta_label' => 'Get Connected',
-        'cta_route' => 'get-connected',
+        'cta_label' => 'Create Account',
+        'cta_route' => 'register',
         'is_published' => true,
         'areas' => [
             [
@@ -267,8 +267,8 @@ return [
             'A clear path for continued growth',
         ],
         'support_intro' => 'Explore tailored support for your child’s needs, interests and stage of development.',
-        'cta_label' => 'Get Connected',
-        'cta_route' => 'get-connected',
+        'cta_label' => 'Create Account',
+        'cta_route' => 'register',
         'is_published' => true,
         'areas' => [
             [
@@ -347,8 +347,8 @@ return [
             'Practical preparation for everyday life',
         ],
         'support_intro' => 'Explore tailored support for your child’s needs, interests and stage of development.',
-        'cta_label' => 'Get Connected',
-        'cta_route' => 'get-connected',
+        'cta_label' => 'Create Account',
+        'cta_route' => 'register',
         'is_published' => true,
         'areas' => [
             [
@@ -507,8 +507,8 @@ return [
             'Preparation for a changing world',
         ],
         'support_intro' => 'Explore tailored support for your child’s needs, interests and stage of development.',
-        'cta_label' => 'Get Connected',
-        'cta_route' => 'get-connected',
+        'cta_label' => 'Create Account',
+        'cta_route' => 'register',
         'is_published' => true,
         'areas' => [
             [
@@ -587,8 +587,8 @@ return [
             'Clear goals and regular progress reviews',
         ],
         'support_intro' => 'Explore tailored support for your child’s needs, interests and stage of development.',
-        'cta_label' => 'Get Connected',
-        'cta_route' => 'get-connected',
+        'cta_label' => 'Create Account',
+        'cta_route' => 'register',
         'is_published' => true,
         'areas' => [
             [

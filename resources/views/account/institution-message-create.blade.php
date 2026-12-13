@@ -2,7 +2,6 @@
 
 @section('title', 'New Message')
 @section('body-class', 'institution-records')
-@section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
 
 @php
@@ -15,7 +14,6 @@
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
             <div class="institution-heading-label">
-                @include('account.partials.institution-header-brand')
                 <h1>New Message</h1>
             </div>
             <a class="institution-outline-button" href="{{ route('account.institution.messages.index') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Messages</a>

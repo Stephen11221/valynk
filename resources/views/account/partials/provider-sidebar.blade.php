@@ -21,8 +21,46 @@
     <a class="provider-brand" href="{{ route('account.provider.overview') }}"><span>Provider Dashboard</span></a>
     <nav>
         @foreach ($providerLinks as [$label, $icon, $url, $active])
-            <a href="{{ $url }}" @if ($active) aria-current="page" @endif><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>{{ $label }}</a>
+            <a href="{{ $url }}" @if ($active) aria-current="page" @endif><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>{{ $label }}@if ($label === 'Notifications' && $providerUnreadCount)<small class="provider-sidebar-unread">{{ $providerUnreadCount > 99 ? '99+' : $providerUnreadCount }} unread</small>@endif</a>
         @endforeach
     </nav>
     <section class="provider-help"><span><i class="fa-solid fa-headset" aria-hidden="true"></i></span><div><strong>Need help?</strong><a href="{{ route('account.provider.section', ['section' => 'messages', 'thread' => 'support']) }}">Contact VALYNK Support</a></div></section>
 </aside>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('.provider-menu-toggle');
+        const sidebar = document.getElementById('provider-sidebar');
+        const compact = window.matchMedia('(max-width: 780px)');
+        if (!toggle || !sidebar) return;
+
+        function setOpen(isOpen, focus = true) {
+            sidebar.classList.toggle('is-open', isOpen);
+            document.body.classList.toggle('provider-drawer-open', isOpen && compact.matches);
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            if (focus) (isOpen ? sidebar.querySelector('nav a') : toggle)?.focus();
+        }
+
+        toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('is-open')));
+        compact.addEventListener('change', () => setOpen(false, false));
+        document.addEventListener('click', (event) => {
+            if (sidebar.classList.contains('is-open') && !sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                setOpen(false, false);
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab' && sidebar.classList.contains('is-open')) {
+                const links = sidebar.querySelectorAll('a[href]');
+                const last = links[links.length - 1];
+                if ((event.shiftKey && document.activeElement === toggle) || (!event.shiftKey && document.activeElement === last)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : toggle).focus();
+                }
+            }
+            if (event.key !== 'Escape') return;
+            if (sidebar.classList.contains('is-open')) {
+                setOpen(false);
+            }
+        });
+    });
+</script>

@@ -19,11 +19,10 @@
 </head>
 <body class="assessment-page focused-assessment-page reference-journey-page development-flow {{ $familyJourney ? 'family-dashboard family-assessment-page' : '' }} @yield('body-class')">
 <a class="connection-skip" href="#journey-form">Skip to form</a>
+@include('partials.navbar')
 @if($familyJourney)
-    @include('account.partials.dashboard-header')
+    @include('partials.workspace-menu', ['toggleClass' => 'family-menu-toggle', 'sidebarId' => 'family-sidebar'])
     @include('account.partials.dashboard-sidebar')
-@else
-    @include('development.partials.journey-header')
 @endif
 <main class="focus-shell {{ $familyJourney ? 'family-journey-shell' : '' }}">
     <aside class="focus-story"><img src="{{ asset('images/about/family.png') }}" alt="A parent supporting her child"><div><h2>@if($activeStage === 2 && !isset($journeySteps))Let’s<br>Get to Know<br><em>Your Child</em>@else Let’s<br>Understand<br><em>Better</em>@endif</h2><p>{{ $activeStage === 2 && !isset($journeySteps) ? 'Please share a few details about your child so we can personalise the assessment and recommend the right support.' : 'A few simple questions (3–5 minutes) to understand your child’s current situation so we can recommend the most relevant support.' }}</p></div></aside>

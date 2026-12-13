@@ -6,12 +6,14 @@
 @endpush
 @section('content')
 <div class="development-screen">
-    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('development.home') }}">My Children</a><a href="{{ route('development.report', $assessment) }}">Development Report</a><span>Starter Plan</span></nav>
-    <div class="development-heading">
-        <div><p class="development-eyebrow">Suggested 12-week plan</p><h1>{{ $assessment->child->name }}’s Personalised Development Starter Plan</h1></div>
-        <div class="development-actions">
-            <a class="development-action secondary" href="{{ route('development.report.download', [$assessment, 'plan']) }}">Download PDF</a>
-            <button class="development-action secondary development-print" type="button" onclick="window.print()">Print</button>
+    <div class="development-plan-top">
+        <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Homepage</a><a href="{{ route('development.home') }}">My Children</a><a href="{{ route('development.report', $assessment) }}">Development Report</a><span>Starter Plan</span></nav>
+        <div class="development-heading">
+            <div><p class="development-eyebrow">Suggested 12-week plan</p><h1>{{ $assessment->child->name }}’s Personalised Development Starter Plan</h1></div>
+            <div class="development-actions">
+                <a class="development-action secondary" href="{{ route('development.report.download', [$assessment, 'plan']) }}">Download PDF</a>
+                <button class="development-action secondary development-print" type="button" onclick="window.print()">Print</button>
+            </div>
         </div>
     </div>
     <div class="development-profile"><div>@include('development.partials.profile-summary', ['child' => $assessment->child])</div><div><strong>Review progress</strong><p>At weeks 6 and 12 after you start</p></div></div>

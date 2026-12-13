@@ -2,7 +2,6 @@
 
 @section('title', 'Appointments')
 @section('body-class', 'institution-records')
-@section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
 
 @php

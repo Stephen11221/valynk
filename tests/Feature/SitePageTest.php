@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\MasterclassBooking;
 use App\Models\SitePage;
 use App\Models\User;
 use Database\Seeders\SitePageSeeder;
@@ -60,7 +61,87 @@ class SitePageTest extends TestCase
             ->assertDontSee(route('solutions').'#solution-card-wellbeing');
     }
 
-    public function test_the_home_logo_setting_is_used_across_public_pages_and_dashboards(): void
+    public function test_child_development_solutions_page_shows_the_six_other_support_areas(): void
+    {
+        SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions | VALYNK',
+            'content' => [
+                'heading' => "Different Needs.\r\nOne Powerful Approach.",
+                'intro' => 'VALYNK offers a range of solutions designed to help individuals, institutions and organisations unlock potential, build capability and achieve lasting results.',
+                'solutions' => [
+                    'academic-learning' => array_replace(config('solutions.academic-learning'), [
+                        'cta_label' => 'Get Connected',
+                        'cta_route' => 'get-connected',
+                    ]),
+                    'career-discovery' => array_replace(config('solutions.career-discovery'), [
+                        'cta_label' => 'Contact Support',
+                        'cta_route' => 'contact',
+                    ]),
+                ],
+            ],
+            'is_published' => true,
+        ]);
+
+        $response = $this->get(route('solutions'))->assertOk()
+            ->assertSee('Other Child')
+            ->assertSee('Development')
+            ->assertSee('Every child is unique.')
+            ->assertSee('Flexible & Accessible');
+
+        $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+        $cardIds = [];
+        foreach ($document->querySelectorAll('article.solution-card') as $card) {
+            $cardIds[] = $card->getAttribute('id');
+        }
+
+        $this->assertSame([
+            'solution-card-academic-learning',
+            'solution-card-career-discovery',
+            'solution-card-talent-ability',
+            'solution-card-leadership-life',
+            'solution-card-digital-skills',
+            'solution-card-specialised-support',
+        ], $cardIds);
+        $this->assertSame(5, $document->querySelectorAll('.solutions-promise-item')->length);
+
+        $dialogCtas = [];
+        foreach ($document->querySelectorAll('dialog.solution-dialog') as $dialog) {
+            $cta = $dialog->querySelector('.solution-connect-action a');
+            $dialogCtas[$dialog->getAttribute('id')] = [
+                'href' => $cta->getAttribute('href'),
+                'label' => trim($cta->textContent),
+            ];
+        }
+
+        $this->assertSame([
+            'solution-academic-learning' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-career-discovery' => ['href' => route('contact'), 'label' => 'Contact Support'],
+            'solution-talent-ability' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-leadership-life' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-digital-skills' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-specialised-support' => ['href' => route('register'), 'label' => 'Create Account'],
+        ], $dialogCtas);
+    }
+
+    public function test_child_development_solutions_page_keeps_custom_page_heading_and_intro(): void
+    {
+        SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions | VALYNK',
+            'content' => [
+                'heading' => 'Custom Child Development Heading',
+                'intro' => 'Custom support introduction.',
+            ],
+            'is_published' => true,
+        ]);
+
+        $this->get(route('solutions'))
+            ->assertSee('Custom Child Development Heading')
+            ->assertSee('Custom support introduction.');
+    }
+
+    public function test_public_pages_and_portals_use_one_navbar_with_the_same_links_and_configured_logo(): void
     {
         $logo = 'images/valynk-custom-logo.webp';
         SitePage::query()->create([
@@ -69,47 +150,130 @@ class SitePageTest extends TestCase
             'is_published' => true,
             'content' => ['copy' => ['navigation' => [
                 'marketing_logo_path' => $logo,
-                'standard_logo_path' => 'logo/logo.jpeg',
+                'parent_adult_support' => 'Parent Learning',
             ]]],
         ]);
 
-        foreach (['home', 'solutions', 'login', 'register', 'get-connected'] as $name) {
-            $this->get(route($name))->assertOk()
-                ->assertSee(asset($logo))
-                ->assertDontSee(asset('logo/logo.jpeg'));
+        $home = HTMLDocument::createFromString($this->get(route('home'))->assertOk()->getContent(), LIBXML_NOERROR);
+        $links = $this->navbarLinks($home);
+        $this->assertContains([route('parent-support'), 'Parent Learning'], $links);
+
+        $pages = [
+            route('home'), route('solutions'), route('login'), route('register'), route('get-connected'),
+            route('development.sample'), route('development.screens'), route('development.preview', 'success'),
+            route('development.screens.show', 'dashboard'), route('masterclasses.index'),
+            route('masterclasses.details', ['digital-parenting', 'single']),
+        ];
+        foreach ($pages as $url) {
+            $this->assertSharedNavbar($url, $links, $logo);
         }
 
-        $development = $this->get(route('development.sample'))->assertOk();
-        $this->assertHeaderLogo($development->getContent(), 'header.topbar', $logo);
-
-        $provider = User::factory()->create(['account_type' => 'Provider']);
-        $this->actingAs($provider)->get(route('account.provider.overview'))->assertOk()
-            ->assertSee(asset($logo))
-            ->assertDontSee(asset('images/valynk-marketing-logo.webp'));
-
-        $institution = User::factory()->create(['account_type' => 'Institution']);
-        $this->actingAs($institution);
         foreach ([
-            'dashboard' => 'header.institution-topbar',
-            'account.institution.students.index' => 'header.institution-records-heading',
-            'account.institution.students.create' => 'header.institution-records-heading',
-        ] as $name => $selector) {
-            $response = $this->get(route($name))->assertOk();
-            $this->assertHeaderLogo($response->getContent(), $selector, $logo);
+            'Individual' => ['dashboard', 'account.profile.edit', 'development.child'],
+            'Family' => ['dashboard', 'development.home', 'masterclasses.dashboard'],
+            'Provider' => ['account.provider.overview', 'account.provider.opportunities'],
+            'Institution' => ['dashboard', 'account.institution.students.index', 'account.institution.students.create'],
+        ] as $accountType => $routes) {
+            $this->actingAs(User::factory()->create(['account_type' => $accountType]));
+            foreach ($routes as $routeName) {
+                $this->assertSharedNavbar(route($routeName), $links, $logo, route('dashboard'));
+            }
         }
 
-        $admin = User::factory()->create();
-        $admin->forceFill(['is_admin' => true])->save();
-        $response = $this->actingAs($admin)->get(route('admin.content'))->assertOk();
-        $this->assertHeaderLogo($response->getContent(), 'header', $logo);
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $this->assertSharedNavbar(route('admin.content'), $links, $logo, route('admin.dashboard'));
     }
 
-    private function assertHeaderLogo(string $html, string $headerSelector, string $logo): void
+    public function test_removed_public_pages_return_not_found(): void
     {
-        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
-        $image = $document->querySelector($headerSelector.' img[alt="VALYNK"]');
+        $this->get('/how-it-works')->assertNotFound();
+        $this->get('/pricing')->assertNotFound();
+    }
 
-        $this->assertSame(asset($logo), $image?->getAttribute('src'), $headerSelector);
+    public function test_an_admin_can_edit_monthly_and_masterclass_prices_without_changing_existing_bookings(): void
+    {
+        $existing = MasterclassBooking::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
+        $pricingUrl = route('admin.pages.edit', 'pricing');
+        $this->actingAs($admin)->get($pricingUrl)->assertOk()
+            ->assertSee('Monthly Plan Prices')->assertSee('Masterclass Prices');
+
+        $this->put(route('admin.pages.update', 'pricing'), [
+            ...$this->pricingPageFields(),
+            'copy' => ['plans' => ['individual_monthly_price' => 'KES 1,750', 'family_monthly_price' => 'KES 3,600']],
+            'masterclass_rates' => ['single' => '240', 'growth' => '1250', 'group' => '277', 'group_discount' => '33'],
+        ])->assertRedirect($pricingUrl)->assertSessionHas('status', 'Pricing saved.');
+
+        $this->get(route('parent-support'))->assertSee('KSh 240 per masterclass');
+        $this->get(route('masterclasses.packages', 'digital-parenting'))
+            ->assertSee('KSh 1,250')->assertSee('Save KSh 190 on six sessions')->assertSee('KSh 277 per credit');
+        $this->get(route('masterclasses.details', ['digital-parenting', 'group']))
+            ->assertSee('Volume discount (33%)')->assertSee('KSh 111,354');
+
+        $customer = User::query()->findOrFail($existing->user_id);
+        $this->actingAs($customer)->get(route('masterclasses.status', $existing))->assertSee('KSh 200');
+        $this->post(route('masterclasses.save', ['digital-parenting', 'group']), [
+            'name' => 'Parent Contact', 'phone' => '+254712345678', 'terms' => '1',
+            'organisation' => 'Test School', 'organisation_type' => 'School',
+            'organisation_email' => 'school@example.test', 'designation' => 'Coordinator',
+            'beneficiaries' => '1', 'credits_per_beneficiary' => '6', 'amount' => '1',
+        ])->assertRedirect();
+
+        $booking = MasterclassBooking::query()->where('plan', 'group')->sole();
+        $this->assertSame(1662, $booking->standard_amount);
+        $this->assertSame(1114, $booking->amount);
+        $this->get(route('masterclasses.review', $booking))->assertSee('KSh 1,114');
+    }
+
+    public function test_pricing_editor_rejects_invalid_amounts_and_non_administrators(): void
+    {
+        $url = route('admin.pages.update', 'pricing');
+        $payload = [
+            ...$this->pricingPageFields(),
+            'masterclass_rates' => ['single' => -3, 'growth' => '1250.5', 'group' => 10001, 'group_discount' => 100],
+        ];
+
+        $this->actingAs(User::factory()->create())->put($url, $payload)->assertForbidden();
+        $this->actingAs(User::factory()->create(['is_admin' => true]))->put($url, $payload)
+            ->assertSessionHasErrors(['masterclass_rates.single', 'masterclass_rates.growth', 'masterclass_rates.group', 'masterclass_rates.group_discount']);
+        $this->assertDatabaseMissing('site_pages', ['slug' => 'pricing']);
+    }
+
+    /** @return array{title: string, heading: string, intro: string, is_published: int} */
+    private function pricingPageFields(): array
+    {
+        return [
+            'title' => 'Pricing | VALYNK',
+            'heading' => 'Simple Pricing',
+            'intro' => 'Choose your plan.',
+            'is_published' => 1,
+        ];
+    }
+
+    /** @return list<array{string, string}> */
+    private function navbarLinks(HTMLDocument $document): array
+    {
+        $links = [];
+        foreach ($document->querySelectorAll('#primary-links a') as $link) {
+            $links[] = [$link->getAttribute('href'), trim($link->textContent)];
+        }
+
+        return $links;
+    }
+
+    /** @param list<array{string, string}> $links */
+    private function assertSharedNavbar(string $url, array $links, string $logo, ?string $dashboard = null): void
+    {
+        $response = $this->get($url)->assertOk();
+        $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+        $this->assertSame(1, $document->querySelectorAll('nav[aria-label="Main navigation"]')->length, $url);
+        $this->assertSame(1, $document->querySelectorAll('#primary-links')->length, $url);
+        $this->assertSame($links, $this->navbarLinks($document), $url);
+        $this->assertSame(asset($logo), $document->querySelector('.valynk-nav-brand img')?->getAttribute('src'), $url);
+        if ($dashboard) {
+            $this->assertNotNull($document->querySelector('.valynk-account-menu a[href="'.$dashboard.'"]'), $url);
+            $this->assertNotNull($document->querySelector('.valynk-account-menu form[action="'.route('logout').'"]'), $url);
+        }
     }
 
     public function test_public_navbar_links_to_and_marks_the_child_development_page(): void

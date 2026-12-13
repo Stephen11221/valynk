@@ -2,7 +2,6 @@
 
 @section('title', $isInstitution || $providerPortal ? 'Messages' : 'Institution Messages')
 @section('body-class', $isInstitution ? 'institution-records' : '')
-@section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
 
 @if (!$isInstitution)

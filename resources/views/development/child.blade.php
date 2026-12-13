@@ -19,8 +19,9 @@
     @if($sectionedAssessment) @include('development.partials.flow-styles') @endif
 </head>
 <body class="connection-onboarding {{ $sectionedAssessment ? 'development-flow' : '' }} {{ $usesFamilyDashboard ? 'family-dashboard family-child-page' : '' }}">
+@include('partials.navbar')
 @if($usesFamilyDashboard)
-@include('account.partials.dashboard-header')
+@include('partials.workspace-menu', ['toggleClass' => 'family-menu-toggle', 'sidebarId' => 'family-sidebar'])
 @include('account.partials.dashboard-sidebar')
 @endif
 <a class="connection-skip" href="#connection-form">Skip to account form</a>

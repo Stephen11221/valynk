@@ -65,7 +65,7 @@
                 </fieldset>
 
                 @if ($group)
-                    <fieldset class="mc-card mc-fields" data-sponsorship data-rate="{{ $plans['single']['price'] }}" data-discount="{{ $discount }}">
+                    <fieldset class="mc-card mc-fields" data-sponsorship data-rate="{{ $plans['group']['price'] }}" data-discount="{{ $discount }}">
                         <legend><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Sponsorship Package</legend>
                         <label>Number of beneficiaries<input type="number" name="beneficiaries" min="1" max="10000" value="{{ old('beneficiaries', $saved['beneficiaries'] ?? 100) }}" required></label>
                         <label>Credits per beneficiary<select name="credits_per_beneficiary">@foreach ([6,12,24] as $count)<option value="{{ $count }}" @selected((int) old('credits_per_beneficiary', $saved['credits_per_beneficiary'] ?? 6) === $count)>{{ $count }} Masterclasses</option>@endforeach</select></label>
@@ -89,14 +89,14 @@
                     @if ($group)
                         @php
                             $previewCredits = (int) old('beneficiaries', $saved['beneficiaries'] ?? 100) * (int) old('credits_per_beneficiary', $saved['credits_per_beneficiary'] ?? 6);
-                            $previewStandard = $previewCredits * $plans['single']['price'];
+                            $previewStandard = $previewCredits * $plans['group']['price'];
                         @endphp
                         <dl class="mc-summary">
                             <div><dt>Total credits</dt><dd data-summary="credits">{{ number_format($previewCredits) }}</dd></div>
-                            <div><dt>Standard rate per credit</dt><dd>KSh {{ number_format($plans['single']['price']) }}</dd></div>
+                            <div><dt>Standard rate per credit</dt><dd>KSh {{ number_format($plans['group']['price']) }}</dd></div>
                             <div><dt>Standard investment</dt><dd data-summary="standard">KSh {{ number_format($previewStandard) }}</dd></div>
                             <div><dt>Volume discount ({{ $discount }}%)</dt><dd data-summary="savings">KSh {{ number_format(intdiv($previewStandard * $discount, 100)) }}</dd></div>
-                            <div class="mc-total"><dt>Total to pay</dt><dd data-summary="total" aria-live="polite">KSh {{ number_format(intdiv($previewStandard * (100 - $discount), 100)) }}</dd></div>
+                            <div class="mc-total"><dt>Total to pay</dt><dd data-summary="total" aria-live="polite">KSh {{ number_format($previewStandard - intdiv($previewStandard * $discount, 100)) }}</dd></div>
                         </dl>
                     @else
                         <img class="mc-card-photo" src="{{ asset($event['image']) }}" alt="">

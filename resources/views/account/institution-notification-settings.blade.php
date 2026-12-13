@@ -2,14 +2,12 @@
 
 @section('title', 'Notification Settings')
 @section('body-class', 'institution-records')
-@section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
 
 @section('content')
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
             <div class="institution-heading-label">
-                @include('account.partials.institution-header-brand')
                 <h1>Notification Settings</h1>
             </div>
             <a class="institution-outline-button" href="{{ route('account.institution.notifications.index') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Notifications</a>

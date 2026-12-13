@@ -5,7 +5,7 @@
 @media(max-width:480px){.provider-stat-grid{grid-template-columns:1fr 1fr;gap:9px}.provider-stat-grid article{gap:8px;padding:11px;min-height:88px}.provider-stat-grid small,.provider-stat-grid p{font-size:9px}.provider-stat-grid strong{font-size:14px}.provider-stat-icon{width:32px;height:32px;flex-basis:32px;font-size:14px}.provider-profile-card{align-items:flex-start;flex-wrap:wrap}.provider-status-pill{margin-left:auto}.provider-opportunity{align-items:flex-start;flex-wrap:wrap}.provider-opportunity>a{margin-left:52px}}
 
 .provider-dashboard {
-    --pro-nav-height: 64px;
+    --pro-nav-height: var(--valynk-nav-height);
     --pro-sidebar-width: 245px;
 }
 
@@ -314,3 +314,5 @@ body.provider-dashboard.account-brand .provider-account-menu-items :is(a, button
 @media (max-width: 780px) {
     .provider-dashboard > .support-chat-floating { display: none; }
 }
+
+.provider-sidebar-unread { margin-left: auto; font-size: .7rem; }

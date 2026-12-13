@@ -22,14 +22,12 @@
 
 @section('title', $title)
 @section('body-class', 'institution-records')
-@section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
 
 @section('content')
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
             <div class="institution-heading-label">
-                @include('account.partials.institution-header-brand')
                 <div><h1>{{ $title }}</h1>@if ($record->exists)<p>{{ $record->reference() }}</p>@endif</div>
             </div>
             <a class="institution-outline-button" href="{{ $indexUrl }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Engagements</a>

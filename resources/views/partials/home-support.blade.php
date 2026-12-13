@@ -11,25 +11,30 @@
     </header>
 
     <div class="home-support-photo">
-        <img src="{{ asset($panel['image_path']) }}" alt="{{ $panel['image_description'] }}" decoding="async">
+        <img src="{{ asset($panel['image_path']) }}" alt="{{ $panel['image_description'] }}" decoding="async" @unless(isset($comparisonCopy)) loading="lazy" @endunless>
     </div>
 
     @isset($comparisonCopy)
         @include('partials.child-support-comparison', ['panel' => $panel, 'comparisonCopy' => $comparisonCopy])
     @else
-        <div class="home-support-details">
-            @foreach (['question' => [$panel['questions_heading'], $questionIcon], 'intervention' => [$panel['interventions_heading'], 'circle-check']] as $type => [$heading, $icon])
-                <div class="home-support-{{ $type }}">
-                    <h3>{{ $heading }}</h3>
-                    <ul>
-                        @foreach ($panel as $key => $description)
-                            @if (str_starts_with($key, $type.'_'))
-                                <li><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><span>{{ $description }}</span></li>
-                            @endif
-                        @endforeach
-                    </ul>
-                </div>
-            @endforeach
+        <div class="home-support-pairs">
+            <div class="home-support-pair-headings">
+                <h3>{{ $panel['questions_heading'] }}</h3>
+                <h3>{{ $panel['interventions_heading'] }}</h3>
+            </div>
+            <dl>
+                @foreach ($panel as $key => $challenge)
+                    @if (str_starts_with($key, 'question_'))
+                        @php
+                            $topic = substr($key, strlen('question_'));
+                        @endphp
+                        <div>
+                            <dt><i class="fa-regular fa-circle-question" aria-hidden="true"></i><span>{{ $challenge }}</span></dt>
+                            <dd><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ $panel['intervention_'.$topic] }}</span></dd>
+                        </div>
+                    @endif
+                @endforeach
+            </dl>
         </div>
     @endisset
 

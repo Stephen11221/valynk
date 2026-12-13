@@ -7,8 +7,11 @@
 @section('content')
 <div class="max-w-3xl rounded-xl border border-slate-200 bg-white p-5">
     <a href="{{ route($sitePage->slug === 'solutions' ? 'admin.solutions.index' : 'admin.content') }}" class="text-xs text-indigo-700">← {{ $sitePage->slug === 'solutions' ? 'All Solutions' : 'All Content' }}</a>
-    <a href="{{ route($sitePage->slug) }}" target="_blank" rel="noopener" class="ml-4 text-sm text-indigo-700">View public page ↗</a>
+    @if (! in_array($sitePage->slug, ['how-it-works', 'pricing'], true))
+        <a href="{{ route($sitePage->slug) }}" target="_blank" rel="noopener" class="ml-4 text-sm text-indigo-700">View public page ↗</a>
+    @endif
     <h2 class="mt-3 text-lg font-bold text-slate-900">{{ $sitePage->title }}</h2>
+    @if (session('status')) <p role="status" class="my-3 text-sm text-emerald-700">{{ session('status') }}</p> @endif
     @if($errors->any()) <p role="alert" class="my-3 text-sm text-rose-700">Please correct the fields below.</p> @endif
     <form method="POST" action="{{ route('admin.pages.update', $sitePage->slug) }}" class="mt-5 grid gap-4">
         @csrf
@@ -25,7 +28,59 @@
         <label class="grid gap-1 text-sm font-semibold">Introduction <textarea name="intro" required maxlength="2000" rows="4" class="rounded-lg border border-slate-300 p-2 font-normal">{{ old('intro', data_get($sitePage, 'content.intro')) }}</textarea></label>
         @error('intro') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
         @error('copy') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
+        @if ($sitePage->slug === 'pricing')
+            @php
+                $monthlyPrices = [
+                    'individual_monthly_price' => 'Individual',
+                    'family_monthly_price' => 'Family',
+                    'provider_monthly_price' => 'Provider',
+                    'institution_monthly_price' => 'Institution',
+                ];
+                $masterclassFields = [
+                    'single' => ['Single Masterclass (KES)', 1, 1000000],
+                    'growth' => ['Growth Pass (KES)', 1, 1000000],
+                    'group' => ['Group Impact Pass per credit (KES)', 1, 10000],
+                    'group_discount' => ['Group Impact Pass discount (%)', 0, 99],
+                ];
+            @endphp
+            <fieldset class="grid gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-2">
+                <legend class="px-1 text-sm font-bold">Monthly Plan Prices</legend>
+                @foreach ($monthlyPrices as $field => $label)
+                    @php
+                        $savedPrice = $copy['plans'][$field];
+                        $price = old('copy.plans.'.$field, $savedPrice);
+                    @endphp
+                    <label class="grid gap-1 text-sm font-semibold">
+                        {{ $label }}
+                        <input name="copy[plans][{{ $field }}]" value="{{ is_string($price) ? $price : $savedPrice }}" required maxlength="2000" class="rounded-lg border border-slate-300 p-2 font-normal">
+                        @error('copy.plans.'.$field)<span class="text-xs text-rose-700">{{ $message }}</span>@enderror
+                    </label>
+                @endforeach
+            </fieldset>
+            <fieldset class="grid gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-2">
+                <legend class="px-1 text-sm font-bold">Masterclass Prices</legend>
+                <p class="text-sm text-slate-600 sm:col-span-2">These rates apply when booking details are saved. Submitted bookings keep their saved totals.</p>
+                @error('masterclass_rates')<p class="text-xs text-rose-700 sm:col-span-2">{{ $message }}</p>@enderror
+                @foreach ($masterclassFields as $field => [$label, $minimum, $maximum])
+                    @php
+                        $savedRate = $masterclassRates[$field];
+                        $rate = old('masterclass_rates.'.$field, $savedRate);
+                    @endphp
+                    <label class="grid gap-1 text-sm font-semibold">
+                        {{ $label }}
+                        <input type="number" name="masterclass_rates[{{ $field }}]" value="{{ is_scalar($rate) ? $rate : $savedRate }}" min="{{ $minimum }}" max="{{ $maximum }}" step="1" required class="rounded-lg border border-slate-300 p-2 font-normal">
+                        @error('masterclass_rates.'.$field)<span class="text-xs text-rose-700">{{ $message }}</span>@enderror
+                    </label>
+                @endforeach
+                <a class="text-sm text-indigo-700 sm:col-span-2" href="{{ route('masterclasses.index') }}">View masterclasses</a>
+            </fieldset>
+        @endif
         @foreach ($copy as $section => $fields)
+            @if ($sitePage->slug === 'pricing' && $section === 'plans')
+                @php
+                    $fields = array_diff_key($fields, $monthlyPrices);
+                @endphp
+            @endif
             <details class="rounded-lg border border-slate-200 p-3" @if($errors->has('copy.'.$section) || $errors->has('copy.'.$section.'.*')) open @endif>
                 <summary class="cursor-pointer text-sm font-semibold">{{ \Illuminate\Support\Str::headline($section) }}</summary>
                 <div class="mt-3 grid gap-3">

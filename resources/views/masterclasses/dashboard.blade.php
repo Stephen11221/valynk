@@ -1,11 +1,6 @@
 @extends('masterclasses.layout', ['dashboardLayout' => true])
 @section('title', $organisation ? 'Organisation Dashboard' : 'Family Growth Dashboard')
 @section('content')
-<header class="mc-dashboard-header">
-    <a href="{{ route('home') }}" aria-label="VALYNK home"><x-valynk-logo class="mc-logo" /></a>
-    <strong>{{ $organisation ? 'Organisation Dashboard' : 'Family Growth Dashboard' }}</strong>
-    <div class="mc-account-name"><span>{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span><a href="{{ route('account.profile.edit') }}">{{ auth()->user()->name }}</a></div>
-</header>
 <div class="mc-dashboard">
     <aside class="mc-sidebar">
         <nav aria-label="Masterclass dashboard">
@@ -26,10 +21,11 @@
         <a class="mc-button mc-outline" href="{{ route('masterclasses.dashboard', ['view' => $organisation ? 'family' : 'organisation']) }}">{{ $organisation ? 'Family Growth' : 'Organisation Dashboard' }}</a>
     </aside>
     <main class="mc-dashboard-content">
+        <h1 class="mc-dashboard-title">{{ $organisation ? 'Organisation Dashboard' : 'Family Growth Dashboard' }}</h1>
         @include('masterclasses.feedback')
         <section class="mc-hero">
             <div>
-                <h1>Welcome, <em>{{ $organisation ? ($group?->details['organisation'] ?? auth()->user()->name) : auth()->user()->name }}!</em></h1>
+                <h2>Welcome, <em>{{ $organisation ? ($group?->details['organisation'] ?? auth()->user()->name) : auth()->user()->name }}!</em></h2>
                 <p>{{ $organisation ? 'Manage your sponsorship and follow beneficiary participation.' : 'Learn, grow and manage your family’s development journey with VALYNK.' }}</p>
             </div>
             <img src="{{ asset($organisation ? 'images/institutions-hero.webp' : 'images/families-hero.webp') }}" alt="">

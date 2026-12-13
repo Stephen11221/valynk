@@ -20,46 +20,50 @@
         <section class="solutions-hero" aria-labelledby="solutions-title">
             <img class="solutions-hero-photo" src="{{ asset($copy['hero']['image_path']) }}" alt="{{ $copy['hero']['image_description'] }}" fetchpriority="high" width="2172" height="724">
             <div class="solutions-copy">
-                <p class="solutions-badge">{{ data_get($page, 'content.eyebrow', 'Solutions') }}</p>
+                @php($solutionsHeading = trim(preg_replace('/\s+/', ' ', (string) data_get($page, 'content.heading'))))
                 <h1 id="solutions-title">
-                    @if (data_get($page, 'content.heading') && data_get($page, 'content.heading') !== "Different Needs.\nOne Powerful Approach.")
+                    @if ($solutionsHeading !== '' && $solutionsHeading !== 'Different Needs. One Powerful Approach.')
                         {!! nl2br(e(data_get($page, 'content.heading'))) !!}
                     @else
-                        Your Child’s<br><span>{{ $copy['hero']['brighter_future'] }}</span> Starts Here.
+                        {{ $copy['hero']['child_development_heading_first'] }}<br>
+                        {{ $copy['hero']['child_development_heading_second'] }} <em>{{ $copy['hero']['child_development_heading_accent'] }}</em>
                     @endif
                 </h1>
-                <p>{{ data_get($page, 'content.intro') && data_get($page, 'content.intro') !== 'VALYNK offers a range of solutions designed to help individuals, institutions and organisations unlock potential, build capability and achieve lasting results.' ? data_get($page, 'content.intro') : 'Explore trusted support across every area of your child’s development — in school, in life and in the opportunities ahead.' }}</p>
-                <div class="solutions-actions">
-                    <a class="solutions-button" href="#solutions">{{ $copy['hero']['explore_all_solutions'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a class="solutions-guide-link" href="{{ route('development.landing') }}"><span>{{ $copy['hero']['not_sure_where_to_start'] }}<strong>{{ $copy['hero']['take_the_guide'] }}</strong></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
+                <p>{{ data_get($page, 'content.intro') && data_get($page, 'content.intro') !== 'VALYNK offers a range of solutions designed to help individuals, institutions and organisations unlock potential, build capability and achieve lasting results.' ? data_get($page, 'content.intro') : $copy['hero']['child_development_description'] }}</p>
             </div>
         </section>
 
-        @include('partials.child-development-trust', ['trust' => $copy['trust']])
+        <section id="solutions" class="solutions-section" aria-label="{{ $copy['solutions']['our_solutions'] }}">
+            <div class="solutions-grid">
+                @foreach ($solutions as $key => $details)
+                    <article id="solution-card-{{ $key }}" class="solution-card tone-{{ $details['tone'] }}">
+                        @if($details['display_image_url'])
+                            <img class="solution-photo solution-custom-photo" src="{{ $details['display_image_url'] }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                        @else
+                            <div class="solution-photo solution-photo-{{ $details['photo'] }}" aria-hidden="true"></div>
+                        @endif
+                        <div class="solution-card-copy">
+                            <span class="solution-icon"><i class="fa-solid fa-{{ $details['icon'] }}" aria-hidden="true"></i></span>
+                            <h3>{{ $details['title'] }}</h3>
+                            <p>{{ $copy['solutions']['card_descriptions'][$key] ?? $details['description'] }}</p>
+                            <button type="button" class="solution-explore" data-solution-open="solution-{{ $key }}" aria-haspopup="dialog" aria-controls="solution-{{ $key }}" aria-label="Explore {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+
+        <section class="solutions-promise" aria-label="Our promise">
+            @foreach ($copy['solutions']['promise_items'] as $item)
+                <div class="solutions-promise-item">
+                    <i class="fa-solid fa-{{ $item['icon'] }}" aria-hidden="true"></i>
+                    <p><strong>{{ $item['title'] }}</strong><br>{{ $item['description'] }}</p>
+                </div>
+            @endforeach
+        </section>
 
         <div class="solutions-layout">
             <div class="solutions-primary">
-                <section id="solutions" aria-labelledby="our-solutions-title">
-                    <header class="solutions-heading"><h2 id="our-solutions-title">{{ $copy['solutions']['our_solutions'] }}</h2><p>{{ $copy['solutions']['our_solutions_description'] }}</p></header>
-                    <div class="solutions-grid">
-                        @foreach ($solutions as $key => $details)
-                            <article id="solution-card-{{ $key }}" class="solution-card tone-{{ $details['tone'] }}">
-                                @if($details['display_image_url'])
-                                    <img class="solution-photo solution-custom-photo" src="{{ $details['display_image_url'] }}" alt="" loading="lazy" referrerpolicy="no-referrer">
-                                @else
-                                    <div class="solution-photo solution-photo-{{ $details['photo'] }}" aria-hidden="true"></div>
-                                @endif
-                                <div class="solution-card-copy">
-                                    <span class="solution-icon"><i class="fa-solid fa-{{ $details['icon'] }}" aria-hidden="true"></i></span>
-                                    <h3>{{ $details['title'] }}</h3><p>{{ $details['description'] }}</p>
-                                    <button type="button" class="solution-explore" data-solution-open="solution-{{ $key }}" aria-haspopup="dialog" aria-controls="solution-{{ $key }}" aria-label="Explore {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </section>
-
                 <section class="solutions-stages" aria-labelledby="stages-title">
                     <h2 id="stages-title">{{ $copy['age_stages']['relevant_at_every_stage'] }}</h2>
                     <p>{{ $copy['age_stages']['relevant_at_every_stage_description'] }}</p>
@@ -78,9 +82,12 @@
                         <div class="solutions-reason"><span><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i></span><div><h3>{{ $title }}</h3><p>{{ $description }}</p></div></div>
                     @endforeach
                 </section>
-                <section class="solutions-quick-guide"><div><h2>{{ $copy['guide']['not_sure_where_to_start'] }}</h2><p>{{ $copy['guide']['not_sure_where_to_start_description'] }}</p><a class="solutions-button" href="{{ route('development.landing') }}">{{ $copy['guide']['take_the_quick_guide'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><i class="fa-solid fa-clipboard-check guide-illustration" aria-hidden="true"></i></section>
-                <section class="solutions-help"><h2>{{ $copy['support']['need_help_choosing'] }}</h2><p>{{ $copy['support']['need_help_choosing_description'] }}</p><a href="{{ route('contact') }}"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> {{ $copy['support']['contact_our_team'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></section>
             </aside>
+        </div>
+
+        <div class="solutions-support">
+            <section class="solutions-quick-guide"><div><h2>{{ $copy['guide']['not_sure_where_to_start'] }}</h2><p>{{ $copy['guide']['not_sure_where_to_start_description'] }}</p><a class="solutions-button" href="{{ route('development.landing') }}">{{ $copy['guide']['take_the_quick_guide'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><i class="fa-solid fa-clipboard-check guide-illustration" aria-hidden="true"></i></section>
+            <section class="solutions-help"><h2>{{ $copy['support']['need_help_choosing'] }}</h2><p>{{ $copy['support']['need_help_choosing_description'] }}</p><a href="{{ route('contact') }}"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> {{ $copy['support']['contact_our_team'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></section>
         </div>
 
         <section class="solutions-process" aria-labelledby="process-title">

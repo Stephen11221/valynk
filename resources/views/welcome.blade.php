@@ -19,14 +19,14 @@
 <body class="marketing-page home-page">
     @include('partials.navbar')
 
-    <main id="top">
-        <section class="hero">
-            <div class="shell hero-grid">
-                <div class="hero-copy">
+    <div class="home-sheet">
+        <main id="top">
+            <section id="home-intro" class="home-intro home-frame" aria-labelledby="home-title">
+                <div class="home-intro-copy">
                     <p class="eyebrow">{{ data_get($page, 'content.eyebrow', 'Evidence-backed matching that delivers') }}</p>
-                    <h1>
+                    <h1 id="home-title">
                         @if (data_get($page, 'content.heading', "The Right Connection.\nMeasurable Impact.") === "The Right Connection.\nMeasurable Impact.")
-                            The Right Connection.<br>Measurable <span class="accent">{{ $copy['hero']['impact'] }}</span>
+                            The Right Connection.<br> Measurable <span class="accent">{{ $copy['hero']['impact'] }}</span>
                         @else
                             {!! nl2br(e(data_get($page, 'content.heading'))) !!}
                         @endif
@@ -34,162 +34,120 @@
                     <p>
                         {{ data_get($page, 'content.intro', 'VALYNK connects people and organisations to the right expertise and opportunities through evidence-based matching, so every connection creates meaningful outcomes.') }}
                     </p>
-                </div>
-
-                <div class="hero-art" role="img" aria-label="{{ $copy['hero']['image_description'] }}" style="--page-image: url('{{ asset($copy['hero']['image_path']) }}')"></div>
-            </div>
-        </section>
-
-        <div class="home-support-grid">
-            @include('partials.home-support', [
-                'panel' => $copy['child_support'],
-                'panelId' => 'child-development',
-                'questionIcon' => 'circle-xmark',
-                'summaryIcon' => 'bullseye',
-                'actionUrl' => route('development.landing'),
-            ])
-            @include('partials.home-support', [
-                'panel' => $copy['adult_support'],
-                'panelId' => 'parent-adult-support',
-                'questionIcon' => 'circle-question',
-                'summaryIcon' => 'seedling',
-                'actionUrl' => route('parent-support'),
-            ])
-        </div>
-
-        <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
-            <h2 id="home-category-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{ $copy['child_categories']['heading'] }}</h2>
-            @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
-            <a class="home-support-action" href="{{ route('solutions') }}#solutions">
-                {{ $copy['child_categories']['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-        </section>
-
-        <section class="trust-strip" aria-label="Why choose VALYNK">
-            <div class="shell trust-grid">
-                <div class="trust">
-                    <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                    <div>
-                        <strong>{{ $copy['trust']['trusted_verified'] }}</strong>
-                        <span>{{ $copy['trust']['trusted_verified_description'] }}</span>
+                    <div class="home-intro-links">
+                        <a href="#child-development" class="home-intro-primary">{{ $copy['child_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                        <a href="#parent-adult-support" class="home-intro-secondary">{{ $copy['adult_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
                     </div>
                 </div>
-
-                <div class="trust">
-                    <div class="trust-icon"><i class="fa-regular fa-clock"></i></div>
-                    <div>
-                        <strong>{{ $copy['trust']['save_time'] }}</strong>
-                        <span>{{ $copy['trust']['save_time_description'] }}</span>
-                    </div>
-                </div>
-
-                <div class="trust">
-                    <div class="trust-icon"><i class="fa-solid fa-people-group"></i></div>
-                    <div>
-                        <strong>{{ $copy['trust']['better_outcomes'] }}</strong>
-                        <span>{{ $copy['trust']['better_outcomes_description'] }}</span>
-                    </div>
-                </div>
-
-                <div class="trust">
-                    <div class="trust-icon"><i class="fa-solid fa-globe"></i></div>
-                    <div>
-                        <strong>{{ $copy['trust']['wide_network'] }}</strong>
-                        <span>{{ $copy['trust']['wide_network_description'] }}</span>
-                    </div>
-                </div>
-
-                <div class="trust">
-                    <div class="trust-icon"><i class="fa-solid fa-award"></i></div>
-                    <div>
-                        <strong>{{ $copy['trust']['proven_impact'] }}</strong>
-                        <span>{{ $copy['trust']['proven_impact_description'] }}</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        @if ($solutions || auth()->user()?->can('manage-admin'))
-            <section class="home-featured" id="featured-solutions" aria-labelledby="featured-solutions-title">
-                <header>
-                    <h2 id="featured-solutions-title">{{ $copy['solutions']['featured'] }}</h2>
-                    @can('manage-admin')
-                        <a class="button" href="{{ route('admin.solutions.create', ['show_on_homepage' => 1]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create a solution</a>
-                    @endcan
-                </header>
-                @if ($solutions)
-                    <div class="home-featured-grid">
-                        @foreach ($solutions as $key => $details)
-                            <article class="home-featured-card">
-                                @if (!empty($details['display_image_url']))
-                                    <img src="{{ $details['display_image_url'] }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                                @endif
-                                <div class="home-featured-copy">
-                                    <h3>{{ $details['title'] }}</h3>
-                                    <p>{{ $details['description'] }}</p>
-                                    <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="{{ $copy['solutions']['explore'] }} {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                @endif
+                <img class="home-intro-image" src="{{ asset($copy['hero']['image_path']) }}" alt="{{ $copy['hero']['image_description'] }}" fetchpriority="high" decoding="async">
             </section>
-        @endif
 
-        <section class="shell impact">
-            <div class="impact-grid">
-                <div class="metric">
-                    <span class="symbol"><i class="fa-solid fa-building"></i></span>
-                    <div>
-                         <b>{{ $copy['impact']['successful_matches'] }}</b>
-                        <small>{{ $copy['impact']['successful'] }}<br>{{ $copy['impact']['matches'] }}</small>
+            <section id="home-support" class="home-support-section home-frame" aria-labelledby="home-support-title">
+                <h2 id="home-support-title">Find the Right Support</h2>
+                <div class="home-support-layout">
+                    @include('partials.home-support', [
+                        'panel' => $copy['child_support'],
+                        'panelId' => 'child-development',
+                        'summaryIcon' => 'bullseye',
+                        'actionUrl' => route('development.landing'),
+                    ])
+                    @include('partials.home-support', [
+                        'panel' => $copy['adult_support'],
+                        'panelId' => 'parent-adult-support',
+                        'summaryIcon' => 'seedling',
+                        'actionUrl' => route('parent-support'),
+                    ])
+                </div>
+            </section>
+
+            <div class="home-information home-frame">
+                <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
+                    <h2 id="home-category-title">{{ $copy['child_categories']['heading'] }}</h2>
+                    @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
+                    <a class="home-support-action" href="{{ route('solutions') }}#solutions">
+                        {{ $copy['child_categories']['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </section>
+
+                <section id="home-process" class="home-process" aria-labelledby="home-process-title">
+                    <div class="home-section-heading">
+                        <h2 id="home-process-title">{{ $copy['matching_process']['how_it_works'] }}</h2>
                     </div>
-                </div>
+                    <ol class="home-process-steps">
+                        @foreach (['tell_us_your_need', 'we_match', 'review_connect', 'deliver_impact'] as $step)
+                            <li>
+                                <span aria-hidden="true">{{ $loop->iteration }}</span>
+                                <h3>{{ $copy['matching_process'][$step.'_title'] }}</h3>
+                                <p>{{ $copy['matching_process'][$step.'_description'] }}</p>
+                            </li>
+                        @endforeach
+                    </ol>
+                </section>
 
-                <div class="metric">
-                    <span class="symbol"><i class="fa-solid fa-people-group"></i></span>
-                    <div>
-                         <b>{{ $copy['impact']['verified_providers'] }}</b>
-                        <small>{{ $copy['impact']['verified'] }}<br>{{ $copy['impact']['providers'] }}</small>
-                    </div>
-                </div>
-
-                <div class="metric">
-                    <span class="symbol"><i class="fa-solid fa-building-columns"></i></span>
-                    <div>
-                         <b>{{ $copy['impact']['institutions_connected'] }}</b>
-                        <small>{{ $copy['impact']['institutions'] }}<br>{{ $copy['impact']['connected'] }}</small>
-                    </div>
-                </div>
-
-                <div class="metric">
-                    <span class="symbol"><i class="fa-solid fa-globe"></i></span>
-                    <div>
-                         <b>{{ $copy['impact']['sectors_served'] }}</b>
-                        <small>{{ $copy['impact']['sectors'] }}<br>{{ $copy['impact']['served'] }}</small>
-                    </div>
-                </div>
-
-                <div class="metric">
-                    <span class="symbol"><i class="fa-solid fa-handshake"></i></span>
-                    <div>
-                         <b>{{ $copy['impact']['client_satisfaction_rate'] }}</b>
-                        <small>{{ $copy['impact']['client_satisfaction'] }}<br>{{ $copy['impact']['rate'] }}</small>
-                    </div>
-                </div>
-
-                <div class="metric">
-                    <span class="symbol"><i class="fa-solid fa-chart-line"></i></span>
-                    <b class="outcome">
-                        {{ $copy['impact']['stronger'] }} <em>{{ $copy['impact']['outcomes'] }}</em><br>
-                        <em>{{ $copy['impact']['together'] }}</em>
-                    </b>
-                </div>
+                <section id="home-trust" class="home-trust" aria-labelledby="home-trust-title">
+                    <h2 id="home-trust-title">Why Choose VALYNK?</h2>
+                    <ul class="home-trust-list">
+                        @foreach (['trusted_verified' => 'shield-halved', 'save_time' => 'clock', 'better_outcomes' => 'people-group', 'wide_network' => 'globe', 'proven_impact' => 'award'] as $point => $icon)
+                            <li>
+                                <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
+                                <div>
+                                    <h3>{{ $copy['trust'][$point] }}</h3>
+                                    <p>{{ $copy['trust'][$point.'_description'] }}</p>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
             </div>
-        </section>
-    </main>
 
-    @include('partials.footer')
-@include('partials.authenticated-chat')
+            @if ($solutions || auth()->user()?->can('manage-admin'))
+                <section class="home-featured home-frame" id="featured-solutions" aria-labelledby="featured-solutions-title">
+                    <header>
+                        <h2 id="featured-solutions-title">{{ $copy['solutions']['featured'] }}</h2>
+                        @can('manage-admin')
+                            <a class="button" href="{{ route('admin.solutions.create', ['show_on_homepage' => 1]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create a solution</a>
+                        @endcan
+                    </header>
+                    @if ($solutions)
+                        <div class="home-featured-grid">
+                            @foreach ($solutions as $key => $details)
+                                <article class="home-featured-card">
+                                    @if (!empty($details['display_image_url']))
+                                        <img src="{{ $details['display_image_url'] }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                                    @endif
+                                    <div class="home-featured-copy">
+                                        <h3>{{ $details['title'] }}</h3>
+                                        <p>{{ $details['description'] }}</p>
+                                        <a href="{{ route('solutions') }}#solution-card-{{ $key }}" aria-label="{{ $copy['solutions']['explore'] }} {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    @endif
+                </section>
+            @endif
+
+            <section id="home-impact" class="home-impact home-frame" aria-labelledby="home-impact-title">
+                <h2 id="home-impact-title">{{ $copy['impact']['stronger'] }} {{ $copy['impact']['outcomes'] }} {{ $copy['impact']['together'] }}</h2>
+                <dl class="home-impact-list">
+                    @foreach ([
+                        'successful_matches' => ['successful', 'matches'],
+                        'verified_providers' => ['verified', 'providers'],
+                        'institutions_connected' => ['institutions', 'connected'],
+                        'sectors_served' => ['sectors', 'served'],
+                        'client_satisfaction_rate' => ['client_satisfaction', 'rate'],
+                    ] as $metric => [$first, $second])
+                        <div>
+                            <dt>{{ $copy['impact'][$first] }} {{ $copy['impact'][$second] }}</dt>
+                            <dd><strong>{{ $copy['impact'][$metric] }}</strong></dd>
+                        </div>
+                    @endforeach
+                </dl>
+            </section>
+        </main>
+
+        @include('partials.footer')
+    </div>
+    @include('partials.authenticated-chat')
 </body>
 </html>

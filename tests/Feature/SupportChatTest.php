@@ -94,7 +94,7 @@ class SupportChatTest extends TestCase
         $parent = User::factory()->create(['account_type' => 'Family']);
         $this->actingAs($parent);
 
-        foreach (['home', 'about', 'families', 'providers', 'institutions', 'how-it-works', 'pricing', 'contact', 'solutions', 'development.landing', 'get-connected', 'development.home', 'development.child', 'development.providers', 'development.bookings', 'account.profile.edit', 'dashboard'] as $route) {
+        foreach (['home', 'about', 'families', 'providers', 'institutions', 'contact', 'solutions', 'development.landing', 'get-connected', 'development.home', 'development.child', 'development.providers', 'development.bookings', 'account.profile.edit', 'dashboard'] as $route) {
             $response = $this->get(route($route))->assertOk()
                 ->assertSee('Chat with Support')->assertSee(route('account.chat.store'));
             $this->assertSame(1, substr_count($response->getContent(), 'data-support-chat data-feed-url='), $route);

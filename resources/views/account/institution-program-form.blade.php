@@ -24,14 +24,12 @@
 
 @section('title', $title)
 @section('body-class', 'institution-records')
-@section('institution-records-header', 'true')
 @section('hide-floating-chat', 'true')
 
 @section('content')
     <div class="institution-workspace">
         <header class="institution-page-heading institution-records-heading">
             <div class="institution-heading-label">
-                @include('account.partials.institution-header-brand')
                 <h1>{{ $title }}</h1>
             </div>
             <div class="flex flex-wrap gap-3">

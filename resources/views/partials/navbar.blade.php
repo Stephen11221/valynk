@@ -1,61 +1,68 @@
 @php
-    $navigation = $sharedCopy['navigation'];
     $publicPages = [
         'home' => $navigation['home'],
         'about' => $navigation['about'],
-        'how-it-works' => $navigation['how_it_works'],
-        'development.landing' => $navigation['child_development'] ?? 'Child Development',
-        'parent-support' => $navigation['parent_adult_support'] ?? 'Parent & Adult Support',
+        'development.landing' => $navigation['child_development'],
+        'parent-support' => $navigation['parent_adult_support'],
         'solutions' => $navigation['solutions'],
         'families' => $navigation['families'],
         'providers' => $navigation['providers'],
         'institutions' => $navigation['institutions'],
-        'pricing' => $navigation['pricing'],
         'contact' => $navigation['contact'],
     ];
-
-    $pageLinks = [];
-    foreach ($publicPages as $name => $label) {
-        $pageLinks[$name] = ['label' => $label, 'url' => str_starts_with($name, '#') ? $name : route($name)];
-    }
+    $parentSupportActive = request()->routeIs('parent-support', 'masterclasses.*');
 @endphp
 
-<header class="topbar site-header">
-    <nav class="shell nav" aria-label="Main navigation">
-        <a class="brand brand-image" href="{{ route('home') }}" aria-label="VALYNK home">
-            <x-valynk-logo :path="$navigation['marketing_logo_path'] ?? null" class="brand-logo" />
+<link rel="stylesheet" href="{{ asset('css/site-typography.css') }}?v={{ filemtime(public_path('css/site-typography.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/site-navbar.css') }}?v={{ filemtime(public_path('css/site-navbar.css')) }}">
+<header class="site-header valynk-nav">
+    <nav class="valynk-nav-inner" aria-label="Main navigation">
+        <a class="valynk-nav-brand" href="{{ route('home') }}" aria-label="VALYNK home">
+            <x-valynk-logo :path="$navigation['marketing_logo_path']" />
         </a>
 
-        <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation menu" aria-controls="primary-links">
-
-        <div class="links" id="primary-links">
-            @foreach ($pageLinks as $name => $link)
-                <a href="{{ $link['url'] }}" @class(['active' => request()->routeIs($name)]) @if (request()->routeIs($name)) aria-current="page" @endif>{{ $link['label'] }}</a>
+        <button class="valynk-nav-toggle" id="nav-toggle" type="button" aria-label="Open website menu" aria-expanded="false" aria-controls="primary-links">
+            <span class="valynk-menu-icon" aria-hidden="true"></span>
+        </button>
+        <div class="valynk-nav-links" id="primary-links">
+            @foreach ($publicPages as $name => $label)
+                @php($active = $name === 'parent-support' ? $parentSupportActive : request()->routeIs($name))
+                <a href="{{ route($name) }}" @class(['active' => $active]) @if ($active) aria-current="{{ request()->routeIs($name) ? 'page' : 'true' }}" @endif>{{ $label }}</a>
             @endforeach
         </div>
 
-        <div class="actions">
-            <details class="site-search">
-                <summary class="search" aria-label="Find a page"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></summary>
-                <div class="site-search-panel">
+        <div class="valynk-nav-actions">
+            <details class="valynk-site-search valynk-nav-popover">
+                <summary class="valynk-nav-icon-button" aria-label="{{ $navigation['find_a_page'] }}"><span class="valynk-search-icon" aria-hidden="true"></span></summary>
+                <div class="valynk-nav-panel">
                     <label for="site-search-input">{{ $navigation['find_a_page'] }}</label>
                     <input type="search" id="site-search-input" aria-controls="site-search-results" autocomplete="off">
                     <ul id="site-search-results">
-                        @foreach ($pageLinks as $link)
-                            <li><a href="{{ $link['url'] }}">{{ $link['label'] }}</a></li>
+                        @foreach ($publicPages as $name => $label)
+                            <li><a href="{{ route($name) }}">{{ $label }}</a></li>
                         @endforeach
                     </ul>
                     <p class="site-search-empty" role="status" hidden>{{ $navigation['no_matching_pages'] }}</p>
                 </div>
             </details>
             @auth
-                <a class="login" href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard') }}">{{ $navigation['dashboard'] }}</a>
-                <form method="POST" action="{{ route('logout') }}">@csrf<button class="button" type="submit">{{ $navigation['log_out'] }}</button></form>
+                <details class="valynk-nav-popover valynk-account-menu">
+                    <summary class="valynk-nav-button">{{ $navigation['dashboard'] }} <span aria-hidden="true">▾</span></summary>
+                    <div class="valynk-nav-panel">
+                        <strong class="valynk-account-name">{{ auth()->user()->name }}</strong>
+                        <a href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard') }}">{{ $navigation['dashboard'] }}</a>
+                        @unless (auth()->user()->is_admin)
+                            <a href="{{ route('account.profile.edit') }}">My profile</a>
+                            <a href="{{ route('development.home') }}">{{ $navigation['child_development'] }}</a>
+                            <a href="{{ route('masterclasses.dashboard') }}">My masterclasses</a>
+                        @endunless
+                        <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit">{{ $navigation['log_out'] }}</button></form>
+                    </div>
+                </details>
             @else
-                <a class="button guest-login" href="{{ route('login') }}">{{ $navigation['login'] }}</a>
+                <a class="valynk-nav-button valynk-nav-login" href="{{ route('login') }}">{{ $navigation['login'] }}</a>
             @endauth
-            <label class="menu" for="nav-toggle" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
         </div>
     </nav>
 </header>
-<script src="{{ asset('js/site-navigation.js') }}" defer></script>
+<script src="{{ asset('js/site-navigation.js') }}?v={{ filemtime(public_path('js/site-navigation.js')) }}" defer></script>

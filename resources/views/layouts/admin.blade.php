@@ -21,14 +21,6 @@
             background-color: #F8FAFC;
             color: #0F172A;
         }
-        .admin-header-brand {
-            flex: 0 0 clamp(84px, 12vw, 140px);
-        }
-        .admin-header-brand img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
         .admin-sidebar {
             background: linear-gradient(180deg, #050923 0%, #080d2e 100%);
             border-right: 1px solid rgba(148, 163, 184, 0.12);
@@ -62,7 +54,8 @@
 
     </style>
 </head>
-<body class="h-full antialiased overflow-x-hidden bg-slate-100">
+<body class="valynk-admin-page antialiased bg-slate-100">
+    @include('partials.navbar')
     <div class="min-h-screen flex flex-col lg:flex-row">
         <div id="adminSidebarBackdrop" class="fixed inset-0 z-30 bg-slate-950/40 opacity-0 pointer-events-none transition-opacity duration-200 lg:hidden"></div>
 
@@ -73,9 +66,6 @@
                 <div class="shrink-0 border-b border-slate-800/80 px-6 py-5">
                     <div class="flex items-center justify-between gap-3">
                         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                            <div class="bg-white p-1 rounded-md shadow-sm">
-                                <x-valynk-logo alt="VALYNK Logo" class="h-7 w-auto object-contain" />
-                            </div>
                             <div class="flex flex-col">
                                 <span class="text-sm font-extrabold text-white tracking-wider">VALYNK</span>
                                 <span class="text-[9px] font-bold text-amber-400 tracking-widest uppercase">Admin Dashboard</span>
@@ -241,16 +231,12 @@
         <!-- Main Content Area -->
         <div class="flex-1 flex flex-col min-w-0 w-full bg-[#F4F6F9]">
             <!-- Top Bar Header -->
-            <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 px-4 py-3 sm:px-6 sm:py-4 shadow-2xs">
+            <header class="bg-white border-b border-slate-200/80 px-4 py-3 sm:px-6 sm:py-4 shadow-2xs">
                 <div class="flex items-center justify-between gap-4">
                     <div class="flex items-center gap-3 min-w-0">
-                        <button id="openMobileSidebar" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
+                        <button id="openMobileSidebar" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Open admin menu" aria-controls="adminSidebar" aria-expanded="false">
                             <i class="fa-solid fa-bars"></i>
                         </button>
-
-                        <a href="{{ route('admin.dashboard') }}" class="admin-header-brand">
-                            <x-valynk-logo />
-                        </a>
 
                         <div class="min-w-0">
                             <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">@yield('header_title', 'Overview')</h1>
@@ -277,48 +263,35 @@
         const adminSidebarBackdrop = document.getElementById('adminSidebarBackdrop');
         const openMobileSidebar = document.getElementById('openMobileSidebar');
         const closeMobileSidebar = document.getElementById('closeMobileSidebar');
+        const adminDesktop = window.matchMedia('(min-width: 1024px)');
 
         function setSidebarOpen(isOpen) {
-            if (!adminSidebar || !adminSidebarBackdrop) {
-                return;
-            }
-
-            if (window.innerWidth >= 1024) {
-                adminSidebar.classList.remove('-translate-x-full');
-                adminSidebar.classList.add('translate-x-0');
-                adminSidebarBackdrop.classList.add('opacity-0');
-                adminSidebarBackdrop.classList.add('pointer-events-none');
-                adminSidebarBackdrop.classList.remove('opacity-100');
-                document.body.classList.remove('overflow-hidden');
-                return;
-            }
-
-            adminSidebar.classList.toggle('-translate-x-full', !isOpen);
-            adminSidebar.classList.toggle('translate-x-0', isOpen);
-            adminSidebarBackdrop.classList.toggle('opacity-0', !isOpen);
-            adminSidebarBackdrop.classList.toggle('pointer-events-none', !isOpen);
-            adminSidebarBackdrop.classList.toggle('opacity-100', isOpen);
-            document.body.classList.toggle('overflow-hidden', isOpen);
+            const mobileOpen = isOpen && !adminDesktop.matches;
+            const sidebarVisible = mobileOpen || adminDesktop.matches;
+            openMobileSidebar.setAttribute('aria-expanded', String(mobileOpen));
+            adminSidebar.classList.toggle('-translate-x-full', !sidebarVisible);
+            adminSidebar.classList.toggle('translate-x-0', sidebarVisible);
+            adminSidebarBackdrop.classList.toggle('opacity-0', !mobileOpen);
+            adminSidebarBackdrop.classList.toggle('pointer-events-none', !mobileOpen);
+            adminSidebarBackdrop.classList.toggle('opacity-100', mobileOpen);
+            document.body.classList.toggle('overflow-hidden', mobileOpen);
         }
 
-        if (window.innerWidth >= 1024) {
-            adminSidebar?.classList.remove('-translate-x-full');
-            adminSidebar?.classList.add('translate-x-0');
-            adminSidebarBackdrop?.classList.add('opacity-0');
-            adminSidebarBackdrop?.classList.add('pointer-events-none');
-            adminSidebarBackdrop?.classList.remove('opacity-100');
-            document.body.classList.remove('overflow-hidden');
+        function closeSidebar() {
+            setSidebarOpen(false);
+            openMobileSidebar.focus();
         }
 
-        openMobileSidebar?.addEventListener('click', () => setSidebarOpen(true));
-        closeMobileSidebar?.addEventListener('click', () => setSidebarOpen(false));
-        adminSidebarBackdrop?.addEventListener('click', () => setSidebarOpen(false));
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024) {
-                setSidebarOpen(false);
-                document.body.classList.remove('overflow-hidden');
-            }
+        setSidebarOpen(false);
+        openMobileSidebar.addEventListener('click', () => {
+            setSidebarOpen(true);
+            closeMobileSidebar.focus();
+        });
+        closeMobileSidebar.addEventListener('click', closeSidebar);
+        adminSidebarBackdrop.addEventListener('click', closeSidebar);
+        adminDesktop.addEventListener('change', () => setSidebarOpen(false));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && openMobileSidebar.getAttribute('aria-expanded') === 'true') closeSidebar();
         });
     </script>
 @include('partials.authenticated-chat')

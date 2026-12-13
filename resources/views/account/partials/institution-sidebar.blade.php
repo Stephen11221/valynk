@@ -1,8 +1,9 @@
 @php($activeSection = $section ?? (request()->route('section') ?? 'overview'))
 <aside class="institution-sidebar" id="institution-sidebar" aria-label="Institution navigation">
-    <a class="institution-brand" href="{{ route('dashboard') }}" aria-label="VALYNK institution dashboard"><x-valynk-logo alt="VALYNK" /><span>INSTITUTION DASHBOARD</span></a>
+    <a class="institution-brand" href="{{ route('dashboard') }}" aria-label="VALYNK institution dashboard"><span>Institution Dashboard</span></a>
     <nav>
         <a href="{{ route('dashboard') }}" @if($activeSection === 'overview') aria-current="page" @endif><i class="fa-solid fa-house" aria-hidden="true"></i>Overview</a>
+        <a href="{{ route('development.providers') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Find Providers</a>
         <a href="{{ route('account.institution.students.index') }}" @if($activeSection === 'students') aria-current="page" @endif><i class="fa-solid fa-people-group" aria-hidden="true"></i>Students</a>
         <a href="{{ route('account.institution.referrals.index') }}" @if($activeSection === 'referrals') aria-current="page" @endif><i class="fa-solid fa-link" aria-hidden="true"></i>Referrals &amp; Matches</a>
         <a href="{{ route('account.institution.programs.index') }}" @if($activeSection === 'programs') aria-current="page" @endif><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>Programs</a>
