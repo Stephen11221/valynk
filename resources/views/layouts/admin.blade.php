@@ -125,7 +125,13 @@
                         <a href="{{ route('admin.solutions.index') }}"
                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.solutions.*') || (request()->routeIs('admin.pages.*') && request()->route('slug') === 'solutions') || (request()->routeIs('admin.content.*') && request()->route('sitePage')?->slug === 'solutions') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-solid fa-layer-group w-4 text-center text-sm" aria-hidden="true"></i>
-                            <span>Solutions</span>
+                            <span>Child Development</span>
+                        </a>
+
+                        <a href="{{ route('admin.school-requests.index') }}"
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.school-requests.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
+                            <i class="fa-solid fa-school w-4 text-center text-sm" aria-hidden="true"></i>
+                            <span>School Requests</span>
                         </a>
 
                         <a href="{{ route('admin.subscriptions') }}"

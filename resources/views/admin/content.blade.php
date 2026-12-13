@@ -8,7 +8,7 @@
 <div class="bg-white rounded-xl border border-slate-200 p-5">
     @if(session('status')) <p role="status" class="mb-4 text-emerald-700">{{ session('status') }}</p> @endif
     <h2 class="text-base font-bold text-slate-900">All Content</h2>
-    <p class="text-xs text-slate-500 mb-5">Manage your website pages. Solution content is managed separately under Solutions.</p>
+    <p class="text-xs text-slate-500 mb-5">Use <a href="{{ route('admin.solutions.index') }}" class="font-semibold text-indigo-700 underline">Child Development</a> to edit its landing page and support catalog.</p>
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
     @foreach($pages as $page)
         <article class="flex flex-col gap-3 rounded-xl border border-slate-200 p-5">

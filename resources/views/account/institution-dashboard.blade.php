@@ -9,7 +9,7 @@
     <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">Your Institution Dashboard</h1>
     <p class="mt-2 max-w-2xl text-sm text-slate-200">Welcome, {{ $user->name }}. Manage your organisation’s contact details and explore VALYNK institution solutions.</p>
     <div class="mt-6 flex flex-wrap gap-3">
-        <a href="{{ route('institutions') }}" class="rounded-lg bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-300">Explore institution solutions →</a>
+        <a href="{{ route('schools') }}" class="rounded-lg bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-300">Explore school programmes →</a>
         <a href="{{ route('account.profile.edit') }}" class="rounded-lg border border-slate-400 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Update account details</a>
     </div>
 </section>

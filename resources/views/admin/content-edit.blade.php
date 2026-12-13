@@ -8,9 +8,26 @@
 <div class="max-w-3xl rounded-xl border border-slate-200 bg-white p-5">
     <a href="{{ route($sitePage->slug === 'solutions' ? 'admin.solutions.index' : 'admin.content') }}" class="text-xs text-indigo-700">← {{ $sitePage->slug === 'solutions' ? 'All Solutions' : 'All Content' }}</a>
     @if (! in_array($sitePage->slug, ['how-it-works', 'pricing'], true))
-        <a href="{{ route($sitePage->slug) }}" target="_blank" rel="noopener" class="ml-4 text-sm text-indigo-700">View public page ↗</a>
+        <a href="{{ route($sitePage->slug === 'solutions' ? 'development.landing' : $sitePage->slug) }}" target="_blank" rel="noopener" class="ml-4 text-sm text-indigo-700">View public page ↗</a>
     @endif
     <h2 class="mt-3 text-lg font-bold text-slate-900">{{ $sitePage->title }}</h2>
+    @if ($sitePage->slug === 'home')
+        <section class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-indigo-50 p-4">
+            <div>
+                <h3 class="font-bold text-slate-900">Homepage featured solutions</h3>
+                <p class="mt-1 text-sm text-slate-600">Edit homepage wording here. Manage featured solution cards, visibility and details separately.</p>
+            </div>
+            <a href="{{ route('admin.solutions.index') }}" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Manage solutions</a>
+        </section>
+    @elseif ($sitePage->slug === 'solutions')
+        <section class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-indigo-50 p-4">
+            <div>
+                <h3 class="font-bold text-slate-900">Child Development support catalog</h3>
+                <p class="mt-1 text-sm text-slate-600">Edit page copy below. Create, edit, publish, or delete support solutions in the catalog.</p>
+            </div>
+            <a href="{{ route('admin.solutions.index') }}" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Manage solutions</a>
+        </section>
+    @endif
     @if (session('status')) <p role="status" class="my-3 text-sm text-emerald-700">{{ session('status') }}</p> @endif
     @if($errors->any()) <p role="alert" class="my-3 text-sm text-rose-700">Please correct the fields below.</p> @endif
     <form method="POST" action="{{ route('admin.pages.update', $sitePage->slug) }}" class="mt-5 grid gap-4">

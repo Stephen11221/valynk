@@ -48,6 +48,23 @@ class SolutionDetailsTest extends TestCase
         $this->get(route('admin.solutions.edit', 'performance-confidence'))->assertSee('Confidence for every child');
     }
 
+    public function test_child_development_page_links_to_admin_content_and_solution_crud(): void
+    {
+        $this->get(route('development.landing'))->assertOk()
+            ->assertDontSee(route('admin.pages.edit', 'solutions'))
+            ->assertDontSee(route('admin.solutions.index'));
+
+        $this->signInAdmin();
+        $this->get(route('development.landing'))->assertOk()
+            ->assertSee(route('admin.pages.edit', 'solutions'))
+            ->assertSee(route('admin.solutions.index'))
+            ->assertSee(route('admin.solutions.create'))
+            ->assertSee(route('admin.solutions.edit', 'performance-confidence'));
+        $this->get(route('admin.pages.edit', 'solutions'))
+            ->assertSee('Child Development support catalog')
+            ->assertSee(route('admin.solutions.index'));
+    }
+
     public function test_admin_can_add_a_solution_then_hide_it_as_a_draft(): void
     {
         $this->signInAdmin();

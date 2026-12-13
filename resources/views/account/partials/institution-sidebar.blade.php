@@ -3,6 +3,7 @@
     <a class="institution-brand" href="{{ route('dashboard') }}" aria-label="VALYNK institution dashboard"><span>Institution Dashboard</span></a>
     <nav>
         <a href="{{ route('dashboard') }}" @if($activeSection === 'overview') aria-current="page" @endif><i class="fa-solid fa-house" aria-hidden="true"></i>Overview</a>
+        <a href="{{ route('account.institution.school.index') }}" @if($activeSection === 'school') aria-current="page" @endif><i class="fa-solid fa-school" aria-hidden="true"></i>School Workspace</a>
         <a href="{{ route('development.providers') }}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Find Providers</a>
         <a href="{{ route('account.institution.students.index') }}" @if($activeSection === 'students') aria-current="page" @endif><i class="fa-solid fa-people-group" aria-hidden="true"></i>Students</a>
         <a href="{{ route('account.institution.referrals.index') }}" @if($activeSection === 'referrals') aria-current="page" @endif><i class="fa-solid fa-link" aria-hidden="true"></i>Referrals &amp; Matches</a>

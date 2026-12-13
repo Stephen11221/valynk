@@ -27,9 +27,9 @@
             </div>
 
             <div class="footer-column">
-                <h3>{{ $footer['for_institutions'] }}</h3>
-                <a href="{{ route('institutions') }}">{{ $footer['for_institutions_overview'] }}</a>
-                <a href="{{ route('institutions') }}#institution-benefits">{{ $footer['institutional_benefits'] }}</a>
+                <h3>{{ $footer['for_schools'] }}</h3>
+                <a href="{{ route('schools') }}">{{ $footer['schools_overview'] }}</a>
+                <a href="{{ route('schools') }}#programmes">{{ $footer['school_programmes'] }}</a>
                 <a href="{{ route('contact', ['subject' => 'Partnerships']) }}#message-form">{{ $footer['partnership_enquiry'] }}</a>
             </div>
 

@@ -246,6 +246,32 @@
     margin: 0 auto;
 }
 
+.child-overview-admin-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+}
+
+.child-overview-admin-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid #cbd9e7;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--marketing-navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.child-overview-admin-actions a:hover {
+    border-color: var(--marketing-orange);
+    background: #fff9f0;
+}
+
 .child-overview-categories .solutions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
@@ -263,6 +289,15 @@
 
 .child-overview-categories .solution-card p {
     font-size: clamp(13px, 1.05vw, 15px);
+}
+
+.child-overview-categories .child-overview-solution-edit {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: start;
+    color: var(--marketing-navy);
+    font-size: 12px;
+    font-weight: 800;
 }
 
 .child-overview-support-details {

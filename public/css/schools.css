@@ -1,0 +1,364 @@
+.schools-public,
+.school-workspace {
+    font-family: "DM Sans", sans-serif;
+}
+
+.schools-public {
+    margin: 0;
+    background: #f5f7fa;
+    color: #111f34;
+}
+
+.schools-shell {
+    width: min(100% - 2rem, 78rem);
+    margin-inline: auto;
+    padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.school-hero,
+.school-dashboard-hero,
+.school-referrals {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    padding: clamp(1.4rem, 4vw, 3.25rem);
+    border-radius: 1.25rem;
+}
+
+.school-hero,
+.school-dashboard-hero {
+    color: #f7fbff;
+    background: linear-gradient(130deg, #071b2e, #084754);
+}
+
+.school-hero > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.school-hero img {
+    width: 100%;
+    height: clamp(15rem, 30vw, 26rem);
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.school-hero h1,
+.school-dashboard-hero h1,
+.school-form-panel h1,
+.school-section h2,
+.school-referrals h2 {
+    font-family: "Manrope", sans-serif;
+    line-height: 1.12;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.school-hero h1 {
+    margin-block: .5rem 1rem;
+    font-size: clamp(2rem, 4.3vw, 3.65rem);
+    letter-spacing: -.04em;
+}
+
+.school-hero p:not(.school-eyebrow),
+.school-dashboard-hero p:not(.school-eyebrow) {
+    color: #d5e8ee;
+}
+
+.school-hero p,
+.school-referrals p {
+    line-height: 1.55;
+}
+
+.school-eyebrow {
+    color: #ffd579;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.school-actions,
+.school-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+
+.school-hero .school-actions,
+.school-section .school-actions {
+    margin-block-start: 1.2rem;
+}
+
+.school-button {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    background: #ffb543;
+    color: #101d30;
+    font-size: .9rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.school-button:hover {
+    background: #ffca70;
+}
+
+.school-button-light {
+    background: transparent;
+    color: #fff;
+    border-color: #9ebdc7;
+}
+
+.school-button-light:hover {
+    background: #ffffff1c;
+}
+
+.school-button-secondary {
+    background: white;
+    color: #075360;
+    border-color: #9dc6cf;
+}
+
+.school-button-secondary:hover {
+    background: #ecf7f8;
+}
+
+.school-section {
+    margin-block: 1.8rem;
+    scroll-margin-top: 6rem;
+}
+
+.school-section h2,
+.school-referrals h2,
+.school-form-panel h2 {
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 800;
+}
+
+.school-pathways {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.school-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2.4vw, 1.7rem);
+    border: 1px solid #d5e1ea;
+    border-radius: .9rem;
+    background: #fff;
+    color: #111f34;
+    overflow-wrap: anywhere;
+}
+
+.school-pathways .school-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+}
+
+.school-icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: .65rem;
+    background: #e7f4f5;
+    color: #065260;
+}
+
+.school-panel h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.school-pathways ul {
+    margin-block: .25rem .7rem;
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+}
+
+.school-pathways .school-link {
+    margin-top: auto;
+}
+
+.school-link,
+.school-list-item h3 a {
+    color: #075360;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.school-referrals {
+    justify-content: space-between;
+    background: #e0f0f3;
+}
+
+.school-referrals p {
+    max-width: 60ch;
+    margin-top: .5rem;
+}
+
+.school-workspace {
+    min-width: 0;
+}
+
+.school-dashboard-hero {
+    justify-content: space-between;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.school-dashboard-hero h1,
+.school-form-panel h1 {
+    margin-block: .35rem;
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+}
+
+.school-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .8rem;
+    margin-block: 1rem;
+}
+
+.school-metrics dt,
+.school-list-item p {
+    color: #475b6c;
+    font-size: .9rem;
+}
+
+.school-metrics dd {
+    color: #075360;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.school-list {
+    display: grid;
+    gap: .55rem;
+    margin-block: .8rem;
+}
+
+.school-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .65rem;
+    padding: .9rem 1.1rem;
+}
+
+.school-tabs {
+    margin-block-start: .8rem;
+}
+
+.school-tabs a,
+.school-badge {
+    padding: .35rem .7rem;
+    border-radius: .5rem;
+    background: #e8f1f4;
+    color: #143d4d;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.school-tabs a[aria-current="page"] {
+    background: #084754;
+    color: #fff;
+}
+
+.school-form-panel {
+    width: min(100%, 45rem);
+}
+
+.school-form-panel > * + * {
+    margin-block-start: .75rem;
+}
+
+.school-form {
+    display: grid;
+    gap: .55rem;
+}
+
+.school-form label {
+    margin-top: .45rem;
+    color: #163549;
+    font-weight: 800;
+}
+
+.school-form :is(input, select, textarea) {
+    width: 100%;
+    min-height: 2.7rem;
+    padding: .65rem .8rem;
+    border: 1px solid #8da7b5;
+    border-radius: .55rem;
+    background: #fff;
+    color: #111f34;
+}
+
+.school-form button {
+    margin-top: .65rem;
+}
+
+.school-form small {
+    color: #475b6c;
+}
+
+.school-notice {
+    margin-block: .8rem;
+    padding: .65rem .85rem;
+    border-radius: .5rem;
+    background: #e3f5e9;
+    color: #12543a;
+}
+
+.school-error {
+    color: #a41c34;
+}
+
+.school-long-text {
+    white-space: pre-wrap;
+}
+
+[data-institution-theme="dark"] .school-workspace > .school-section > h2,
+[data-institution-theme="dark"] .school-workspace > .school-section .school-link {
+    color: #e5f6fa;
+}
+
+@media (max-width: 46rem) {
+    .school-hero,
+    .school-dashboard-hero,
+    .school-referrals {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .school-hero img {
+        flex-basis: auto;
+        height: 15rem;
+    }
+
+    .school-pathways {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 27rem) {
+    .school-metrics {
+        grid-template-columns: 1fr;
+    }
+}

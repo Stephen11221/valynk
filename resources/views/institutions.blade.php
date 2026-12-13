@@ -40,6 +40,7 @@
                     <h2>{{ $copy['benefits']['partner_with_us'] }}</h2>
                     <p>{{ $copy['benefits']['partner_with_us_description'] }}</p>
                     <a class="button" href="{{ route('register', ['account_type' => 'Institution']) }}">{{ $copy['benefits']['join_as_an_institution'] }} <i class="fa-solid fa-arrow-right"></i></a>
+                    <p class="mt-3"><a class="font-bold underline" href="{{ route('schools') }}">Explore VALYNK for Schools</a></p>
                 </div>
             </aside>
         </section>

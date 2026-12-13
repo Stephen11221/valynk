@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', 'Solutions')
-@section('header_title', 'Solutions')
+@section('title', 'Child Development Solutions')
+@section('header_title', 'Child Development Solutions')
 @section('header_subtitle', 'Manage the support catalog displayed on the Child Development page.')
 @section('content')
 <div class="rounded-xl border border-slate-200 bg-white p-5">
@@ -18,7 +18,7 @@
         </section>
     <h2 class="text-base font-bold text-slate-900">Solution details</h2>
     <div class="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-    @foreach($solutions as $key => $details)
+    @forelse($solutions as $key => $details)
         <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
             @include('admin.solution-image', ['details' => $details])
             <div class="flex flex-1 flex-col gap-3 p-4">
@@ -35,7 +35,9 @@
                 </div>
             </div>
         </article>
-    @endforeach
+    @empty
+        <p class="text-sm text-slate-600">No solutions yet. Add a solution to start building the support catalog.</p>
+    @endforelse
     </div>
 </div>
 @endsection

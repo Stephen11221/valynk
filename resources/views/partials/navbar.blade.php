@@ -5,7 +5,7 @@
         'development.landing' => $navigation['child_development'],
         'parent-support' => $navigation['parent_adult_support'],
         'providers' => $navigation['providers'],
-        'institutions' => $navigation['institutions'],
+        'schools' => $navigation['schools'],
         'contact' => $navigation['contact'],
     ];
     $parentSupportActive = request()->routeIs('parent-support', 'masterclasses.*');

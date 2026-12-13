@@ -23,6 +23,13 @@
     @include('partials.navbar')
 
     <main id="top">
+        @can('manage-admin')
+            <nav class="child-overview-admin-actions" aria-label="Child Development content management">
+                <a href="{{ route('admin.pages.edit', 'solutions') }}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit page content</a>
+                <a href="{{ route('admin.solutions.index') }}"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Manage solutions</a>
+                <a href="{{ route('admin.solutions.create') }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add solution</a>
+            </nav>
+        @endcan
         <section class="solutions-hero" aria-labelledby="child-overview-title">
             <img class="solutions-hero-photo" src="{{ asset($landing['image_path']) }}" alt="{{ $landing['image_description'] }}" fetchpriority="high">
             <div class="solutions-copy">
@@ -68,6 +75,9 @@
                                 <button type="button" class="solution-explore" data-solution-open="solution-{{ $key }}" aria-haspopup="dialog" aria-controls="solution-{{ $key }}" aria-label="Explore {{ $details['title'] }}">
                                     {{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                                 </button>
+                                @can('manage-admin')
+                                    <a class="child-overview-solution-edit" href="{{ route('admin.solutions.edit', $key) }}">Edit solution details</a>
+                                @endcan
                             </div>
                         </article>
                     @endforeach

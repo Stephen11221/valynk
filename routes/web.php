@@ -14,10 +14,12 @@ use App\Http\Controllers\Account\InstitutionSettingsController;
 use App\Http\Controllers\Account\InstitutionStudentController;
 use App\Http\Controllers\Account\ProviderPortalController;
 use App\Http\Controllers\Account\ProviderWorkflowController;
+use App\Http\Controllers\Account\SchoolWorkspaceController;
 use App\Http\Controllers\Account\SupportChatController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProviderController;
 use App\Http\Controllers\Admin\ProviderWorkflowController as AdminProviderWorkflowController;
+use App\Http\Controllers\Admin\SchoolProgrammeRequestController;
 use App\Http\Controllers\Admin\SitePageAdminController;
 use App\Http\Controllers\Admin\SolutionController;
 use App\Http\Controllers\Auth\LoginController;
@@ -37,7 +39,8 @@ Route::permanentRedirect('/families', '/solutions/performance-confidence')->name
 
 Route::get('/providers', [SitePageController::class, 'show'])->defaults('slug', 'providers')->name('providers');
 
-Route::get('/institutions', [SitePageController::class, 'show'])->defaults('slug', 'institutions')->name('institutions');
+Route::permanentRedirect('/institutions', '/schools')->name('institutions');
+Route::get('/schools', [SchoolWorkspaceController::class, 'landing'])->name('schools');
 
 Route::get('/contact', [SitePageController::class, 'show'])->defaults('slug', 'contact')->name('contact');
 Route::post('/contact', ContactController::class)->middleware('throttle:5,1')->name('contact.send');
@@ -93,6 +96,15 @@ Route::middleware('auth')->group(function (): void {
     });
     Route::get('/dashboard/profile', [AccountDashboardController::class, 'edit'])->name('account.profile.edit');
     Route::prefix('dashboard/institution')->name('account.institution.')->middleware('can:manage-institution')->where(['student' => '[0-9]+', 'referral' => '[0-9]+', 'program' => '[0-9]+', 'engagement' => '[0-9]+', 'appointment' => '[0-9]+', 'document' => '[0-9]+'])->group(function (): void {
+        Route::prefix('schools')->name('school.')->controller(SchoolWorkspaceController::class)->group(function (): void {
+            Route::get('/', 'index')->name('index');
+            Route::get('profile', 'editProfile')->name('profile.edit');
+            Route::put('profile', 'updateProfile')->name('profile.update');
+            Route::get('request/{pathway}', 'createRequest')->name('requests.create');
+            Route::post('request/{pathway}', 'storeRequest')->middleware('throttle:15,1')->name('requests.store');
+            Route::get('requests/{programmeRequest}', 'showRequest')->whereNumber('programmeRequest')->name('requests.show');
+            Route::patch('requests/{programmeRequest}/withdraw', 'withdrawRequest')->whereNumber('programmeRequest')->name('requests.withdraw');
+        });
         Route::get('engagements/report', [InstitutionEngagementController::class, 'report'])->name('engagements.report');
         Route::resource('engagements', InstitutionEngagementController::class)->except(['show', 'destroy']);
         Route::get('reports', [InstitutionReportController::class, 'index'])->name('reports.index');
@@ -150,17 +162,18 @@ Route::post('/register', function (Request $request) {
         'name' => ['required', 'string', 'max:255'],
         'email' => ['required', 'email', 'max:255', 'unique:users,email'],
         'phone' => ['required', 'string', 'max:30'],
-        'account_type' => ['required', 'in:Individual,Family,Provider,Institution,Partner / Other'],
+        'account_type' => ['required', 'in:Individual,Family,Provider,School,Institution,Partner / Other'],
         'password' => ['required', 'string', 'min:12', 'confirmed'],
         'location' => ['nullable', 'string', 'max:100'],
         'terms' => ['accepted'],
+        'school_signup' => ['sometimes', 'boolean'],
     ]);
 
     $user = User::create([
         'name' => $validated['name'],
         'email' => $validated['email'],
         'phone' => $validated['phone'],
-        'account_type' => $validated['account_type'],
+        'account_type' => $validated['account_type'] === 'School' ? 'Institution' : $validated['account_type'],
         'location' => $validated['location'] ?? null,
         'password' => Hash::make($validated['password']),
     ]);
@@ -169,11 +182,21 @@ Route::post('/register', function (Request $request) {
         return redirect()->route('admin.users')->with('status', "{$user->name}'s account was created.");
     }
 
+    if ($validated['account_type'] === 'School' || ($user->account_type === 'Institution' && ($validated['school_signup'] ?? false))) {
+        $workspace = route('account.institution.school.index', absolute: false);
+        $intended = parse_url((string) $request->session()->get('url.intended'), PHP_URL_PATH) ?? '';
+        if ($intended !== $workspace && ! str_starts_with($intended, $workspace.'/')) {
+            $request->session()->put('url.intended', $workspace);
+        }
+    }
+
     return redirect()->route('login')->with('status', 'Your account has been created. You can now log in.');
 })->name('register.store');
 
 // Admin Dashboard Routes
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-admin'])->group(function () {
+    Route::resource('school-requests', SchoolProgrammeRequestController::class)
+        ->parameters(['school-requests' => 'programmeRequest'])->only(['index', 'show', 'update']);
     Route::get('/support-chat', [SupportChatController::class, 'adminIndex'])->name('chat.index');
     Route::get('/support-chat/{user}', [SupportChatController::class, 'adminShow'])->whereNumber('user')->name('chat.show');
     Route::get('/support-chat/{user}/messages', [SupportChatController::class, 'adminMessages'])->whereNumber('user')->name('chat.messages');

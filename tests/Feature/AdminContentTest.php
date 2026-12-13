@@ -100,6 +100,53 @@ class AdminContentTest extends TestCase
         $this->assertSame('bullseye', $copy['solutions']['promise_items'][0]['icon']);
     }
 
+    public function test_admin_can_edit_homepage_and_its_featured_solutions(): void
+    {
+        $this->get(route('home'))
+            ->assertDontSee(route('admin.pages.edit', 'home'))
+            ->assertDontSee(route('admin.solutions.index'));
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+        SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions',
+            'is_published' => true,
+            'content' => [
+                'solutions' => [
+                    'performance-confidence' => array_replace(
+                        config('solutions.performance-confidence'),
+                        ['show_on_homepage' => true],
+                    ),
+                ],
+            ],
+        ]);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee(route('admin.pages.edit', 'home'))
+            ->assertSee(route('admin.solutions.index'))
+            ->assertSee(route('admin.solutions.edit', 'performance-confidence'));
+        $this->get(route('admin.content'))->assertSee(route('admin.pages.edit', 'home'));
+        $this->get(route('admin.pages.edit', 'home'))->assertOk()
+            ->assertSee('Homepage featured solutions')
+            ->assertSee(route('admin.solutions.index'))
+            ->assertSee('copy[child_categories][academic_title]', false);
+
+        $this->put(route('admin.pages.update', 'home'), [
+            'title' => 'Updated Home',
+            'meta_description' => 'Updated homepage description',
+            'heading' => 'A clearer homepage heading',
+            'intro' => 'Updated homepage introduction.',
+            'is_published' => '1',
+            'copy' => ['child_categories' => ['academic_title' => 'Updated academic support']],
+        ])->assertSessionHasNoErrors()->assertRedirect(route('admin.content'));
+
+        $this->get(route('home'))->assertSee('Updated homepage introduction.')
+            ->assertSee('Updated academic support')
+            ->assertSee(route('admin.solutions.edit', 'performance-confidence'));
+    }
+
     public function test_every_public_page_has_an_individual_editor_and_saves_without_seeding(): void
     {
         $admin = User::factory()->create();

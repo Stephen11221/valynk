@@ -4,7 +4,7 @@
         <div><h2>Platform</h2><a href="{{ route('development.landing') }}#solutions">Explore Child Development</a></div>
         <div><h2>For Families</h2><a href="{{ route('development.landing') }}">Find Support</a><a href="{{ route('development.home') }}">Child Development Journey</a>@if(auth()->user()?->account_type === 'Family')<a href="{{ route('account.family.documents') }}">Family Resources</a>@endif</div>
         <div><h2>For Providers</h2><a href="{{ route('providers') }}">Provider Overview</a><a href="{{ route('register') }}">Apply as a Provider</a>@if ($showProviderSupport ?? false)<a href="{{ route('account.provider.section', 'messages') }}">Provider Support</a>@else<a href="{{ route('contact') }}">Provider Resources</a>@endif</div>
-        <div><h2>For Institutions</h2><a href="{{ route('institutions') }}">Institution Overview</a><a href="{{ route('contact') }}">Partnerships Enquiry</a><a href="{{ route('contact') }}">Resources</a></div>
+        <div><h2>For Schools</h2><a href="{{ route('schools') }}">School Overview</a><a href="{{ route('schools') }}#programmes">School Programmes</a><a href="{{ route('contact') }}">Partnerships Enquiry</a></div>
         <div><h2>Company</h2><a href="{{ route('about') }}">About VALYNK</a><a href="{{ route('contact') }}">Contact us</a></div>
         <div><h2>Legal &amp; Trust</h2><a href="{{ route('contact') }}">Privacy &amp; Security</a><a href="{{ route('contact') }}">Terms &amp; Accessibility</a></div>
     </div>

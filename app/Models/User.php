@@ -25,6 +25,11 @@ class User extends Authenticatable
         return $this->hasOne(ProviderProfile::class);
     }
 
+    public function schoolProfile(): HasOne
+    {
+        return $this->hasOne(SchoolProfile::class);
+    }
+
     public function institutionDocuments(): HasMany
     {
         return $this->hasMany(InstitutionDocument::class);

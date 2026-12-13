@@ -36,7 +36,10 @@
                     </p>
                     <div class="home-intro-links">
                         <a href="#child-development" class="home-intro-primary">{{ $copy['child_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                        <a href="#parent-adult-support" class="home-intro-secondary">{{ $copy['adult_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+              z          <a href="#parent-adult-support" class="home-intro-secondary">{{ $copy['adult_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                        @can('manage-admin')
+                            <a href="{{ route('admin.pages.edit', 'home') }}" class="home-intro-secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit homepage</a>
+                        @endcan
                     </div>
                 </div>
                 <img class="home-intro-image" src="{{ asset($copy['hero']['image_path']) }}" alt="{{ $copy['hero']['image_description'] }}" fetchpriority="high" decoding="async">
@@ -76,7 +79,10 @@
                     <header>
                         <h2 id="featured-solutions-title">{{ $copy['solutions']['featured'] }}</h2>
                         @can('manage-admin')
-                            <a class="button" href="{{ route('admin.solutions.create', ['show_on_homepage' => 1]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create a solution</a>
+                            <div class="home-featured-admin">
+                                <a href="{{ route('admin.solutions.index') }}">Manage solutions</a>
+                                <a class="button" href="{{ route('admin.solutions.create', ['show_on_homepage' => 1]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create a solution</a>
+                            </div>
                         @endcan
                     </header>
                     @if ($solutions)
@@ -90,6 +96,9 @@
                                         <h3>{{ $details['title'] }}</h3>
                                         <p>{{ $details['description'] }}</p>
                                         <a href="{{ route('development.landing') }}#solution-card-{{ $key }}" aria-label="{{ $copy['solutions']['explore'] }} {{ $details['title'] }}">{{ $copy['solutions']['explore'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                        @can('manage-admin')
+                                            <a href="{{ route('admin.solutions.edit', $key) }}">Edit solution</a>
+                                        @endcan
                                     </div>
                                 </article>
                             @endforeach

@@ -297,6 +297,18 @@
     border-radius: 999px;
 }
 
+.home-featured-admin {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.home-featured-admin > a:not(.button) {
+    color: var(--marketing-navy);
+    font-weight: 800;
+}
+
 .home-featured-grid {
     display: flex;
     flex-wrap: wrap;

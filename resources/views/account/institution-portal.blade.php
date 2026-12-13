@@ -21,7 +21,7 @@
 <div class="institution-workspace">
     <header class="institution-page-heading">
         <div><h1>{{ $title }}</h1><p>{{ $pageDescriptions[$section] ?? $pageDescriptions['overview'] }}</p></div>
-        @if($section === 'overview')<a class="institution-primary-button" href="{{ route('institutions') }}">Explore institution services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@endif
+        @if($section === 'overview')<a class="institution-primary-button" href="{{ route('schools') }}">Explore school programmes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@endif
     </header>
 
     @include('account.partials.status')

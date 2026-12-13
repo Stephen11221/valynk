@@ -63,7 +63,8 @@ class ExampleTest extends TestCase
         $response->assertSee('Individual');
         $response->assertSee('Family');
         $response->assertSee('Provider');
-        $response->assertSee('Institution');
+        $response->assertSee('data-account-type="School"', false);
+        $response->assertDontSee('data-account-type="Institution"', false);
         $response->assertSee('Partner / Other');
         $response->assertSee('Create Account');
     }
