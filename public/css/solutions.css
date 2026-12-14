@@ -23,7 +23,7 @@
 .tone-gold { --tone: #d28200; --tint: #fff8e9; }
 .tone-pink { --tone: #cc0061; --tint: #fff0f7; }
 .tone-purple { --tone: #6820b5; --tint: #f5efff; }
-.tone-teal { --tone: #00978f; --tint: #eafafa; }
+.tone-teal { --tone: #00736d; --tint: #eafafa; }
 .tone-orange { --tone: #c45b00; --tint: #ffeadc; }
 .solutions-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 3%; gap: 28px; }
 .trust-item { display: flex; position: relative; align-items: center; gap: 14px; padding-inline: 20px; }
@@ -388,11 +388,11 @@ html.solution-modal-open, .solution-modal-open body { overflow: hidden; }
     background: var(--tone);
     font-size: 14px;
 }
-#solution-card-academic-learning { --tone: #d89500; --tint: #fff9eb; }
-#solution-card-career-discovery { --tone: #00978f; --tint: #edfbf9; }
+#solution-card-academic-learning { --tone: #946000; --tint: #fff9eb; }
+#solution-card-career-discovery { --tone: #00736d; --tint: #edfbf9; }
 #solution-card-talent-ability { --tone: #8126d1; --tint: #f7f0ff; }
-#solution-card-leadership-life { --tone: #009b45; --tint: #effaf2; }
-#solution-card-digital-skills { --tone: #087bd2; --tint: #eff8ff; }
+#solution-card-leadership-life { --tone: #007636; --tint: #effaf2; }
+#solution-card-digital-skills { --tone: #076cbd; --tint: #eff8ff; }
 #solution-card-specialised-support { --tone: #d91b72; --tint: #fff1f7; }
 .solutions-promise {
     display: grid;

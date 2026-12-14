@@ -126,13 +126,13 @@ body > .valynk-workspace-menu {
         box-shadow: 0 12px 32px #00182950;
     }
     .valynk-nav-toggle[aria-expanded="true"] + .valynk-nav-links { display: grid; }
-    .valynk-nav-links > a { justify-content: flex-start; min-height: 35px; text-align: left; }
+    .valynk-nav-links > a { justify-content: flex-start; min-height: 44px; text-align: left; }
 }
 @media (max-width: 780px) {
     :root { --valynk-nav-height: 60px; }
     .valynk-nav-inner { width: calc(100% - 20px); gap: .42rem; }
     .valynk-nav-actions { gap: .42rem; }
-    .valynk-nav :is(.valynk-nav-icon-button, .valynk-nav-button, .valynk-nav-toggle) { min-height: 36px; padding-inline: .48rem; }
+    .valynk-nav :is(.valynk-nav-icon-button, .valynk-nav-button, .valynk-nav-toggle) { min-height: 44px; min-width: 44px; padding-inline: .48rem; }
     .valynk-nav-brand { flex-basis: 92px; }
     body > .valynk-workspace-menu.provider-menu-toggle { display: inline-flex; }
 }

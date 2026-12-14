@@ -401,7 +401,9 @@
     .child-overview .solutions-hero { display: grid; padding-top: 0; }
     .child-overview .solutions-hero-photo { position: static; width: 100%; height: clamp(145px, 36vw, 250px); order: 1; }
     .child-overview .solutions-hero::after { display: none; }
-    .child-overview .solutions-copy { width: auto; }
+    .child-overview .solutions-copy { width: auto; --orange: #a54c00; }
+    .child-overview .solutions-badge { text-wrap: balance; }
+    .child-overview .home-support-photo { min-height: 0; width: 100%; }
     .child-overview .solutions-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .child-overview .trust-item + .trust-item::before { display: none; }
 
@@ -477,6 +479,7 @@
     .child-support-comparison-head, .child-overview .child-support-pairs > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
     .child-support-comparison-head .child-support-response { grid-column: 2; }
     .child-support-arrow { display: none; }
+    .child-support-pairs span { overflow-wrap: anywhere; }
     .child-overview .home-support-callout p { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .child-overview .home-support-callout span { border: 0; padding: 0; }
     .child-overview .home-support-footer { width: 100%; }

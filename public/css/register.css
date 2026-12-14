@@ -93,12 +93,12 @@
 }
 .register-form-subtitle {
     margin: 2px 0 17px;
-    color: #738099;
+    color: #566580;
     font-size: 12px;
     text-align: center;
 }
 .register-form-subtitle a {
-    color: var(--orange);
+    color: #a54c00;
     font-weight: 700;
 }
 .register-step {
@@ -259,7 +259,7 @@
 }
 .register-field input:focus,
 .register-field select:focus {
-    border-color: var(--orange);
+    border-color: #a54c00;
     box-shadow: 0 0 0 3px rgba(244, 123, 0, 0.12);
 }
 .register-field-icon {
@@ -319,10 +319,10 @@
     font-size: 9px;
 }
 .register-terms input {
-    accent-color: var(--orange);
+    accent-color: #a54c00;
 }
 .register-terms a {
-    color: var(--orange);
+    color: #a54c00;
 }
 .register-submit {
     display: block;
@@ -332,14 +332,14 @@
     border: 0;
     border-radius: 4px;
     background: var(--orange);
-    color: #fff;
+    color: var(--ink);
     cursor: pointer;
     font:
         700 10px "DM Sans",
         sans-serif;
 }
 .register-submit:hover {
-    background: #d96800;
+    background: #ff9b19;
 }
 .register-note {
     margin: 10px 0 0;
@@ -375,85 +375,64 @@
         padding: 0;
     }
     .register-promo {
-        min-height: 330px;
+        min-height: auto;
         padding: 24px 16px;
     }
     .register-promo h1 {
         font-size: 27px !important;
     }
+    .register-promo .login-trust {
+        margin-top: 16px;
+    }
     .register-promo-copy {
         max-width: 240px;
         font-size: 11px;
     }
-    .register-orbit {
-        transform: scale(0.58);
-        transform-origin: top center;
-        margin-top: 0;
-        margin-bottom: -88px;
-    }
-    .register-types,
-    .register-fields {
-        grid-template-columns: 1fr 1fr;
-    }
     .register-form-panel {
+        grid-row: 1;
         padding: 24px 14px;
+        --valynk-type-body: 1rem;
     }
-    .register-form-wrap h2 {
-        font-size: 21px !important;
-    }
-    .register-form-subtitle {
-        margin-bottom: 12px;
-        font-size: 10px;
+    .register-types {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .register-type {
-        min-height: 105px;
-        padding: 8px 6px 6px;
+        min-width: 0;
+        padding: 12px 6px;
+        overflow-wrap: anywhere;
     }
-    .register-type i {
-        margin-bottom: 3px;
-        font-size: 21px;
+    .register-type strong,
+    .register-step strong,
+    .register-field label,
+    .register-terms {
+        font-size: .875rem;
     }
-    .register-type strong {
-        font-size: 9px;
+    .register-type span,
+    .register-step > div > span {
+        font-size: .8125rem;
     }
-    .register-type span {
-        margin-top: 3px;
-        font-size: 8px;
+    .register-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .register-field input,
+    .register-field select,
+    .register-submit {
+        min-width: 0;
+        min-height: 44px;
+    }
+    .register-field-icon > i {
+        top: auto;
+        bottom: 22px;
+        transform: translateY(50%);
+    }
+    .register-field-icon .register-eye {
+        width: 36px;
+        height: 38px;
+    }
+    .register-submit {
+        width: 100%;
     }
     .register-page footer {
         display: none;
-    }
-}
-@media (max-width: 390px) {
-    .register-types,
-    .register-fields {
-        grid-template-columns: 1fr;
-    }
-    .register-type {
-        min-height: 78px;
-        flex-direction: row;
-        gap: 6px;
-        justify-content: flex-start;
-        padding: 7px 9px;
-        text-align: left;
-    }
-    .register-type i {
-        width: 25px;
-        margin: 0;
-        flex: 0 0 auto;
-        text-align: center;
-    }
-    .register-type strong {
-        min-width: 100px;
-    }
-    .register-type > span:not(.register-type-check) {
-        flex: 1;
-        margin: 0;
-    }
-    .register-type-check {
-        width: 16px;
-        height: 16px;
-        margin: 0;
-        flex: 0 0 auto;
     }
 }

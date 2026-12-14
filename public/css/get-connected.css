@@ -37,8 +37,8 @@ h1, h2, h3, p { margin: 0; }
 .connection-stepper li:last-child::before { right: 50%; }
 .connection-stepper li > span { position: relative; display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 6px; border-radius: 50%; background: #d9dfe8; color: #071e43; font-size: 19px; font-weight: 800; }
 .connection-stepper p { padding-inline: 3px; }
-.connection-stepper [aria-current] { color: #ff5900; font-weight: 700; }
-.connection-stepper [aria-current] > span { background: linear-gradient(130deg, #ff8200, #ff4b00); color: #fff; }
+.connection-stepper [aria-current] { color: #b63c00; font-weight: 700; }
+.connection-stepper [aria-current] > span { background: linear-gradient(130deg, #ff8200, #b63c00); color: #fff; }
 .connection-columns { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 22px; align-items: start; }
 .connection-form { min-width: 0; }
 .connection-form fieldset { margin: 0; padding: 0; border: 0; }
@@ -46,7 +46,7 @@ h1, h2, h3, p { margin: 0; }
 .connection-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
 .connection-field { min-width: 0; }
 .connection-field > label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 700; line-height: 1.15; }
-.connection-field label > span { color: #ed163c; }
+.connection-field label > span { color: #c61335; }
 .connection-field small { font-size: 12px; }
 .connection-field > small { display: block; color: #5e6d89; margin-top: 3px; font-size: 10px; }
 .connection-input { position: relative; display: flex; align-items: center; width: 100%; }
@@ -85,7 +85,7 @@ h1, h2, h3, p { margin: 0; }
 .connection-next li { position: relative; display: flex; align-items: flex-start; gap: 15px; padding-bottom: 52px; }
 .connection-next h3 { font-size: 13px; line-height: 1.3; margin-bottom: 5px; }
 .connection-next li p { font-size: 13px; line-height: 1.5; }
-.connection-step-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #ff9600, #ff5900); color: #fff; font-size: 30px; }
+.connection-step-icon { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #ff9600, #b63c00); color: #fff; font-size: 30px; }
 .connection-next-arrow { position: absolute; left: 24px; bottom: 14px; color: #062443; font-size: 24px; }
 .connection-next li:last-child { padding-bottom: 30px; }
 .connection-security { display: flex; align-items: center; gap: 18px; padding: 20px 0; border-top: 1px solid #d2dbe5; }
@@ -132,21 +132,21 @@ h1, h2, h3, p { margin: 0; }
 .connection-onboarding .connection-stepper { width: 100%; min-width: 0; max-width: none; margin: 0; }
 .connection-onboarding .connection-stepper li { font-size: 12px; }
 .connection-onboarding .connection-stepper li::before { height: 2px; top: 14px; background: #c3cbe5; }
-.connection-onboarding .connection-stepper li > span { width: 30px; height: 30px; font-size: 16px; background: #8798c9; color: #fff; margin-bottom: 5px; }
-.connection-onboarding .connection-stepper [aria-current] > span { background: #ff4900; }
+.connection-onboarding .connection-stepper li > span { width: 30px; height: 30px; font-size: 16px; background: #53699d; color: #fff; margin-bottom: 5px; }
+.connection-onboarding .connection-stepper [aria-current] > span { background: #b63c00; }
 .connection-onboarding .connection-heading h1 { font-size: clamp(32px, 3.1vw, 48px); color: #080b86; letter-spacing: -1.4px; }
 .connection-onboarding .connection-heading > div > p { font-size: 17px; line-height: 1.25; margin-top: 3px; }
 .connection-selected { display: flex; align-items: center; gap: 18px; padding: 10px 20px; margin-bottom: 8px; border-radius: 10px; background: #fff3e9; }
-.connection-selected > span { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border-radius: 9px; background: #ff4b00; color: #fff; font-size: 30px; }
+.connection-selected > span { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border-radius: 9px; background: #b63c00; color: #fff; font-size: 30px; }
 .connection-selected > div { min-width: 0; }
-.connection-selected p { color: #ff4200; font-size: 13px; font-weight: 700; }
+.connection-selected p { color: #a63900; font-size: 13px; font-weight: 700; }
 .connection-selected h2 { font-size: 18px; line-height: 1.25; letter-spacing: -.5px; }
-.connection-selected a { margin-left: auto; color: #e94100; font-size: 14px; }
+.connection-selected a { margin-left: auto; color: #a63900; font-size: 14px; }
 .connection-onboarding .connection-columns { display: block; }
 .connection-questions { display: grid; gap: 6px; }
 .connection-onboarding .connection-question { position: relative; min-width: 0; padding: 10px 12px 12px 60px; border-radius: 10px; background: #f2f8fd; }
 .connection-onboarding .connection-question legend { float: left; font-size: 16px; line-height: 1.25; margin-bottom: 0; letter-spacing: -.4px; }
-.connection-question legend > span { position: absolute; top: 7px; left: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ff4b00; color: #fff; font-size: 20px; }
+.connection-question legend > span { position: absolute; top: 7px; left: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #b63c00; color: #fff; font-size: 20px; }
 .connection-question > p { clear: both; font-size: 12px; line-height: 1.3; margin-bottom: 6px; }
 .connection-reason-options { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 10px; }
 .connection-reason-options label { display: flex; align-items: center; gap: 13px; min-width: 0; padding: 8px 12px; border-radius: 8px; background: #edf5ff; font-size: 13px; line-height: 1.25; cursor: pointer; }
@@ -172,13 +172,13 @@ h1, h2, h3, p { margin: 0; }
 .connection-relationship input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .connection-relationship span { color: #080b86; display: flex; align-items: center; justify-content: center; gap: 17px; height: 36px; border: 1px solid #c5ccec; border-radius: 5px; background: white; font-size: 13px; }
 .connection-relationship i { font-size: 19px; }
-.connection-relationship input:checked + span { border-color: #ff4b00; background: #ff4b00; color: #fff; }
+.connection-relationship input:checked + span { border-color: #b63c00; background: #b63c00; color: #fff; }
 .connection-relationship input:focus-visible + span { outline: 3px solid #007aca; outline-offset: 2px; }
 .connection-child-details { margin-top: 10px; border: 1px solid #d7ddf0; border-radius: 7px; padding: 9px 12px; font-size: 13px; }
 .connection-child-details summary { font-weight: 700; cursor: pointer; }
 .connection-onboarding .connection-child { border: 0 !important; margin-top: 10px !important; padding-top: 0 !important; }
 .connection-onboarding .connection-child legend { font-size: 17px; }
-.connection-onboarding .connection-submit { min-height: 40px; padding: 9px; background: #ff4b00; font-size: 15px; }
+.connection-onboarding .connection-submit { min-height: 40px; padding: 9px; background: #b63c00; font-size: 15px; }
 .connection-onboarding .connection-submit:hover { background: #df4000; }
 .connection-onboarding .connection-consent { margin: 10px 0; font-size: 12px; }
 .connection-onboarding .connection-privacy { font-size: 12px; margin-bottom: 8px; }
@@ -213,7 +213,7 @@ h1, h2, h3, p { margin: 0; }
     .connection-onboarding .connection-brand img { width: 195px; height: 48px; }
     .connection-solution-label p { font-size: 12px; }
     .connection-onboarding .connection-content { padding: 20px 16px; }
-    .connection-onboarding .connection-stepper li { font-size: 10px; }
+    .connection-onboarding .connection-stepper { --valynk-type-supporting: .75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-wrap: anywhere; }
     .connection-onboarding .connection-heading > div > p { font-size: 16px; }
     .connection-selected { padding: 12px; gap: 10px; }
     .connection-selected h2 { font-size: 14px; }

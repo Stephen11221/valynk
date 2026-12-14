@@ -229,7 +229,7 @@
 
 .login-form-subtitle {
     margin: 4px 0 19px;
-    color: #738099;
+    color: #566580;
     font-size: 13px;
     text-align: center;
 }
@@ -252,8 +252,8 @@
 }
 
 .login-tab.active {
-    border-color: var(--orange);
-    color: var(--orange);
+    border-color: #a54c00;
+    color: #a54c00;
 }
 
 .login-form label {
@@ -281,7 +281,7 @@
 }
 
 .login-field input:focus {
-    border-color: var(--orange);
+    border-color: #a54c00;
     box-shadow: 0 0 0 3px rgba(244, 123, 0, 0.12);
 }
 
@@ -323,11 +323,11 @@
 }
 
 .login-form-options input {
-    accent-color: var(--orange);
+    accent-color: #a54c00;
 }
 
 .login-forgot {
-    color: var(--orange);
+    color: #a54c00;
 }
 
 .login-submit {
@@ -336,13 +336,13 @@
     border: 0;
     border-radius: 5px;
     background: var(--orange);
-    color: #fff;
+    color: var(--ink);
     cursor: pointer;
     font: 700 12px 'DM Sans', sans-serif;
 }
 
 .login-submit:hover {
-    background: #d96800;
+    background: #ff9b19;
 }
 
 .login-divider {
@@ -394,7 +394,7 @@
 }
 
 .login-signup a {
-    color: var(--orange);
+    color: #a54c00;
     font-weight: 700;
 }
 
@@ -477,7 +477,7 @@
     }
 
     .login-promo {
-        min-height: 410px;
+        min-height: auto;
         padding: 30px 22px;
     }
 
@@ -486,17 +486,36 @@
     }
 
     .login-orbit {
-        transform: scale(0.78);
-        transform-origin: top center;
-        margin-bottom: -38px;
+        display: none;
     }
 
     .login-trust {
-        margin-top: -2px;
+        margin-top: 16px;
+    }
+
+    .login-security span,
+    .login-security strong {
+        font-size: .8125rem;
+    }
+
+    .login-form label,
+    .login-form-options,
+    .login-socials a {
+        font-size: .875rem;
+    }
+
+    .login-form-options {
+        flex-wrap: wrap;
+    }
+
+    .login-field input,
+    .login-submit {
+        min-height: 44px;
     }
 
     .login-form-panel {
-        padding: 34px 20px;
+        grid-row: 1;
+        padding: 24px 18px;
     }
 
     .login-socials {

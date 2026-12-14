@@ -36,7 +36,7 @@
                     </p>
                     <div class="home-intro-links">
                         <a href="#child-development" class="home-intro-primary">{{ $copy['child_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-              z          <a href="#parent-adult-support" class="home-intro-secondary">{{ $copy['adult_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                        <a href="#parent-adult-support" class="home-intro-secondary">{{ $copy['adult_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
                         @can('manage-admin')
                             <a href="{{ route('admin.pages.edit', 'home') }}" class="home-intro-secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit homepage</a>
                         @endcan
