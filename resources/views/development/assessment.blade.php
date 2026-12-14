@@ -112,5 +112,6 @@
     @include('development.account-ready')
 @endif
 @include('partials.authenticated-chat')
+@include('partials.footer')
 </body>
 </html>

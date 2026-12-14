@@ -110,7 +110,3 @@
 <dialog id="security-dialog" class="family-dialog" aria-labelledby="security-title"><div class="family-dialog-heading"><h2 id="security-title">Private family storage</h2><button type="button" data-close-dialog aria-label="Close storage information">×</button></div><p>Files are stored outside the public website directory. Each download checks that you are signed in to the family account that uploaded it.</p><p>Sharing with providers or other accounts is not enabled. You can download or delete your files from the document list.</p></dialog>
 <script src="{{ asset('js/family-documents.js') }}" defer></script>
 @endsection
-
-@section('footer')
-    @include('account.partials.footer')
-@endsection

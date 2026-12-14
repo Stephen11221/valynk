@@ -50,13 +50,7 @@
         @if($usesProviderDashboard) @include('account.partials.provider-sidebar') @endif
         @yield('content')
     </main>
-    @hasSection('footer')
-        @yield('footer')
-    @elseif($usesFamilyDashboard)
-        @include('account.partials.footer')
-    @elseif ($usesBrandedAccountLayout)
-        @include('account.partials.footer', ['showProviderSupport' => $usesProviderDashboard])
-    @endif
+    @include('partials.footer')
 @unless ($__env->hasSection('hide-floating-chat'))
     @include('partials.authenticated-chat')
 @endunless

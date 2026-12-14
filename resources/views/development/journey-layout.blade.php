@@ -50,5 +50,6 @@
 @if($screenPreview ?? false)<aside class="parent-preview-notice" aria-label="Preview status"><span>Sample journey · No payment or booking is made.</span><a href="{{ route('development.screens') }}">All pages <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></aside>@endif
 @yield('scripts')
 @include('partials.authenticated-chat')
+@include('partials.footer')
 </body>
 </html>

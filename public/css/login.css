@@ -430,23 +430,6 @@
     line-height: 1.35;
 }
 
-.login-page footer {
-    margin-top: 0;
-}
-
-.login-page footer .footer-grid {
-    grid-template-columns: 1.4fr repeat(6, 1fr);
-}
-
-.login-page footer .footer-column:nth-child(2) {
-    display: none;
-}
-
-.login-page footer .footer-copy,
-.login-page footer .copyright {
-    font-size: 10px;
-}
-
 @media (max-width: 900px) {
     .login-page .login-shell {
         width: min(680px, calc(100% - 30px));
@@ -463,10 +446,6 @@
 
     .login-form-panel {
         padding: 42px 30px;
-    }
-
-    .login-page footer .footer-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -520,9 +499,5 @@
 
     .login-socials {
         grid-template-columns: 1fr;
-    }
-
-    .login-page footer {
-        display: none;
     }
 }

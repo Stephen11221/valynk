@@ -19,9 +19,7 @@
 <body @class(['mc-site', 'marketing-page' => isset($sharedCopy), 'mc-dashboard-body' => $dashboardLayout ?? false])>
     @include('partials.navbar')
     @yield('content')
-    @if (isset($sharedCopy))
-        @include('partials.footer')
-    @endif
+    @include('partials.footer')
     <script src="{{ asset('js/masterclasses.js') }}" defer></script>
 </body>
 </html>

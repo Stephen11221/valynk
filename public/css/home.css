@@ -692,20 +692,6 @@
     .home-impact-list { flex: 1 1 60%; gap: 4px; }
     .home-impact-list > div { padding: 2px 5px; gap: 0; border-radius: 4px; }
 
-    .home-page .public-footer {
-        --valynk-type-card: .8125rem;
-        --valynk-type-supporting: .75rem;
-
-        margin-top: 0;
-        padding-block: 5px;
-    }
-
-    .home-page .public-footer .shell { width: var(--home-frame); max-width: none; padding: 0; }
-    .home-page .public-footer .footer-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-    .home-page .public-footer h3, .home-page .public-footer .footer-copy { margin: 0 0 2px; }
-    .home-page .public-footer .footer-column > a { margin: 0; padding: 0; font-size: .75rem; line-height: 1.25; }
-    .home-page .public-footer .footer-logo { height: 24px; }
-    .home-page .public-footer .copyright { margin-top: 3px; padding-top: 3px; }
     .home-page .home-featured-card img { height: clamp(110px, 12vw, 180px); }
     .home-page .home-featured-copy { padding: 12px; gap: 6px; }
 }

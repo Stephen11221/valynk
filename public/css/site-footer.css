@@ -1,0 +1,104 @@
+#site-footer {
+    container-type: inline-size;
+    display: block;
+    align-self: stretch;
+    margin: auto 0 0;
+    padding: 0;
+    border: 0;
+    background: #05182c;
+    color: #dbe6f1;
+    font: 400 14px/1.5 "DM Sans", system-ui, sans-serif;
+    text-align: left;
+    overflow-wrap: anywhere;
+    --valynk-type-card: 15px;
+    --valynk-type-supporting: 14px;
+}
+
+#site-footer, #site-footer * { box-sizing: border-box; }
+
+.valynk-footer-inner {
+    max-width: 1540px;
+    margin-inline: auto;
+    padding: 30px clamp(16px, 3cqi, 42px) 20px;
+}
+
+.valynk-footer-grid {
+    display: grid;
+    grid-template-columns: 1.45fr repeat(5, minmax(0, 1fr)) 1.15fr;
+    gap: 24px 18px;
+}
+
+.valynk-footer-grid > * { min-width: 0; }
+
+#site-footer h3 {
+    margin: 0 0 8px;
+    color: #ffab40;
+    font: 700 15px/1.3 "DM Sans", system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+#site-footer p {
+    max-width: 44ch;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+}
+
+#site-footer a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding-block: 4px;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+}
+
+#site-footer .valynk-footer-brand { margin-bottom: 10px; padding: 0; }
+#site-footer img { display: block; width: 152px; max-width: 100%; height: auto; }
+#site-footer .valynk-footer-updates { margin-top: 6px; color: #ffb454; font-weight: 700; }
+#site-footer a:is(:hover, :focus-visible) { color: #ffc16c; text-decoration: underline; }
+
+.valynk-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #35495f;
+    font-size: 13px;
+}
+
+@container (max-width: 1140px) {
+    .valynk-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .valynk-footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@container (max-width: 660px) {
+    .valynk-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+    #site-footer .valynk-footer-column a { padding-block: 8px; }
+    #site-footer h3 { margin-bottom: 4px; }
+}
+
+@container (max-width: 350px) {
+    .valynk-footer-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 761px) {
+    .family-dashboard > #site-footer { margin-left: 220px; }
+    .institution-dashboard > #site-footer { margin-left: var(--inst-sidebar-width); }
+}
+
+@media (min-width: 781px) {
+    .provider-dashboard > #site-footer { margin-left: var(--pro-sidebar-width); }
+}
+
+@media (min-width: 1251px) {
+    .family-dashboard > #site-footer { margin-left: 265px; }
+}
+
+@media print {
+    #site-footer { display: none; }
+}

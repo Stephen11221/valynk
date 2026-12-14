@@ -51,9 +51,10 @@
             </div></section>
         </div>
         <div class="success-bottom-grid"><section class="success-next"><header class="success-card-title"><i class="fa-solid fa-compass" aria-hidden="true"></i><h2>What Happens Next?</h2></header><ol>@foreach([['people-group', 'Explore Providers', 'Review verified providers and the support they offer.'], ['list-check', 'You Choose', 'Compare services and choose support relevant to your child.'], ['handshake', 'Start the Journey', 'Send a connection request and discuss availability with your provider.']] as [$icon, $title, $description])<li><i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i><h3>{{ $title }}</h3><p>{{ $description }}</p></li>@endforeach</ol></section><aside class="success-help"><header class="success-card-title"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i><div><h2>Need Help?</h2><p>Our team is here to support you.</p></div></header><p>For questions about reports, plans or connecting with providers, visit our support page.</p><a href="{{ route('contact') }}">Contact our team →</a></aside></div>
-        <footer class="success-actions"><a class="success-dashboard" href="{{ route('development.home') }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Back to Dashboard</a><a class="success-primary" href="{{ route('development.providers') }}">Find and Connect with Providers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><p>More Possibilities.<br>Brighter Futures.</p></footer>
+        <div class="success-actions"><a class="success-dashboard" href="{{ route('development.home') }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Back to Dashboard</a><a class="success-primary" href="{{ route('development.providers') }}">Find and Connect with Providers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><p>More Possibilities.<br>Brighter Futures.</p></div>
     </section>
 </main>
 @include('partials.authenticated-chat')
+@include('partials.footer')
 </body>
 </html>

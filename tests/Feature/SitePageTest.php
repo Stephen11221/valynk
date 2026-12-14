@@ -138,7 +138,7 @@ class SitePageTest extends TestCase
         $this->get(route('solutions'))->assertRedirect(route('development.landing'));
     }
 
-    public function test_public_pages_and_portals_use_one_navbar_with_the_same_links_and_configured_logo(): void
+    public function test_public_pages_and_portals_share_one_navbar_and_footer_with_the_configured_logo(): void
     {
         $logo = 'images/valynk-custom-logo.webp';
         SitePage::query()->create([
@@ -148,7 +148,7 @@ class SitePageTest extends TestCase
             'content' => ['copy' => ['navigation' => [
                 'marketing_logo_path' => $logo,
                 'parent_adult_support' => 'Parent Learning',
-            ]]],
+            ], 'footer' => ['description' => 'Custom footer description.']]],
         ]);
 
         $home = HTMLDocument::createFromString($this->get(route('home'))->assertOk()->getContent(), LIBXML_NOERROR);
@@ -156,13 +156,13 @@ class SitePageTest extends TestCase
         $this->assertContains([route('parent-support'), 'Parent Learning'], $links);
 
         $pages = [
-            route('home'), route('development.landing'), route('login'), route('register'), route('get-connected'),
+            route('home'), route('schools'), route('organisations'), route('development.landing'), route('login'), route('register'), route('get-connected'),
             route('development.sample'), route('development.screens'), route('development.preview', 'success'),
             route('development.screens.show', 'dashboard'), route('masterclasses.index'),
             route('masterclasses.details', ['digital-parenting', 'single']),
         ];
         foreach ($pages as $url) {
-            $this->assertSharedNavbar($url, $links, $logo);
+            $this->assertSharedNavbarAndFooter($url, $links, $logo);
         }
         $this->get(route('home'))->assertDontSee('href="'.route('solutions').'"', false);
 
@@ -174,12 +174,12 @@ class SitePageTest extends TestCase
         ] as $accountType => $routes) {
             $this->actingAs(User::factory()->create(['account_type' => $accountType]));
             foreach ($routes as $routeName) {
-                $this->assertSharedNavbar(route($routeName), $links, $logo, route('dashboard'));
+                $this->assertSharedNavbarAndFooter(route($routeName), $links, $logo, route('dashboard'));
             }
         }
 
         $this->actingAs(User::factory()->create(['is_admin' => true]));
-        $this->assertSharedNavbar(route('admin.content'), $links, $logo, route('admin.dashboard'));
+        $this->assertSharedNavbarAndFooter(route('admin.content'), $links, $logo, route('admin.dashboard'));
     }
 
     public function test_removed_public_pages_return_not_found(): void
@@ -260,10 +260,13 @@ class SitePageTest extends TestCase
     }
 
     /** @param list<array{string, string}> $links */
-    private function assertSharedNavbar(string $url, array $links, string $logo, ?string $dashboard = null): void
+    private function assertSharedNavbarAndFooter(string $url, array $links, string $logo, ?string $dashboard = null): void
     {
         $response = $this->get($url)->assertOk();
         $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+        $this->assertSame(1, $document->querySelectorAll('footer')->length, $url);
+        $this->assertSame(asset($logo), $document->querySelector('footer img')?->getAttribute('src'), $url);
+        $this->assertStringContainsString('Custom footer description.', $document->querySelector('footer')->textContent, $url);
         $this->assertSame(1, $document->querySelectorAll('nav[aria-label="Main navigation"]')->length, $url);
         $this->assertSame(1, $document->querySelectorAll('#primary-links')->length, $url);
         $this->assertSame($links, $this->navbarLinks($document), $url);

@@ -125,9 +125,8 @@
                 </dl>
             </section>
         </main>
-
-        @include('partials.footer')
     </div>
+    @include('partials.footer')
     @include('partials.authenticated-chat')
 </body>
 </html>

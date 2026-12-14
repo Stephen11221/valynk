@@ -267,6 +267,7 @@
             <main class="flex-1 p-4 sm:p-6 space-y-4 sm:space-y-6">
                 @yield('content')
             </main>
+            @include('partials.footer')
         </div>
     </div>
 

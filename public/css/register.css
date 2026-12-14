@@ -349,9 +349,6 @@
 .register-note i {
     margin-right: 5px;
 }
-.register-page footer {
-    margin-top: 0;
-}
 @media (max-width: 1000px) {
     .register-shell {
         width: min(760px, calc(100% - 30px));
@@ -431,8 +428,5 @@
     }
     .register-submit {
         width: 100%;
-    }
-    .register-page footer {
-        display: none;
     }
 }

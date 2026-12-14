@@ -32,30 +32,37 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-school-workspace', fn (User $user): bool => $user->can('manage-admin') || $user->can('manage-institution'));
         Gate::define('manage-organisation', fn (User $user): bool => $user->account_type === 'Organisation' && ! $user->is_admin);
         Gate::define('manage-provider', fn (User $user): bool => $user->account_type === 'Provider' && ! $user->is_admin);
-        View::composer(['partials.navbar', 'components.valynk-logo'], function (BladeView $view): void {
-            $isNavbar = $view->name() === 'partials.navbar';
+        View::composer(['partials.navbar', 'partials.footer', 'components.valynk-logo'], function (BladeView $view): void {
+            $isLogo = $view->name() === 'components.valynk-logo';
             $data = $view->getData();
 
-            if (! $isNavbar && filled($data['path'] ?? null)) {
+            if ($isLogo && filled($data['path'] ?? null)) {
                 return;
             }
 
             $attributes = request()->attributes;
-            if (! $attributes->has('valynkNavigation')) {
-                $navigation = $data['sharedCopy']['navigation'] ?? null;
-                if ($navigation === null) {
+            if (! $attributes->has('valynkSharedCopy')) {
+                $copy = $data['sharedCopy'] ?? null;
+                if ($copy === null) {
                     $home = SitePage::query()->firstWhere('slug', 'home') ?? new SitePage(['slug' => 'home']);
-                    $navigation = $home->publicCopy()['navigation'];
+                    $copy = $home->publicCopy();
                 }
 
-                $attributes->set('valynkNavigation', $navigation);
+                $attributes->set('valynkSharedCopy', $copy);
             }
 
-            $navigation = $attributes->get('valynkNavigation');
+            $copy = $attributes->get('valynkSharedCopy');
+            if ($view->name() === 'partials.footer') {
+                $view->with('footer', $copy['footer']);
+
+                return;
+            }
+
+            $navigation = $copy['navigation'];
             $navigation['marketing_logo_path'] = $navigation['marketing_logo_path']
                 ?: config('site-page-copy.home.navigation.marketing_logo_path', 'images/valynk-marketing-logo.webp');
 
-            if ($isNavbar) {
+            if (! $isLogo) {
                 $view->with('navigation', $navigation);
             } else {
                 $view->with('path', $navigation['marketing_logo_path']);
