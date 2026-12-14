@@ -30,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('use-institution-inbox', fn (User $user): bool => ! $user->is_admin && in_array($user->account_type, ['Institution', 'Provider', 'Family'], true));
         Gate::define('manage-institution', fn (User $user): bool => $user->account_type === 'Institution' && ! $user->is_admin);
         Gate::define('manage-school-workspace', fn (User $user): bool => $user->can('manage-admin') || $user->can('manage-institution'));
+        Gate::define('manage-organisation', fn (User $user): bool => $user->account_type === 'Organisation' && ! $user->is_admin);
         Gate::define('manage-provider', fn (User $user): bool => $user->account_type === 'Provider' && ! $user->is_admin);
         View::composer(['partials.navbar', 'components.valynk-logo'], function (BladeView $view): void {
             $isNavbar = $view->name() === 'partials.navbar';

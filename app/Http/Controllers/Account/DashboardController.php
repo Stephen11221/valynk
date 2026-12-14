@@ -32,6 +32,10 @@ class DashboardController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
+        if ($user->can('manage-organisation')) {
+            return redirect()->route('organisations.workspace');
+        }
+
         $user->load('providerProfile');
 
         if ($user->account_type === 'Institution') {

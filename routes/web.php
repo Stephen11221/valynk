@@ -12,11 +12,13 @@ use App\Http\Controllers\Account\InstitutionReferralController;
 use App\Http\Controllers\Account\InstitutionReportController;
 use App\Http\Controllers\Account\InstitutionSettingsController;
 use App\Http\Controllers\Account\InstitutionStudentController;
+use App\Http\Controllers\Account\OrganisationWorkspaceController;
 use App\Http\Controllers\Account\ProviderPortalController;
 use App\Http\Controllers\Account\ProviderWorkflowController;
 use App\Http\Controllers\Account\SchoolWorkspaceController;
 use App\Http\Controllers\Account\SupportChatController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrganisationRequestController;
 use App\Http\Controllers\Admin\ProviderController;
 use App\Http\Controllers\Admin\ProviderWorkflowController as AdminProviderWorkflowController;
 use App\Http\Controllers\Admin\SchoolProgrammeRequestController;
@@ -41,6 +43,24 @@ Route::get('/providers', [SitePageController::class, 'show'])->defaults('slug', 
 
 Route::permanentRedirect('/institutions', '/schools')->name('institutions');
 Route::get('/schools', [SchoolWorkspaceController::class, 'landing'])->name('schools');
+Route::get('/organisations', [OrganisationWorkspaceController::class, 'landing'])->name('organisations');
+
+Route::prefix('dashboard/organisation')->name('organisations.')->middleware(['auth', 'can:manage-organisation'])
+    ->controller(OrganisationWorkspaceController::class)->whereUuid('record')->group(function (): void {
+        Route::get('/', 'overview')->name('workspace');
+        Route::get('profile', 'editProfile')->name('profile.edit');
+        Route::put('profile', 'updateProfile')->name('profile.update');
+        Route::get('modules/{module}', 'module')->name('modules.index');
+        Route::get('modules/{module}/create', 'create')->name('modules.create');
+        Route::post('modules/{module}', 'store')->middleware('throttle:30,1')->name('modules.store');
+        Route::get('requests/{record}', 'show')->name('requests.show');
+        Route::get('requests/{record}/edit', 'edit')->name('requests.edit');
+        Route::put('requests/{record}', 'update')->name('requests.update');
+        Route::delete('requests/{record}', 'destroy')->name('requests.destroy');
+        Route::post('requests/{record}/submit', 'submit')->name('requests.submit');
+        Route::patch('requests/{record}/read', 'readResponse')->name('requests.read');
+        Route::get('{page}', 'page')->whereIn('page', ['impact', 'rewards', 'finance', 'notifications'])->name('pages.show');
+    });
 
 Route::get('/contact', [SitePageController::class, 'show'])->defaults('slug', 'contact')->name('contact');
 Route::post('/contact', ContactController::class)->middleware('throttle:5,1')->name('contact.send');
@@ -163,7 +183,7 @@ Route::post('/register', function (Request $request) {
         'name' => ['required', 'string', 'max:255'],
         'email' => ['required', 'email', 'max:255', 'unique:users,email'],
         'phone' => ['required', 'string', 'max:30'],
-        'account_type' => ['required', 'in:Individual,Family,Provider,School,Institution,Partner / Other'],
+        'account_type' => ['required', 'in:Individual,Family,Provider,School,Institution,Organisation,Partner / Other'],
         'password' => ['required', 'string', 'min:12', 'confirmed'],
         'location' => ['nullable', 'string', 'max:100'],
         'terms' => ['accepted'],
@@ -196,6 +216,9 @@ Route::post('/register', function (Request $request) {
 
 // Admin Dashboard Routes
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-admin'])->group(function () {
+    Route::get('organisation-requests', [OrganisationRequestController::class, 'index'])->name('organisation-requests.index');
+    Route::get('organisation-requests/{record}', [OrganisationRequestController::class, 'show'])->whereUuid('record')->name('organisation-requests.show');
+    Route::patch('organisation-requests/{record}', [OrganisationRequestController::class, 'update'])->whereUuid('record')->name('organisation-requests.update');
     Route::resource('school-requests', SchoolProgrammeRequestController::class)
         ->parameters(['school-requests' => 'programmeRequest'])->only(['index', 'show', 'update']);
     Route::get('/support-chat', [SupportChatController::class, 'adminIndex'])->name('chat.index');

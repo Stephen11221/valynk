@@ -128,6 +128,12 @@
                             <span>Child Development</span>
                         </a>
 
+                        <a href="{{ route('admin.organisation-requests.index') }}"
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.organisation-requests.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
+                            <i class="fa-solid fa-building w-4 text-center text-sm" aria-hidden="true"></i>
+                            <span>Organisation Requests</span>
+                        </a>
+
                         <a href="{{ route('admin.school-requests.index') }}"
                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.school-requests.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-solid fa-school w-4 text-center text-sm" aria-hidden="true"></i>

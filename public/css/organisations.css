@@ -1,0 +1,84 @@
+.organisation-account > main {
+    max-width: 94rem;
+}
+
+.org-workspace {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.org-nav {
+    display: grid;
+    flex: 0 0 14rem;
+    gap: .3rem;
+    padding: .75rem;
+    border-radius: .9rem;
+    background: #092335;
+    color: #fff;
+}
+
+.org-nav a {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 2.55rem;
+    padding: .5rem .65rem;
+    border-radius: .45rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.org-nav a:is(:hover, [aria-current="page"]) {
+    background: #175369;
+    color: #fff;
+}
+
+.org-nav i {
+    flex: 0 0 1rem;
+    text-align: center;
+}
+
+.org-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.org-content .school-dashboard-hero .school-button {
+    flex: 0 0 auto;
+}
+
+.org-error-list {
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+}
+
+@media (max-width: 60rem) {
+    .org-workspace {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .org-nav {
+        display: flex;
+        flex: none;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 38rem) {
+    .org-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .org-nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .org-content .school-form-panel,
+    .org-content .school-dashboard-hero {
+        width: 100%;
+    }
+}
