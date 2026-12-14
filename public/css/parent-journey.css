@@ -1,4 +1,4 @@
-.parent-preview-notice { position: fixed; z-index: 20; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; max-width: calc(100% - 24px); padding: 10px 18px; border: 1px solid #b7dce6; border-radius: 30px; background: #fff; color: #405676; box-shadow: 0 3px 20px #001c2520; font-size: 12px; }
+.parent-preview-notice { width: fit-content; margin: 16px auto; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; max-width: calc(100% - 24px); padding: 10px 18px; border: 1px solid #b7dce6; border-radius: 30px; background: #fff; color: #405676; box-shadow: 0 3px 20px #001c2520; font-size: 12px; }
 .parent-preview-notice a { color: #00899d; font-weight: 700; white-space: nowrap; }
 .parent-pages-index .focus-stepper { display: none; }
 .parent-page-index > h1 { font: 800 clamp(30px, 3vw, 45px)/1.15 Manrope, sans-serif; max-width: 700px; letter-spacing: -1px; }

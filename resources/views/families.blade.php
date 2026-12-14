@@ -150,6 +150,6 @@
             </aside>
         </section>
     </main>
-@include('partials.footer')
 @include('partials.authenticated-chat')
+@include('partials.footer')
 </body></html>

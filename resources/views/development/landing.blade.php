@@ -113,7 +113,7 @@
         @include('partials.solution-dialog', ['key' => $key, 'details' => $details, 'copy' => $copy, 'loop' => $loop])
     @endforeach
     <script src="{{ asset('js/solutions.js') }}?v={{ filemtime(public_path('js/solutions.js')) }}" defer></script>
-    @include('partials.footer')
     @include('partials.authenticated-chat')
+    @include('partials.footer')
 </body>
 </html>

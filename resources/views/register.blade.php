@@ -56,6 +56,7 @@
             </section>
         </div>
     </main>
+    @include('partials.authenticated-chat')
     @include('partials.footer')
     <script>
         const accountTypeButtons = document.querySelectorAll('.register-type');
@@ -85,6 +86,5 @@
             });
         });
     </script>
-@include('partials.authenticated-chat')
 </body>
 </html>

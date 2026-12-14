@@ -1,10 +1,10 @@
 .support-chat { color: #15233b; font: 14px/1.5 'DM Sans', sans-serif; }
 .support-chat *, .support-chat *::before, .support-chat *::after { box-sizing: border-box; }
 .support-chat [hidden] { display: none !important; }
-.support-chat-floating { position: fixed; right: 20px; bottom: 20px; z-index: 45; }
+.support-chat-floating { display: grid; justify-items: end; gap: 12px; padding: 16px; }
 .support-chat-toggle { display: flex; align-items: center; gap: 10px; margin-left: auto; padding: 13px 18px; border: 0; border-radius: 28px; background: #001d2b; color: white; font: inherit; font-weight: 700; text-decoration: none; box-shadow: 0 5px 20px #001d2b33; cursor: pointer; }
 .support-chat-panel { display: flex; flex-direction: column; width: 100%; max-width: 800px; overflow: hidden; border: 1px solid #d8e3ee; border-radius: 14px; background: white; box-shadow: 0 8px 30px #001d2b22; }
-.support-chat-floating .support-chat-panel { position: absolute; right: 0; bottom: 62px; width: min(370px, calc(100vw - 24px)); max-height: calc(100dvh - 100px); }
+.support-chat-floating .support-chat-panel { width: min(370px, 100%); min-width: 0; }
 .support-chat-panel > header { display: flex; justify-content: space-between; gap: 12px; padding: 16px; background: #001d2b; color: white; }
 .support-chat-panel h2 { margin: 0; color: white; font-size: 17px !important; line-height: 1.4; font-weight: 700; }
 .support-chat-panel header p { margin: 4px 0 0; color: #d3e1ec; font-size: 12px; }
@@ -24,4 +24,4 @@
 .support-chat-form button { padding: 9px 18px; border: 0; border-radius: 7px; color: white; background: #b94b00; font: inherit; font-weight: 700; cursor: pointer; }
 .support-chat button:disabled { opacity: .6; cursor: wait; }
 .support-chat :is(button, textarea):focus-visible { outline: 3px solid #008da7; outline-offset: 3px; }
-@media (max-width: 760px) { .support-chat-floating { right: 12px; bottom: 12px; } .support-chat-form textarea { font-size: 16px; } }
+@media (max-width: 760px) { .support-chat-form textarea { font-size: 16px; } }

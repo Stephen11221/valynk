@@ -267,6 +267,7 @@
             <main class="flex-1 p-4 sm:p-6 space-y-4 sm:space-y-6">
                 @yield('content')
             </main>
+            @include('partials.authenticated-chat')
             @include('partials.footer')
         </div>
     </div>
@@ -307,6 +308,5 @@
             if (event.key === 'Escape' && openMobileSidebar.getAttribute('aria-expanded') === 'true') closeSidebar();
         });
     </script>
-@include('partials.authenticated-chat')
 </body>
 </html>

@@ -21,7 +21,7 @@
         <button type="submit" class="rounded-lg bg-indigo-700 p-3 font-semibold text-white">{{ $copy['reset_password']['submit'] }}</button>
     </form>
 </main>
-@include('partials.footer')
 @include('partials.authenticated-chat')
+@include('partials.footer')
 </body>
 </html>

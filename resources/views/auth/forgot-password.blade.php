@@ -21,7 +21,7 @@
     </form>
     <a href="{{ route('login') }}" class="mt-5 inline-block">{{ $copy['forgot_password']['back_to_login'] }}</a>
 </main>
-@include('partials.footer')
 @include('partials.authenticated-chat')
+@include('partials.footer')
 </body>
 </html>

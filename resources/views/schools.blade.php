@@ -67,6 +67,7 @@
         </section>
     </main>
 
+    @include('partials.authenticated-chat')
     @include('partials.footer')
 </body>
 </html>

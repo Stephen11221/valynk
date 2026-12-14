@@ -1,7 +1,7 @@
 :root { --valynk-nav-height: 64px; }
 
 body > .site-header.valynk-nav {
-    position: sticky;
+    position: relative;
     top: 0;
     z-index: 60;
     display: block;
@@ -91,7 +91,14 @@ body > .site-header.valynk-nav {
 
 body:is(.marketing-page, .solutions-page) > .valynk-nav ~ main,
 body > .valynk-nav + main { margin-top: 0; }
-html:has(.valynk-nav) { scroll-padding-top: var(--valynk-nav-height); }
+@media (min-width: 1121px) {
+    body:has(.family-sidebar, .institution-sidebar, .provider-sidebar, .valynk-development-sidebar, #adminSidebar) > .site-header.valynk-nav {
+        position: sticky;
+    }
+    html:has(.family-sidebar, .institution-sidebar, .provider-sidebar, .valynk-development-sidebar, #adminSidebar) {
+        scroll-padding-top: var(--valynk-nav-height);
+    }
+}
 body:has(> .valynk-nav) { min-width: 0; overflow-x: clip; }
 body:is(.connection-onboarding, .assessment-page):has(> .valynk-nav) { padding: 0; }
 body:is(.connection-onboarding, .assessment-page):not(.family-dashboard) > .valynk-nav ~ .connection-shell {
@@ -115,15 +122,26 @@ body > .valynk-workspace-menu {
 
 @media (max-width: 1120px) {
     .valynk-nav .valynk-nav-toggle { display: inline-flex; order: 3; }
+    body > .site-header.valynk-nav:has(.valynk-nav-toggle[aria-expanded="true"]) {
+        position: relative;
+        height: auto;
+    }
+    .valynk-nav-inner:has(.valynk-nav-toggle[aria-expanded="true"]) {
+        flex-wrap: wrap;
+        row-gap: 0;
+        height: auto;
+    }
+    .valynk-nav .valynk-nav-toggle[aria-expanded="true"] {
+        margin-block: calc((var(--valynk-nav-height) - 44px) / 2);
+    }
     .valynk-nav-links {
         display: none;
-        position: absolute;
-        inset: 100% 0 auto;
+        order: 4;
+        flex-basis: 100%;
         max-height: calc(100dvh - var(--valynk-nav-height));
         overflow: auto;
-        padding: .45rem max(14px, 3vw) .65rem;
+        padding: .45rem 0 .65rem;
         background: #05182c;
-        box-shadow: 0 12px 32px #00182950;
     }
     .valynk-nav-toggle[aria-expanded="true"] + .valynk-nav-links { display: grid; }
     .valynk-nav-links > a { justify-content: flex-start; min-height: 44px; text-align: left; }

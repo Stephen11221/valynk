@@ -87,16 +87,16 @@
 }
 
 @media (min-width: 761px) {
-    .family-dashboard > #site-footer { margin-left: 220px; }
-    .institution-dashboard > #site-footer { margin-left: var(--inst-sidebar-width); }
+    .family-dashboard > :is(#site-footer, .support-chat-floating) { margin-left: 220px; }
+    .institution-dashboard > :is(#site-footer, .support-chat-floating) { margin-left: var(--inst-sidebar-width); }
 }
 
 @media (min-width: 781px) {
-    .provider-dashboard > #site-footer { margin-left: var(--pro-sidebar-width); }
+    .provider-dashboard > :is(#site-footer, .support-chat-floating) { margin-left: var(--pro-sidebar-width); }
 }
 
 @media (min-width: 1251px) {
-    .family-dashboard > #site-footer { margin-left: 265px; }
+    .family-dashboard > :is(#site-footer, .support-chat-floating) { margin-left: 265px; }
 }
 
 @media print {

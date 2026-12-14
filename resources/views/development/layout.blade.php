@@ -35,6 +35,7 @@
 @if($errors->any())<div class="notice error" role="alert"><strong>Please check these details:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 @yield('content')
 </main>
+@include('partials.authenticated-chat')
 @include('partials.footer')
-</div>@include('partials.authenticated-chat')
+</div>
 </body></html>
