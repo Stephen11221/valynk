@@ -95,8 +95,8 @@ Route::middleware('auth')->group(function (): void {
         Route::delete('/settings/sessions/{handle}', [ProviderWorkflowController::class, 'revoke'])->where('handle', '[a-f0-9]{64}')->middleware('throttle:6,1')->name('settings.sessions.revoke');
     });
     Route::get('/dashboard/profile', [AccountDashboardController::class, 'edit'])->name('account.profile.edit');
-    Route::prefix('dashboard/institution')->name('account.institution.')->middleware('can:manage-institution')->where(['student' => '[0-9]+', 'referral' => '[0-9]+', 'program' => '[0-9]+', 'engagement' => '[0-9]+', 'appointment' => '[0-9]+', 'document' => '[0-9]+'])->group(function (): void {
-        Route::prefix('schools')->name('school.')->controller(SchoolWorkspaceController::class)->group(function (): void {
+    Route::prefix('dashboard/institution/schools')->name('account.institution.school.')
+        ->middleware('can:manage-school-workspace')->controller(SchoolWorkspaceController::class)->group(function (): void {
             Route::get('/', 'index')->name('index');
             Route::get('profile', 'editProfile')->name('profile.edit');
             Route::put('profile', 'updateProfile')->name('profile.update');
@@ -105,6 +105,7 @@ Route::middleware('auth')->group(function (): void {
             Route::get('requests/{programmeRequest}', 'showRequest')->whereNumber('programmeRequest')->name('requests.show');
             Route::patch('requests/{programmeRequest}/withdraw', 'withdrawRequest')->whereNumber('programmeRequest')->name('requests.withdraw');
         });
+    Route::prefix('dashboard/institution')->name('account.institution.')->middleware('can:manage-institution')->where(['student' => '[0-9]+', 'referral' => '[0-9]+', 'program' => '[0-9]+', 'engagement' => '[0-9]+', 'appointment' => '[0-9]+', 'document' => '[0-9]+'])->group(function (): void {
         Route::get('engagements/report', [InstitutionEngagementController::class, 'report'])->name('engagements.report');
         Route::resource('engagements', InstitutionEngagementController::class)->except(['show', 'destroy']);
         Route::get('reports', [InstitutionReportController::class, 'index'])->name('reports.index');

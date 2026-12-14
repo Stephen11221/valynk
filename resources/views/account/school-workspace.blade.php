@@ -64,12 +64,16 @@
         <section class="school-section" aria-labelledby="school-tools-heading">
             <h2 id="school-tools-heading">School tools</h2>
             <div class="school-actions">
-                <a class="school-link" href="{{ route('account.institution.engagements.index') }}">Engagements</a>
-                <a class="school-link" href="{{ route('account.institution.referrals.index') }}">Learner Referrals</a>
-                <a class="school-link" href="{{ route('account.institution.reports.index') }}">Development Reports</a>
-                <a class="school-link" href="{{ route('account.institution.notifications.index') }}">Notifications</a>
-                <a class="school-link" href="{{ route('account.institution.messages.index', ['thread' => 'support']) }}">Support</a>
-                <a class="school-link" href="{{ route('masterclasses.dashboard') }}">Group Impact Pass</a>
+                @can('manage-admin')
+                    <a class="school-link" href="{{ route('admin.school-requests.index') }}">Review School Requests</a>
+                @else
+                    <a class="school-link" href="{{ route('account.institution.engagements.index') }}">Engagements</a>
+                    <a class="school-link" href="{{ route('account.institution.referrals.index') }}">Learner Referrals</a>
+                    <a class="school-link" href="{{ route('account.institution.reports.index') }}">Development Reports</a>
+                    <a class="school-link" href="{{ route('account.institution.notifications.index') }}">Notifications</a>
+                    <a class="school-link" href="{{ route('account.institution.messages.index', ['thread' => 'support']) }}">Support</a>
+                    <a class="school-link" href="{{ route('masterclasses.dashboard') }}">Group Impact Pass</a>
+                @endcan
             </div>
         </section>
     </div>

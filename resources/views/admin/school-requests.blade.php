@@ -6,6 +6,7 @@
 
 @section('content')
     <section class="rounded-xl border border-slate-200 bg-white p-5">
+        <a href="{{ route('account.institution.school.index') }}" class="mb-4 inline-block text-sm font-semibold text-indigo-700 underline">Open School Workspace</a>
         <form method="GET" action="{{ route('admin.school-requests.index') }}" class="mb-5 flex flex-wrap items-end gap-3">
             <label class="grid gap-1 text-sm font-semibold" for="request-status">Status
                 <select id="request-status" name="status" class="rounded-lg border border-slate-300 p-2">

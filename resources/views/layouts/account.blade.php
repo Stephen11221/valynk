@@ -1,5 +1,5 @@
 @php($usesFamilyDashboard = in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
-@php($usesInstitutionDashboard = auth()->user()?->account_type === 'Institution')
+@php($usesInstitutionDashboard = auth()->user()?->can('manage-institution'))
 @php($usesProviderDashboard = auth()->user()?->account_type === 'Provider')
 @php($usesBrandedAccountLayout = $usesProviderDashboard || auth()->user()?->account_type === 'Individual')
 <!doctype html>
@@ -18,7 +18,7 @@
         }
     </style>
     @stack('styles')
-    @if($usesFamilyDashboard || $usesInstitutionDashboard || $usesProviderDashboard)
+    @if($usesFamilyDashboard || $usesInstitutionDashboard || $usesProviderDashboard || request()->routeIs('account.institution.school.*'))
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
     @endif
     @if($usesFamilyDashboard)

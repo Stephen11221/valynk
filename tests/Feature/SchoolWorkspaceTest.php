@@ -132,6 +132,31 @@ class SchoolWorkspaceTest extends TestCase
         $this->assertSame('reviewed', $record->refresh()->status);
     }
 
+    public function test_an_admin_can_submit_training_requests_through_their_own_school_workspace(): void
+    {
+        $admin = User::factory()->create(['account_type' => 'Individual', 'is_admin' => true]);
+        $otherRequest = SchoolProgrammeRequest::factory()->create();
+        $training = route('account.institution.school.requests.create', 'training');
+        $profile = route('account.institution.school.profile.edit', ['pathway' => 'training']);
+        $workspace = route('account.institution.school.index', ['pathway' => 'training']);
+
+        $this->actingAs($admin)->get(route('schools'))->assertSee($training);
+        $this->get($training)->assertRedirect($profile);
+        $this->put(route('account.institution.school.profile.update', ['pathway' => 'training']), [
+            'name' => 'Admin School', 'county' => 'Nairobi', 'level' => 'primary', 'contact_role' => 'Director',
+        ])->assertRedirect($training);
+        $this->get($training)->assertOk()->assertSee('Request School Training');
+        $this->post(route('account.institution.school.requests.store', 'training'), [
+            'submission_key' => (string) Str::uuid(), 'title' => 'Study skills', 'details' => 'Request a study skills session.',
+        ])->assertRedirect($workspace);
+
+        $this->get($workspace)->assertSee('Study skills')->assertDontSee($otherRequest->title);
+        $this->get(route('account.institution.school.requests.show', $otherRequest))->assertNotFound();
+        $this->patch(route('account.institution.school.requests.withdraw', $otherRequest))->assertNotFound();
+        $this->get(route('admin.school-requests.show', $otherRequest))->assertOk();
+        $this->get(route('account.institution.students.index'))->assertForbidden();
+    }
+
     public function test_a_withdrawn_request_cannot_be_reviewed(): void
     {
         $record = SchoolProgrammeRequest::factory()->create();

@@ -21,7 +21,7 @@
                 <h1 id="schools-title">Develop the learner behind the performance.</h1>
                 <p>Help learners build the skills to thrive in the classroom and beyond. Bring practical training, digital skills and parent support to your school.</p>
                 <div class="school-actions">
-                    @if(auth()->user()?->can('manage-institution'))
+                    @if(auth()->user()?->can('manage-school-workspace'))
                         <a class="school-button" href="{{ route('account.institution.school.index') }}">Open School Workspace</a>
                     @elseif(auth()->guest())
                         <a class="school-button" href="{{ route('register', ['account_type' => 'School']) }}">Join as a School</a>
@@ -48,7 +48,7 @@
                                 <li>{{ $topic }}</li>
                             @endforeach
                         </ul>
-                        @if (auth()->guest() || auth()->user()->can('manage-institution'))
+                        @if (auth()->guest() || auth()->user()->can('manage-school-workspace'))
                             <a class="school-link" href="{{ route('account.institution.school.requests.create', $key) }}">Request {{ $pathway['title'] }} <span aria-hidden="true">→</span></a>
                         @else
                             <a class="school-link" href="{{ route('contact') }}">Ask about {{ $pathway['title'] }} <span aria-hidden="true">→</span></a>
