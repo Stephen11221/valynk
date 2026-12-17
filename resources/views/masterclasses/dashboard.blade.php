@@ -15,7 +15,7 @@
                 <a href="#credits"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> My Credits &amp; Gifted Access</a>
             @endif
             <a href="#bookings"><i class="fa-regular fa-credit-card" aria-hidden="true"></i> Payments &amp; Invoices</a>
-            <a href="{{ route('account.chat.index') }}"><i class="fa-regular fa-comments" aria-hidden="true"></i> Help &amp; Support</a>
+            <a href="{{ route(auth()->user()->is_admin ? 'admin.chat.index' : 'account.chat.index') }}"><i class="fa-regular fa-comments" aria-hidden="true"></i> Help &amp; Support</a>
             <a href="{{ route('dashboard') }}"><i class="fa-regular fa-user" aria-hidden="true"></i> VALYNK Account</a>
         </nav>
         <a class="mc-button mc-outline" href="{{ route('masterclasses.dashboard', ['view' => $organisation ? 'family' : 'organisation']) }}">{{ $organisation ? 'Family Growth' : 'Organisation Dashboard' }}</a>
@@ -37,7 +37,7 @@
             <div class="mc-feature-strip">
                 <a href="{{ route('masterclasses.index') }}"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Explore Masterclasses</a>
                 <a href="#credits"><i class="fa-solid fa-gift" aria-hidden="true"></i> Manage Gifted Access</a>
-                <a href="{{ route('account.chat.index') }}"><i class="fa-regular fa-comments" aria-hidden="true"></i> Ask for Support</a>
+                <a href="{{ route(auth()->user()->is_admin ? 'admin.chat.index' : 'account.chat.index') }}"><i class="fa-regular fa-comments" aria-hidden="true"></i> Ask for Support</a>
                 <a href="{{ route('development.landing') }}"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Explore Programmes</a>
             </div>
             <div class="mc-grid mc-two">

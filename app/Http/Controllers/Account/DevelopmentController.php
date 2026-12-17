@@ -41,9 +41,14 @@ class DevelopmentController extends Controller
             'image_path' => 'images/about/family.png',
             'image_description' => 'A family spending time together',
         ];
+        $previousHero = [
+            'heading' => 'Unleash Your Child’s',
+            'heading_accent' => 'Full Potential.',
+            'introduction' => 'Help your child build the confidence, focus and resilience to thrive in school and everyday life.',
+        ];
         $copy['performance_confidence_landing'] = array_replace(
             config('site-page-copy.solutions.performance_confidence_landing'),
-            array_diff_assoc($copy['performance_confidence_landing'], $legacyOverviewDefaults),
+            array_diff_assoc($copy['performance_confidence_landing'], $legacyOverviewDefaults, $previousHero),
         );
         $solutions = $page->publicSolutionDetails();
 

@@ -13,7 +13,7 @@
         <a href="{{ route('account.institution.appointments.index') }}" @if($activeSection === 'appointments') aria-current="page" @endif><i class="fa-regular fa-calendar" aria-hidden="true"></i>Appointments</a>
         <a href="{{ route('account.institution.messages.index') }}" @if($activeSection === 'messages') aria-current="page" @endif><i class="fa-regular fa-message" aria-hidden="true"></i>Messages</a>
         <a href="{{ route('masterclasses.dashboard') }}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Group Impact Pass</a>
-        <a href="{{ route('account.institution.section', 'payments') }}" @if($activeSection === 'payments') aria-current="page" @endif><i class="fa-regular fa-credit-card" aria-hidden="true"></i>Payments</a>
+        <a href="{{ route('masterclasses.dashboard') }}#bookings"><i class="fa-regular fa-credit-card" aria-hidden="true"></i>Masterclass invoices</a>
         <a href="{{ route('account.institution.documents.index') }}" @if($activeSection === 'documents') aria-current="page" @endif><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Documents</a>
         <a href="{{ route('account.institution.notifications.index') }}" @if($activeSection === 'notifications') aria-current="page" @endif><i class="fa-regular fa-bell" aria-hidden="true"></i>Notifications
             @if ($institutionUnreadActivity ?? 0)<small class="institution-unread-count" aria-label="{{ $institutionUnreadActivity }} unread">{{ $institutionUnreadActivity > 99 ? '99+' : $institutionUnreadActivity }}</small>@endif

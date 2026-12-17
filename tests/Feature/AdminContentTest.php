@@ -49,7 +49,7 @@ class AdminContentTest extends TestCase
 
         $this->get(route('admin.content'))->assertOk()
             ->assertDontSee('Solution landing content')
-            ->assertViewHas('pages', fn ($pages): bool => $pages->keys()->all() === array_values(array_diff(array_keys(config('site-pages')), ['solutions', 'how-it-works', 'pricing'])))
+            ->assertViewHas('pages', fn ($pages): bool => $pages->keys()->all() === ['home', 'about', 'providers', 'contact', 'login', 'register'])
             ->assertSee(route('admin.solutions.index'));
         $this->get(route('admin.solutions.index'))->assertOk()
             ->assertSee(route('admin.pages.edit', 'solutions'))
@@ -147,6 +147,21 @@ class AdminContentTest extends TestCase
             ->assertSee(route('admin.solutions.edit', 'performance-confidence'));
     }
 
+    public function test_retired_pages_are_absent_from_admin_navigation_and_cannot_be_edited(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $this->actingAs($admin);
+
+        $index = $this->get(route('admin.content'))->assertOk();
+        foreach (['families', 'institutions', 'how-it-works'] as $slug) {
+            $url = route('admin.pages.edit', $slug);
+            $index->assertDontSee($url);
+            $this->get($url)->assertNotFound();
+            $this->put(route('admin.pages.update', $slug), [])->assertNotFound();
+        }
+    }
+
     public function test_every_public_page_has_an_individual_editor_and_saves_without_seeding(): void
     {
         $admin = User::factory()->create();
@@ -162,11 +177,17 @@ class AdminContentTest extends TestCase
         $this->assertDatabaseCount('site_pages', 0);
         foreach (array_keys(config('site-pages')) as $slug) {
             $heading = 'Updated '.$slug.' headline';
-            $this->put(route('admin.pages.update', $slug), [
+            $data = [
                 'title' => 'Page '.$slug, 'heading' => $heading, 'intro' => 'A new introduction for '.$slug,
                 'meta_description' => 'Search description for '.$slug, 'is_published' => 1,
-            ])->assertSessionHasNoErrors()->assertRedirect();
-            $this->get(route($slug))->assertOk()->assertSee($heading)->assertSee('A new introduction for '.$slug);
+            ];
+            if ($slug === 'solutions') {
+                $data['copy']['performance_confidence_landing'] = ['heading' => $heading, 'introduction' => $data['intro']];
+            }
+            $this->put(route('admin.pages.update', $slug), $data)->assertSessionHasNoErrors()->assertRedirect();
+            if ($slug !== 'pricing') {
+                $this->get(route($slug === 'solutions' ? 'development.landing' : $slug))->assertOk()->assertSee($heading)->assertSee('A new introduction for '.$slug);
+            }
             $this->get(route('admin.pages.edit', $slug))->assertOk()->assertSee($heading);
         }
         $this->assertDatabaseCount('site_pages', count(config('site-pages')));

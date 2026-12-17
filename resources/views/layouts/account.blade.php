@@ -46,7 +46,7 @@
     @endif
     <main class="mx-auto max-w-6xl px-5 py-8 sm:py-10">
         @if($usesFamilyDashboard) @include('account.partials.dashboard-sidebar') @endif
-        @if($usesInstitutionDashboard) @include('account.partials.institution-sidebar') @endif
+        @if($usesInstitutionDashboard) @include('account.partials.institution-sidebar', ['user' => auth()->user()]) @endif
         @if($usesProviderDashboard) @include('account.partials.provider-sidebar') @endif
         @yield('content')
     </main>

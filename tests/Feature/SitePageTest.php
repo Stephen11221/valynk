@@ -56,6 +56,18 @@ class SitePageTest extends TestCase
             ->assertDontSee(route('families'));
     }
 
+    public function test_child_development_design_is_only_on_the_child_development_page(): void
+    {
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Find the Right Support')
+            ->assertDontSee('Our Flagship Program');
+
+        $this->get(route('development.landing'))->assertOk()
+            ->assertSee('Every child has a unique')
+            ->assertSee('Our Flagship Program')
+            ->assertSee('data-solution-open="solution-performance-confidence"', false);
+    }
+
     public function test_the_homepage_omits_the_process_and_trust_sections(): void
     {
         $this->get(route('home'))
@@ -170,7 +182,7 @@ class SitePageTest extends TestCase
             'Individual' => ['dashboard', 'account.profile.edit', 'development.child'],
             'Family' => ['dashboard', 'development.home', 'masterclasses.dashboard'],
             'Provider' => ['account.provider.overview', 'account.provider.opportunities'],
-            'Institution' => ['dashboard', 'account.institution.students.index', 'account.institution.students.create'],
+            'Institution' => ['dashboard', 'development.home', 'account.institution.students.index', 'account.institution.students.create'],
         ] as $accountType => $routes) {
             $this->actingAs(User::factory()->create(['account_type' => $accountType]));
             foreach ($routes as $routeName) {
@@ -303,7 +315,7 @@ class SitePageTest extends TestCase
         ]);
 
         $this->get(route('development.landing'))
-            ->assertSee('Unleash Your Child’s')
+            ->assertSee('Every child has a unique')
             ->assertSee(asset('images/child-development-hero.webp'))
             ->assertSee(asset('images/child-development-students.webp'))
             ->assertSee('Support built around your family’s needs.');

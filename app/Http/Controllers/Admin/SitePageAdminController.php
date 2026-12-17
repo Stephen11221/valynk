@@ -15,7 +15,7 @@ class SitePageAdminController extends Controller
     {
         $saved = SitePage::query()->whereIn('slug', array_keys(config('site-pages')))->get()->keyBy('slug');
         $pages = collect(config('site-pages'))
-            ->except(['solutions', 'how-it-works', 'pricing'])
+            ->except(['solutions', 'pricing'])
             ->map(fn (array $defaults, string $slug): SitePage => $saved->get($slug) ?? new SitePage($defaults));
 
         return view('admin.content', compact('pages'));

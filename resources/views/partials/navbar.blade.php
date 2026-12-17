@@ -60,6 +60,9 @@
                 </details>
             @else
                 <a class="valynk-nav-button valynk-nav-login" href="{{ route('login') }}">{{ $navigation['login'] }}</a>
+                @if (request()->routeIs('development.landing'))
+                    <a class="valynk-nav-button journey-register" href="{{ route('register') }}">{{ $navigation['get_started'] }}</a>
+                @endif
             @endauth
         </div>
     </nav>

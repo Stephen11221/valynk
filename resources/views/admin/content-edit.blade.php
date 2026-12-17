@@ -7,7 +7,7 @@
 @section('content')
 <div class="max-w-3xl rounded-xl border border-slate-200 bg-white p-5">
     <a href="{{ route($sitePage->slug === 'solutions' ? 'admin.solutions.index' : 'admin.content') }}" class="text-xs text-indigo-700">← {{ $sitePage->slug === 'solutions' ? 'All Solutions' : 'All Content' }}</a>
-    @if (! in_array($sitePage->slug, ['how-it-works', 'pricing'], true))
+    @if ($sitePage->slug !== 'pricing')
         <a href="{{ route($sitePage->slug === 'solutions' ? 'development.landing' : $sitePage->slug) }}" target="_blank" rel="noopener" class="ml-4 text-sm text-indigo-700">View public page ↗</a>
     @endif
     <h2 class="mt-3 text-lg font-bold text-slate-900">{{ $sitePage->title }}</h2>
@@ -37,7 +37,7 @@
         @error('title') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
         <label class="grid gap-1 text-sm font-semibold">Search description <textarea name="meta_description" maxlength="500" rows="2" class="rounded-lg border border-slate-300 p-2 font-normal">{{ old('meta_description', $sitePage->meta_description) }}</textarea></label>
         @error('meta_description') <p class="text-xs text-rose-700">{{ $message }}</p> @enderror
-        @if(!in_array($sitePage->slug, ['login', 'register', 'families'], true))
+        @if(!in_array($sitePage->slug, ['login', 'register'], true))
         <label class="grid gap-1 text-sm font-semibold">Eyebrow <input name="eyebrow" value="{{ old('eyebrow', data_get($sitePage, 'content.eyebrow')) }}" maxlength="255" class="rounded-lg border border-slate-300 p-2 font-normal"></label>
         @endif
         <label class="grid gap-1 text-sm font-semibold">Main heading <textarea name="heading" required maxlength="500" rows="2" class="rounded-lg border border-slate-300 p-2 font-normal">{{ old('heading', data_get($sitePage, 'content.heading')) }}</textarea></label>

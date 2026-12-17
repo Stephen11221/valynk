@@ -32,6 +32,17 @@ class MasterclassControllerTest extends TestCase
             ->assertHeader('Content-Type', 'text/calendar; charset=UTF-8')->assertSee('DTSTART:20270107T170000Z');
     }
 
+    public function test_admin_masterclass_support_links_open_the_admin_inbox(): void
+    {
+        $admin = User::factory()->create(['account_type' => 'Admin']);
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $this->actingAs($admin)->get(route('masterclasses.dashboard'))
+            ->assertOk()
+            ->assertSee(route('admin.chat.index'))
+            ->assertDontSee(route('account.chat.index'));
+    }
+
     public function test_guest_creates_a_family_booking_with_the_server_price_and_can_edit_before_review(): void
     {
         $payload = $this->personalDetails() + [

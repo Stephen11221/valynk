@@ -30,8 +30,10 @@ class AdminDashboardTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Overview');
         $response->assertSee('Platform Activity');
-        $response->assertSee('Matches Overview');
-        $response->assertSee('Top Performing Categories');
+        $response->assertViewHas('accounts', fn ($accounts): bool => $accounts->sum() === 1);
+        $response->assertSee(route('admin.masterclass-payments.index'));
+        $response->assertSee(route('admin.school-requests.index', ['status' => 'submitted']));
+        $response->assertSee(route('admin.organisation-requests.index'));
     }
 
     /**
@@ -181,30 +183,6 @@ class AdminDashboardTest extends TestCase
     }
 
     /**
-     * Test evidence matches page loads correctly.
-     */
-    public function test_admin_matches_page_loads(): void
-    {
-        $response = $this->get(route('admin.matches'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Evidence-Backed Matching Ledger');
-        $response->assertSee('M-1001');
-    }
-
-    /**
-     * Test analytics page loads correctly.
-     */
-    public function test_admin_analytics_page_loads(): void
-    {
-        $response = $this->get(route('admin.analytics'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Analytics & Impact Metrics');
-        $response->assertSee('Total System Volume');
-    }
-
-    /**
      * Test provider management page loads correctly.
      */
     public function test_admin_providers_page_loads(): void
@@ -226,55 +204,6 @@ class AdminDashboardTest extends TestCase
     }
 
     /**
-     * Test settings page loads correctly.
-     */
-    public function test_admin_settings_page_loads(): void
-    {
-        $response = $this->get(route('admin.settings'));
-
-        $response->assertStatus(200);
-        $response->assertSee('System Settings');
-        $response->assertSee('General Settings');
-        $response->assertSee('System Status');
-    }
-
-    /**
-     * Test transaction management page loads correctly.
-     */
-    public function test_admin_transactions_page_loads(): void
-    {
-        $response = $this->get(route('admin.transactions'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Transaction Management');
-        $response->assertSee('All Transactions');
-    }
-
-    /**
-     * Test payments page loads correctly.
-     */
-    public function test_admin_payments_page_loads(): void
-    {
-        $response = $this->get(route('admin.payments'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Payment Management');
-        $response->assertSee('All Transactions');
-    }
-
-    /**
-     * Test subscriptions page loads correctly.
-     */
-    public function test_admin_subscriptions_page_loads(): void
-    {
-        $response = $this->get(route('admin.subscriptions'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Subscriptions Management');
-        $response->assertSee('All Subscriptions');
-    }
-
-    /**
      * Test content management page loads correctly.
      */
     public function test_admin_content_page_loads(): void
@@ -286,40 +215,13 @@ class AdminDashboardTest extends TestCase
         $response->assertSee('All Content');
     }
 
-    /**
-     * Test reports and analytics page loads correctly.
-     */
-    public function test_admin_reports_page_loads(): void
+    public function test_sample_admin_pages_are_unavailable_and_absent_from_navigation(): void
     {
-        $response = $this->get(route('admin.reports'));
+        $dashboard = $this->get(route('admin.dashboard'))->assertOk();
 
-        $response->assertStatus(200);
-        $response->assertSee('Reports & Analytics');
-        $response->assertSee('Platform Overview');
-    }
-
-    /**
-     * Test communications page loads correctly.
-     */
-    public function test_admin_communications_page_loads(): void
-    {
-        $response = $this->get(route('admin.communications'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Communications Management');
-        $response->assertSee('Recent Communications');
-    }
-
-    /**
-     * Test audit logs page loads correctly.
-     */
-    public function test_admin_audit_logs_page_loads(): void
-    {
-        $response = $this->get(route('admin.audit-logs'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Audit Logs');
-        $response->assertSee('Audit Log Entries');
-        $response->assertSee('Updated content item');
+        foreach (['matches', 'transactions', 'payments', 'subscriptions', 'reports', 'communications', 'analytics', 'settings', 'audit-logs'] as $page) {
+            $dashboard->assertDontSee('/admin/'.$page);
+            $this->get('/admin/'.$page)->assertNotFound();
+        }
     }
 }

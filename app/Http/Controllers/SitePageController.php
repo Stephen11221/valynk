@@ -13,9 +13,7 @@ class SitePageController extends Controller
     private const VIEWS = [
         'home' => 'welcome',
         'about' => 'about',
-        'families' => 'families',
         'providers' => 'providers',
-        'institutions' => 'institutions',
         'contact' => 'contact',
         'login' => 'login',
         'register' => 'register',
@@ -25,12 +23,8 @@ class SitePageController extends Controller
     {
         abort_unless(array_key_exists($slug, self::VIEWS), 404);
 
-        $slugs = [$slug, 'home'];
-        if (in_array($slug, ['home', 'families'], true)) {
-            $slugs[] = 'solutions';
-        }
-
-        $pages = SitePage::query()->whereIn('slug', array_unique($slugs))->get()->keyBy('slug');
+        $slugs = $slug === 'home' ? ['home', 'solutions'] : [$slug, 'home'];
+        $pages = SitePage::query()->whereIn('slug', $slugs)->get()->keyBy('slug');
         $page = $pages->get($slug) ?? new SitePage(['slug' => $slug]);
         $copy = $page->publicCopy();
         $sharedCopy = $slug === 'home'
@@ -39,16 +33,12 @@ class SitePageController extends Controller
 
         abort_if($page->exists && ! $page->is_published, 404);
 
-        $solutionPage = match ($slug) {
-            'home', 'families' => $pages->get('solutions') ?? new SitePage,
-            default => null,
-        };
-
-        $solutions = $solutionPage && $solutionPage->is_published !== false
-            ? $solutionPage->publicSolutionDetails()
-            : [];
+        $solutions = [];
         if ($slug === 'home') {
-            $solutions = array_filter($solutions, fn (array $solution): bool => (bool) ($solution['show_on_homepage'] ?? false));
+            $solutionPage = $pages->get('solutions') ?? new SitePage;
+            if ($solutionPage->is_published !== false) {
+                $solutions = array_filter($solutionPage->publicSolutionDetails(), fn (array $solution): bool => (bool) ($solution['show_on_homepage'] ?? false));
+            }
         }
 
         $data = compact('page', 'copy', 'sharedCopy', 'solutions');

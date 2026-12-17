@@ -88,9 +88,9 @@
                     @case('billing')
                         <section class="institution-panel institution-settings-card">
                             <h2>Billing</h2>
-                            <p>No subscription or billing schedule is recorded for this institution.</p>
+                            <p>Review your masterclass bookings and invoices or contact support about billing.</p>
                             <div class="institution-editor-actions">
-                                <a class="institution-outline-button" href="{{ route('account.institution.section', 'payments') }}">View Payments <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <a class="institution-outline-button" href="{{ route('masterclasses.dashboard') }}#bookings">View masterclass invoices <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 <a class="institution-outline-button" href="{{ $supportUrl }}">Contact Support</a>
                             </div>
                         </section>

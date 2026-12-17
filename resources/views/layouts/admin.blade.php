@@ -104,22 +104,10 @@
                             <span>Institutions</span>
                         </a>
 
-                        <a href="{{ route('admin.matches') }}"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.matches') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-link w-4 text-center text-sm"></i>
-                            <span>Matches</span>
-                        </a>
-
-                        <a href="{{ route('admin.transactions') }}"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.transactions') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-arrow-right-arrow-left w-4 text-center text-sm"></i>
-                            <span>Transactions</span>
-                        </a>
-
-                        <a href="{{ route('admin.payments') }}"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.payments') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
+                        <a href="{{ route('admin.masterclass-payments.index') }}"
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.masterclass-payments.index') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-regular fa-credit-card w-4 text-center text-sm"></i>
-                            <span>Payments</span>
+                            <span>Masterclass Payments</span>
                         </a>
 
                         <a href="{{ route('admin.solutions.index') }}"
@@ -138,12 +126,6 @@
                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.school-requests.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-solid fa-school w-4 text-center text-sm" aria-hidden="true"></i>
                             <span>School Requests</span>
-                        </a>
-
-                        <a href="{{ route('admin.subscriptions') }}"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.subscriptions') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-tag w-4 text-center text-sm"></i>
-                            <span>Subscriptions</span>
                         </a>
 
                               <a href="{{ route('admin.content') }}"
@@ -169,35 +151,12 @@
                         </details>
                         @endif
 
-                              <a href="{{ route('admin.reports') }}"
-                                  class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.reports') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-chart-column w-4 text-center text-sm"></i>
-                            <span>Reports & Analytics</span>
-                        </a>
-
-                              <a href="{{ route('admin.communications') }}"
-                                  class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.communications') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-comments w-4 text-center text-sm"></i>
-                            <span>Communications</span>
-                        </a>
-
                         <a href="{{ route('admin.chat.index') }}"
                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.chat.*') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
                             <i class="fa-solid fa-circle-question w-4 text-center text-sm"></i>
-                            <span>Disputes & Support</span>
+                            <span>Support Chat</span>
                         </a>
 
-                        <a href="{{ route('admin.settings') }}"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.settings') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-gear w-4 text-center text-sm"></i>
-                            <span>System Settings</span>
-                        </a>
-
-                        <a href="{{ route('admin.audit-logs') }}"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all {{ request()->routeIs('admin.audit-logs') ? 'sidebar-item-active' : 'sidebar-item-hover text-slate-400' }}">
-                            <i class="fa-solid fa-file-lines w-4 text-center text-sm"></i>
-                            <span>Audit Logs</span>
-                        </a>
                     </nav>
 
                     <div class="mt-5 rounded-xl border border-indigo-800/40 bg-indigo-950/60 p-3.5">

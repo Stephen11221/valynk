@@ -18,9 +18,9 @@ class AccountDashboardTest extends TestCase
     {
         $dashboards = [
             'Individual' => ['account.individual-dashboard', 'Your Individual Dashboard', 'solutions'],
-            'Family' => ['account.family-dashboard', 'Your Family Dashboard', 'families'],
+            'Family' => ['account.family-dashboard', 'Your Family Dashboard', 'development.landing'],
             'Provider' => ['account.provider-dashboard', 'Your Provider Dashboard', 'providers'],
-            'Institution' => ['account.institution-dashboard', 'Your Institution Dashboard', 'institutions'],
+            'Institution' => ['account.institution-portal', 'Institution account summary', 'schools'],
             'Partner / Other' => ['account.dashboard', 'Your Partner Dashboard', 'about'],
         ];
 
@@ -83,7 +83,7 @@ class AccountDashboardTest extends TestCase
         $parent = User::factory()->create(['account_type' => 'Family']);
         $this->actingAs($parent)->get(route('dashboard'))->assertOk()
             ->assertSee('Add Your Child')->assertSee(route('development.child'))
-            ->assertSee('0%')->assertSee('No payments recorded')
+            ->assertSee('0%')->assertSee(route('masterclasses.dashboard').'#bookings')
             ->assertSee('No scheduled programme sessions yet.')
             ->assertSee(route('development.providers'))->assertSee(route('account.family.documents'));
     }
@@ -92,7 +92,7 @@ class AccountDashboardTest extends TestCase
     {
         $parent = User::factory()->create(['account_type' => 'Family']);
         $this->actingAs($parent);
-        foreach (['assessments', 'payments', 'progress', 'settings', 'help'] as $page) {
+        foreach (['assessments', 'progress', 'settings', 'help'] as $page) {
             $response = $this->get(route('account.section', $page))->assertOk()->assertViewIs('account.sections');
             $response->assertSee('id="family-sidebar"', false)->assertSee(route('dashboard'))->assertSee($parent->name);
             $this->assertSame(1, substr_count($response->getContent(), 'id="family-sidebar"'));
@@ -101,17 +101,19 @@ class AccountDashboardTest extends TestCase
             $this->get(route($route))->assertOk()->assertSee('id="family-sidebar"', false)
                 ->assertSee('family-dashboard.css')->assertSee(route('account.section', 'settings'));
         }
+        $this->get('/dashboard/payments')->assertNotFound();
+        $this->get('/dashboard/institution/payments')->assertNotFound();
         $this->get('/dashboard/unknown')->assertNotFound();
     }
 
     public function test_dashboard_sections_require_login_and_keep_admin_and_other_roles_separate(): void
     {
-        $this->get(route('account.section', 'payments'))->assertRedirect(route('login'));
+        $this->get(route('account.section', 'reports'))->assertRedirect(route('login'));
         $individual = User::factory()->create(['account_type' => 'Individual']);
-        $this->actingAs($individual)->get(route('account.section', 'payments'))->assertForbidden();
+        $this->actingAs($individual)->get(route('account.section', 'reports'))->assertForbidden();
         $admin = User::factory()->create(['account_type' => 'Family']);
         $admin->forceFill(['is_admin' => true])->save();
-        $this->actingAs($admin)->get(route('account.section', 'payments'))->assertRedirect(route('admin.dashboard'));
+        $this->actingAs($admin)->get(route('account.section', 'reports'))->assertRedirect(route('admin.dashboard'));
     }
 
     public function test_dashboard_omits_unpublished_solutions_and_unpublished_catalogue(): void

@@ -4,6 +4,7 @@
     <nav>
         @foreach([
             ['house', 'Overview', route('dashboard')],
+            ['compass', 'Available Solutions', route('dashboard').'#available-solutions'],
             ['people-group', 'My Children', route('development.home')],
             ['clipboard-list', 'Child Assessments', route('account.section', 'assessments')],
             ['chart-column', 'Development Reports', route('account.section', 'reports')],
@@ -14,7 +15,7 @@
             ['comments', 'Messages', ($user->account_type === 'Family' ? route('account.inbox.index') : route('account.chat.index'))],
             ['circle-play', 'Masterclasses', route('masterclasses.dashboard')],
             ['bell', 'Recent Activity', route('dashboard').'#recent-activity'],
-            ['credit-card', 'Payments', route('account.section', 'payments')],
+            ['credit-card', 'Masterclass invoices', route('masterclasses.dashboard').'#bookings'],
             ['folder-open', 'Documents', route('account.family.documents')],
             ['gear', 'Settings', route('account.section', 'settings')],
         ] as [$icon, $label, $url])

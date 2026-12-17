@@ -1,5 +1,5 @@
 @extends('layouts.account')
-@php($sectionTitles = ['assessments' => 'Child Assessments', 'reports' => 'Development Reports', 'payments' => 'Payments', 'progress' => 'Progress Tracking', 'settings' => 'Settings', 'help' => 'Help & Support'])
+@php($sectionTitles = ['assessments' => 'Child Assessments', 'reports' => 'Development Reports', 'progress' => 'Progress Tracking', 'settings' => 'Settings', 'help' => 'Help & Support'])
 @section('title', $sectionTitles[$page])
 @section('content')
 <div class="family-workspace">
@@ -45,8 +45,6 @@
                 <a href="{{ route('development.child', ['flow' => 'development']) }}">Add Your Child →</a>
             @endforelse
         </section>
-    @elseif($page === 'payments')
-        <section class="family-card"><h2>Your Payments</h2><p class="family-muted">No payments have been recorded. Online payment processing is not available yet.</p><p>Complete your child’s assessment to review the available plans and payment options.</p><div class="family-section-links"><a href="{{ $latestAssessment?->consented_at ? route('development.plans', ['assessment' => $latestAssessment->id]) : ($selectedChild ? route('development.journey', $selectedChild) : route('development.child', ['flow' => 'development'])) }}">{{ $latestAssessment?->consented_at ? 'Review Plans & Payment Options' : 'Continue Your Support Journey' }} →</a><a href="{{ route('development.bookings') }}">View Provider Requests →</a></div></section>
     @elseif($page === 'settings')
         <section class="family-card"><h2>Account & Security</h2><p class="family-muted">Keep your contact details current and manage your account password.</p><div class="family-section-links"><a href="{{ route('account.profile.edit') }}">Edit My Profile & Password →</a>@if($user->account_type === 'Family')<a href="{{ route('account.family.documents') }}">Manage Private Documents →</a>@endif<a href="{{ route('development.home') }}">Manage Child Profiles →</a><a href="{{ route('contact') }}">Request Account Help →</a></div><form action="{{ route('logout') }}" method="POST" class="family-list-item">@csrf<button type="submit">Log Out</button></form></section>
     @else

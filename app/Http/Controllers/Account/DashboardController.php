@@ -20,8 +20,6 @@ class DashboardController extends Controller
     private const DASHBOARD_VIEWS = [
         'Individual' => 'account.individual-dashboard',
         'Family' => 'account.family-dashboard',
-        'Provider' => 'account.provider-dashboard',
-        'Institution' => 'account.institution-dashboard',
         'Partner / Other' => 'account.dashboard',
     ];
 
@@ -39,7 +37,7 @@ class DashboardController extends Controller
         $user->load('providerProfile');
 
         if ($user->account_type === 'Institution') {
-            return $this->institutionPortal($user, 'overview');
+            return $this->institutionPortal($user);
         }
 
         if ($user->account_type === 'Provider') {
@@ -62,28 +60,19 @@ class DashboardController extends Controller
             return redirect()->route('admin.dashboard');
         }
         abort_unless(in_array($user->account_type, ['Family', 'Partner / Other'], true), 403);
-        abort_unless(in_array($page, ['assessments', 'reports', 'payments', 'progress', 'settings', 'help'], true), 404);
+        abort_unless(in_array($page, ['assessments', 'reports', 'progress', 'settings', 'help'], true), 404);
 
         return view('account.sections', ['user' => $user, 'page' => $page] + $this->familyData($user));
     }
 
-    public function institutionSection(Request $request, string $section): View|RedirectResponse
-    {
-        $user = $request->user();
-        abort_unless($user->can('manage-institution'), 403);
-        abort_unless(in_array($section, ['payments'], true), 404);
-
-        return $this->institutionPortal($user, $section);
-    }
-
-    private function institutionPortal(User $user, string $section): View
+    private function institutionPortal(User $user): View
     {
         $supportMessages = $user->supportMessages()->with('sender')->latest()->limit(3)->get();
         $supportMessageCount = $user->supportMessages()->count();
 
-        $studentCount = $section === 'overview' ? $user->institutionStudents()->count() : null;
+        $studentCount = $user->institutionStudents()->count();
 
-        return view('account.institution-portal', compact('user', 'section', 'supportMessages', 'supportMessageCount', 'studentCount'));
+        return view('account.institution-portal', compact('user', 'supportMessages', 'supportMessageCount', 'studentCount'));
     }
 
     /** @return array<string, mixed> */

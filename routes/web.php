@@ -162,8 +162,7 @@ Route::middleware('auth')->group(function (): void {
         Route::post('/{conversation}/messages', [InstitutionInboxController::class, 'send'])->whereNumber('conversation')->middleware('throttle:30,1')->name('send');
         Route::get('/{conversation}/files/{message}', [InstitutionInboxController::class, 'download'])->whereNumber(['conversation', 'message'])->name('download');
     });
-    Route::get('/dashboard/institution/{section}', [AccountDashboardController::class, 'institutionSection'])->where('section', 'payments')->name('account.institution.section');
-    Route::get('/dashboard/{page}', [AccountDashboardController::class, 'section'])->where('page', 'assessments|reports|payments|progress|settings|help')->name('account.section');
+    Route::get('/dashboard/{page}', [AccountDashboardController::class, 'section'])->where('page', 'assessments|reports|progress|settings|help')->name('account.section');
     Route::put('/dashboard/profile', [AccountDashboardController::class, 'update'])->name('account.profile.update');
     Route::get('/dashboard/family/documents', [FamilyDocumentController::class, 'index'])->name('account.family.documents');
     Route::post('/dashboard/family/documents', [FamilyDocumentController::class, 'store'])->name('account.family.documents.store');
@@ -249,21 +248,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-admin'])
         Route::post('/invoices/{invoice}/payments', [AdminProviderWorkflowController::class, 'payment'])->whereNumber('invoice')->name('payments.store');
         Route::post('/engagements/{connection}/feedback', [AdminProviderWorkflowController::class, 'feedback'])->whereNumber('connection')->name('engagements.feedback');
     });
-    Route::get('/matches', [DashboardController::class, 'matches'])->name('matches');
-    Route::get('/transactions', [DashboardController::class, 'transactions'])->name('transactions');
-    Route::get('/payments', [DashboardController::class, 'payments'])->name('payments');
-    Route::get('/subscriptions', [DashboardController::class, 'subscriptions'])->name('subscriptions');
     Route::resource('solutions', SolutionController::class)->except(['show']);
     Route::get('/content', [SitePageAdminController::class, 'index'])->name('content');
     Route::get('/pages/{slug}/edit', [SitePageAdminController::class, 'editPage'])->name('pages.edit');
     Route::put('/pages/{slug}', [SitePageAdminController::class, 'updatePage'])->name('pages.update');
     Route::get('/content/{sitePage}/edit', [SitePageAdminController::class, 'edit'])->name('content.edit');
     Route::put('/content/{sitePage}', [SitePageAdminController::class, 'update'])->name('content.update');
-    Route::get('/reports', [DashboardController::class, 'reports'])->name('reports');
-    Route::get('/communications', [DashboardController::class, 'communications'])->name('communications');
-    Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
-    Route::get('/settings', [DashboardController::class, 'settings'])->name('settings');
-    Route::get('/audit-logs', [DashboardController::class, 'auditLogs'])->name('audit-logs');
 });
 
 require __DIR__.'/development.php';

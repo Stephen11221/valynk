@@ -3,6 +3,7 @@
 @section('title', 'Organisation Profile')
 @section('workspace')
     <section class="school-panel school-form-panel">
+        <p class="org-label">{{ $profile ? 'Profile & settings' : 'Organisation onboarding · Step 2 of 3' }}</p>
         <h1>{{ $profile ? 'Organisation Profile' : 'Set Up Your Organisation' }}</h1>
         <p>Enter the details VALYNK should use to contact your organisation about requests.</p>
 
