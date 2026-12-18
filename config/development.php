@@ -1,6 +1,46 @@
 <?php
 
 return [
+    'curricula' => [
+        'Kenyan Competency-Based Education' => ['Pre-primary 1', 'Pre-primary 2', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
+        'Kenyan 8-4-4' => ['Standard 1', 'Standard 2', 'Standard 3', 'Standard 4', 'Standard 5', 'Standard 6', 'Standard 7', 'Standard 8', 'Form 1', 'Form 2', 'Form 3', 'Form 4'],
+        'British / Cambridge' => ['Early years', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12', 'Year 13'],
+        'International Baccalaureate' => ['Early years', 'PYP', 'MYP', 'DP', 'CP'],
+        'American curriculum' => ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
+        'Montessori' => ['Early childhood', 'Lower elementary', 'Upper elementary', 'Adolescent'],
+        'Homeschooling' => ['Early years', 'Primary', 'Secondary', 'Other'],
+        'Vocational / technical' => ['Foundation', 'Intermediate', 'Advanced', 'Other'],
+        'Alternative / other' => ['Other'],
+        'Not currently enrolled' => ['Not applicable'],
+    ],
+    'workspace_navigation' => [
+        'Family' => [
+            'overview' => 'Overview',
+            'children' => 'My Children',
+            'learning-access' => 'Child Learning Access',
+            'personal' => 'My Personal Development',
+        ],
+        'Development' => [
+            'programs' => 'My Programs',
+            'assessments' => 'Assessments',
+            'reports' => 'My Reports',
+            'bookings' => 'Bookings',
+            'participation' => 'Participation',
+            'progress' => 'Progress & Feedback',
+        ],
+        'Commercial' => [
+            'subscription' => 'Subscription',
+            'payments' => 'Payments & Statements',
+            'referrals' => 'Referrals & Rewards',
+        ],
+        'Account' => [
+            'notifications' => 'Notifications',
+            'settings' => 'Account Settings',
+            'safeguarding' => 'Safeguarding & Data',
+            'support' => 'Help & Support',
+        ],
+    ],
+
     'connection' => [
         'reasons' => [
             'Build confidence and self-belief',

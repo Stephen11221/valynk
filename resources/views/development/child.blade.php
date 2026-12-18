@@ -1,5 +1,6 @@
+@php($inWorkspace = auth()->user()?->can('use-family-workspace'))
 @php($sectionedAssessment = $sectionedAssessment ?? false)
-@php($usesFamilyDashboard = in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
+@php($usesFamilyDashboard = !$inWorkspace && in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -17,16 +18,22 @@
 <script src="{{ asset('js/family-dashboard.js') }}?v={{ filemtime(public_path('js/family-dashboard.js')) }}" defer></script>
 @endif
     @if($sectionedAssessment) @include('development.partials.flow-styles') @endif
+@if ($inWorkspace)
+    @include('development.workspace.assets')
+@endif
 </head>
-<body class="connection-onboarding {{ $sectionedAssessment ? 'development-flow' : '' }} {{ $usesFamilyDashboard ? 'family-dashboard family-child-page' : '' }}">
+<body class="{{ $inWorkspace ? 'family-shell' : '' }} connection-onboarding {{ $sectionedAssessment ? 'development-flow' : '' }} {{ $usesFamilyDashboard ? 'family-dashboard family-child-page' : '' }}">
 @include('partials.navbar')
-@if($usesFamilyDashboard)
+@if ($inWorkspace)
+    @include('development.workspace.navigation', ['activePage' => 'children'])
+@elseif ($usesFamilyDashboard)
 @include('partials.workspace-menu', ['toggleClass' => 'family-menu-toggle', 'sidebarId' => 'family-sidebar'])
 @include('account.partials.dashboard-sidebar')
 @endif
+
 <a class="connection-skip" href="#connection-form">Skip to account form</a>
 <main class="connection-shell">
-    <a class="connection-close" href="{{ $sectionedAssessment ? route($register ? 'development.access' : 'development.home') : route('development.landing') }}" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+    <a class="connection-close" href="{{ $inWorkspace ? route('development.workspace', 'children') : ($sectionedAssessment ? route($register ? 'development.access' : 'development.home') : route('development.landing')) }}" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
     <aside class="connection-story" aria-label="Your selected solution">
         <a class="connection-brand" href="{{ route('home') }}"><x-valynk-logo /></a>
         <div class="connection-story-copy">
@@ -118,7 +125,9 @@
         </div>
     </section>
 </main>
-@include('partials.authenticated-chat')
+@unless ($inWorkspace)
+    @include('partials.authenticated-chat')
+@endunless
 @include('partials.footer')
 </body>
 </html>

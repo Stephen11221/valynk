@@ -777,3 +777,116 @@ html.solution-modal-open, .solution-modal-open body { overflow: hidden; }
         }
     }
 }
+
+/* Child development solution details */
+.journey-page .solution-dialog {
+    --dialog-accent: #006875;
+    --dialog-tint: #e1f3f3;
+    width: min(1120px, calc(100% - 32px));
+    border: 0;
+    border-radius: 20px;
+    color: #142c35;
+}
+.journey-page .solution-dialog--performance-confidence,
+.journey-page .solution-dialog--academic-learning { --dialog-accent: #995000; --dialog-tint: #fff2de; }
+.journey-page .solution-dialog--talent-ability { --dialog-accent: #7023a5; --dialog-tint: #f2e8fa; }
+.journey-page .solution-dialog--leadership-life { --dialog-accent: #346c22; --dialog-tint: #eaf4e2; }
+.journey-page .solution-dialog--digital-skills { --dialog-accent: #155da1; --dialog-tint: #e4f0fc; }
+.journey-page .solution-dialog--specialised-support { --dialog-accent: #a91e59; --dialog-tint: #fce9ef; }
+.journey-page .solution-dialog-close {
+    top: 16px;
+    width: 44px;
+    height: 44px;
+    margin: 16px 16px -60px 0;
+    color: #00141b;
+}
+.journey-page .solution-dialog-close:focus-visible { outline: 3px solid var(--dialog-accent); outline-offset: 3px; }
+.journey-page .solution-dialog-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    min-height: 0;
+    background: var(--dialog-tint);
+}
+.journey-page .solution-dialog-hero::after { display: none; }
+.journey-page .solution-dialog-image {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    max-height: 300px;
+    object-fit: contain;
+    object-position: center bottom;
+    mask-image: linear-gradient(90deg, transparent, #000 18%);
+}
+.journey-page .solution-dialog-intro {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: auto;
+    padding: 32px 0 32px 36px;
+}
+.journey-page .solution-dialog-label { margin-bottom: 14px; }
+.journey-page .solution-dialog-number {
+    flex-basis: 44px;
+    height: 44px;
+    background: var(--dialog-accent);
+    font-size: 17px;
+}
+.journey-page .solution-dialog-label p { margin: 0; color: var(--dialog-accent); font-size: 12px; font-weight: 800; letter-spacing: .05em; }
+.journey-page .solution-dialog-label span:not(.solution-dialog-number) { color: var(--dialog-accent); }
+.journey-page .solution-dialog-intro h2 {
+    margin: 0 0 12px;
+    color: #00141b;
+    font-size: clamp(26px, 2.8vw, 36px) !important;
+    letter-spacing: -.04em;
+}
+.journey-page .solution-dialog-intro > p { margin: 0; font-size: 16px; line-height: 1.55; }
+.journey-page .solution-dialog-tagline { display: none; }
+.journey-page .solution-overview {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: auto;
+    margin: 0;
+    padding: 24px 36px;
+    gap: 20px;
+    border-radius: 0;
+    background: #fff;
+}
+.journey-page .solution-overview-item { gap: 12px; }
+.journey-page .solution-overview-item + .solution-overview-item { padding-left: 20px; border-color: #e1e9e9; }
+.journey-page .solution-overview-icon { flex-basis: 40px; height: 40px; background: var(--dialog-tint); color: var(--dialog-accent); font-size: 18px; }
+.journey-page .solution-overview-item h3 { margin: 0 0 6px; color: #00141b; font-size: 16px; }
+.journey-page .solution-overview-item p { margin: 0; color: #405962; font-size: 14px; line-height: 1.5; }
+.journey-page .solution-dialog-body { gap: 16px; padding: 0 24px 24px; }
+.journey-page .solution-support { padding: 20px; background: var(--dialog-tint); }
+.journey-page .solution-support > h3 { margin: 0; color: #00141b; font-size: 22px; }
+.journey-page .solution-support > p { margin: 6px 0 16px; color: #405962; }
+.journey-page .solution-support-grid { gap: 10px; }
+.journey-page .solution-support-card { background: #fff; }
+.journey-page .solution-support-copy { padding: 16px; }
+.journey-page .solution-support-marker { gap: 12px; margin-bottom: 12px; color: var(--dialog-accent); }
+.journey-page .solution-support-marker span { width: 32px; height: 32px; background: var(--dialog-tint); }
+.journey-page .solution-support-marker i { font-size: 23px; }
+.journey-page .solution-support-copy h4 { min-height: 0; margin-bottom: 10px; padding: 0; color: #00141b; }
+.journey-page .solution-support-copy ul { padding-left: 18px; }
+.journey-page .solution-support-copy li { color: #405962; font-size: 14px; line-height: 1.45; }
+.journey-page .solution-connect { background: #f5f8fa; }
+.journey-page .solution-connect-icon { background: var(--dialog-tint); color: var(--dialog-accent); }
+.journey-page .solution-connect h3 { color: #00141b; }
+.journey-page .solution-connect-action { border-color: #d3e2e2; }
+.journey-page .solution-connect .solutions-button { background: #007d89; color: #fff; font-size: 16px; }
+.journey-page .solution-connect .solutions-button:hover { background: #005962; }
+@media (max-width: 760px) {
+    .journey-page .solution-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+    .journey-page .solution-dialog-hero { grid-template-columns: 1fr; padding: 0; }
+    .journey-page .solution-dialog-image { grid-column: 1; grid-row: 1; min-height: 0; height: 180px; mask-image: linear-gradient(180deg, #000 75%, transparent); }
+    .journey-page .solution-dialog-intro { grid-column: 1; grid-row: 2; padding: 16px 20px 20px; }
+    .journey-page .solution-dialog-intro h2 { font-size: 26px !important; }
+    .journey-page .solution-overview { grid-column: 1; grid-row: 3; gap: 16px; padding: 20px; }
+    .journey-page .solution-overview-item + .solution-overview-item { padding: 0; border: 0; }
+    .journey-page .solution-dialog-body { padding: 0 12px 12px; }
+    .journey-page .solution-support { padding: 16px; }
+}

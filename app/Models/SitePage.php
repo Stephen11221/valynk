@@ -69,6 +69,15 @@ class SitePage extends Model
     }
 
     /** @return array<string, array<string, mixed>> */
+    public static function familyPrograms(): array
+    {
+        $page = self::query()->firstWhere('slug', 'solutions');
+
+        return $page && ! $page->is_published ? [] :
+            array_diff_key(($page ?? new self)->publicSolutionDetails(), ['wellbeing' => true]);
+    }
+
+    /** @return array<string, array<string, mixed>> */
     public function publicSolutionDetails(): array
     {
         $solutions = array_filter(

@@ -1,4 +1,5 @@
-@php($familyJourney = !($screenPreview ?? false) && in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
+@php($inWorkspace = !($screenPreview ?? false) && auth()->user()?->can('use-family-workspace'))
+@php($familyJourney = !$inWorkspace && !($screenPreview ?? false) && in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -16,14 +17,26 @@
     @endif
     @include('development.partials.flow-styles')
     <script src="{{ asset('js/parent-journey.js') }}?v={{ filemtime(public_path('js/parent-journey.js')) }}" defer></script>
+@if ($inWorkspace)
+    @include('development.workspace.assets')
+@endif
 </head>
-<body class="assessment-page focused-assessment-page reference-journey-page development-flow {{ $familyJourney ? 'family-dashboard family-assessment-page' : '' }} @yield('body-class')">
+<body class="{{ $inWorkspace ? 'family-shell' : '' }} assessment-page focused-assessment-page reference-journey-page development-flow {{ $familyJourney ? 'family-dashboard family-assessment-page' : '' }} @yield('body-class')">
 <a class="connection-skip" href="#journey-form">Skip to form</a>
 @include('partials.navbar')
-@if($familyJourney)
+@if ($inWorkspace)
+    @include('development.workspace.navigation', ['activePage' => match (true) {
+        request()->routeIs('development.enquiry') => 'bookings',
+        request()->routeIs('development.matches', 'development.programme') => 'programs',
+        request()->routeIs('development.report') => 'reports',
+        request()->routeIs('development.plans') => 'subscription',
+        default => 'assessments',
+    }])
+@elseif ($familyJourney)
     @include('partials.workspace-menu', ['toggleClass' => 'family-menu-toggle', 'sidebarId' => 'family-sidebar'])
     @include('account.partials.dashboard-sidebar')
 @endif
+
 <main class="focus-shell {{ $familyJourney ? 'family-journey-shell' : '' }}">
     <aside class="focus-story"><img src="{{ asset('images/about/family.png') }}" alt="A parent supporting her child"><div><h2>@if($activeStage === 2 && !isset($journeySteps))Let’s<br>Get to Know<br><em>Your Child</em>@else Let’s<br>Understand<br><em>Better</em>@endif</h2><p>{{ $activeStage === 2 && !isset($journeySteps) ? 'Please share a few details about your child so we can personalise the assessment and recommend the right support.' : 'A few simple questions (3–5 minutes) to understand your child’s current situation so we can recommend the most relevant support.' }}</p></div></aside>
     <section class="focus-content" aria-labelledby="journey-title">
@@ -49,7 +62,9 @@
 </main>
 @if($screenPreview ?? false)<aside class="parent-preview-notice" aria-label="Preview status"><span>Sample journey · No payment or booking is made.</span><a href="{{ route('development.screens') }}">All pages <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></aside>@endif
 @yield('scripts')
-@include('partials.authenticated-chat')
+@unless ($inWorkspace)
+    @include('partials.authenticated-chat')
+@endunless
 @include('partials.footer')
 </body>
 </html>

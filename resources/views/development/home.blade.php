@@ -1,4 +1,4 @@
-@extends('layouts.account')
+@extends(auth()->user()?->can('use-family-workspace') ? 'development.workspace.flow' : 'layouts.account')
 @section('title', $showProgrammes ? 'Development Programmes' : 'My Children')
 @section('body-class', 'development-flow')
 @push('styles')
@@ -10,6 +10,9 @@
         <div><h1>{{ $showProgrammes ? 'Development Programmes' : 'My Children' }}</h1><p>{{ $showProgrammes ? 'Find recommended programmes and review saved enquiries for each child.' : 'Manage each child’s profile, assessment and programme enquiries.' }}</p></div>
         <a class="development-action" href="{{ $showProgrammes && $children->isNotEmpty() ? route('development.home') : route('development.child', ['flow' => 'development']) }}">{{ $showProgrammes && $children->isNotEmpty() ? 'Go to My Children' : '+ Add a Child' }}</a>
     </div>
+    @can('use-family-workspace')
+        <a class="development-action secondary" href="{{ route('development.workspace') }}">Open Family Workspace →</a>
+    @endcan
     @if (session('status'))
         <p class="development-notice" role="status">{{ session('status') }}</p>
     @endif

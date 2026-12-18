@@ -1,4 +1,4 @@
-@extends('layouts.account')
+@extends(auth()->user()?->can('use-family-workspace') ? 'development.workspace.flow' : 'layouts.account')
 @section('title', isset($package) ? 'Subscription Review & Payment' : 'Development Report Packages')
 @section('body-class', 'development-flow')
 @push('styles')
@@ -6,7 +6,7 @@
 @endpush
 @section('content')
 <div class="development-screen">
-    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('development.home') }}">My Children</a><a href="{{ route('development.report', $assessment) }}">Development Report</a><span>{{ isset($package) ? 'Payment Review' : 'Report Packages' }}</span></nav>
+    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ (auth()->user()?->can('use-family-workspace') ? route('development.workspace', 'children') : route('development.home')) }}">My Children</a><a href="{{ route('development.report', $assessment) }}">Development Report</a><span>{{ isset($package) ? 'Payment Review' : 'Report Packages' }}</span></nav>
     <h1>{{ isset($package) ? 'Subscription Review & Payment' : 'Development Report Packages' }}</h1>
     <p>Preview access options for {{ $assessment->child->name }}’s development report.</p>
     <div class="development-notice" role="status"><strong>Payment preview</strong><p>Payments and subscriptions are currently unavailable. No charge or activation will occur.</p></div>

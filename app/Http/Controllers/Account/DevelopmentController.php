@@ -42,6 +42,7 @@ class DevelopmentController extends Controller
             'image_description' => 'A family spending time together',
         ];
         $previousHero = [
+            'image_path' => 'images/child-development-hero.webp',
             'heading' => 'Unleash Your Child’s',
             'heading_accent' => 'Full Potential.',
             'introduction' => 'Help your child build the confidence, focus and resilience to thrive in school and everyday life.',

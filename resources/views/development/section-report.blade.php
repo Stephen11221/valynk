@@ -1,4 +1,4 @@
-@extends('layouts.account')
+@extends(auth()->user()?->can('use-family-workspace') ? 'development.workspace.flow' : 'layouts.account')
 @section('title', 'Development Report')
 @section('body-class', 'development-flow')
 @push('styles')
@@ -6,7 +6,7 @@
 @endpush
 @section('content')
 <div class="development-screen">
-    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('development.home') }}">My Children</a><span>{{ $assessment->child->name }}</span><span>Development Report</span></nav>
+    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ (auth()->user()?->can('use-family-workspace') ? route('development.workspace', 'children') : route('development.home')) }}">My Children</a><span>{{ $assessment->child->name }}</span><span>Development Report</span></nav>
     <div class="development-heading">
         <div><p class="development-eyebrow">Complimentary Summary</p><h1>{{ $assessment->child->name }}’s Development Report</h1></div>
         <div class="development-actions">

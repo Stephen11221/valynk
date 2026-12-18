@@ -1,10 +1,12 @@
-<dialog id="solution-{{ $key }}" class="solution-dialog tone-{{ $details['tone'] }}" aria-labelledby="solution-title-{{ $key }}">
+<dialog id="solution-{{ $key }}" class="solution-dialog solution-dialog--{{ $key }} tone-{{ $details['tone'] }}" aria-labelledby="solution-title-{{ $key }}">
     <button type="button" class="solution-dialog-close" data-solution-close aria-label="{{ $copy['solution_dialog']['close_label'] }}" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     <section class="solution-dialog-hero">
         @if($details['display_image_url'])
             <img class="solution-dialog-image" src="{{ $details['display_image_url'] }}" alt="" loading="lazy" referrerpolicy="no-referrer">
         @elseif($key === 'performance-confidence')
-            <img class="solution-dialog-image" src="{{ asset($copy['solution_dialog']['image_path']) }}" alt="" loading="lazy">
+            <img class="solution-dialog-image" src="{{ asset('images/development-flagship.webp') }}" alt="" loading="lazy">
+        @elseif(in_array($key, $programArt, true))
+            <img class="solution-dialog-image" src="{{ asset('images/development-'.$key.'.webp') }}" alt="" loading="lazy">
         @else
             <div class="solution-dialog-image solution-photo solution-photo-{{ $details['photo'] }}" aria-hidden="true"></div>
         @endif
@@ -50,7 +52,16 @@
         <section class="solution-connect">
             <span class="solution-connect-icon"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i></span>
             <div class="solution-connect-copy"><h3>{{ $copy['solution_dialog']['next_step_heading'] }}</h3><p>{{ $copy['solution_dialog']['next_step_description'] }}</p></div>
+            @if (request()->routeIs('development.landing') && $key !== 'wellbeing' && $details['cta_route'] === 'register')
+                <div class="solution-connect-action">
+                    <a class="solutions-button" href="{{ route('development.family.access', $key) }}">{{ auth()->check() ? 'Continue to dashboard' : $details['cta_label'] }}</a>
+                    @guest
+                        <p><a href="{{ route('development.family.access', [$key, 'step' => 'login']) }}">Already have an account? Sign in</a></p>
+                    @endguest
+                </div>
+            @else
             <div class="solution-connect-action"><a class="solutions-button" href="{{ route($details['cta_route'], $details['cta_route'] === 'get-connected' ? ['solution' => $key] : []) }}">{{ $details['cta_label'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><p>{{ $copy['solution_dialog']['next_step_duration'] }}</p></div>
+            @endif
         </section>
     </div>
 </dialog>

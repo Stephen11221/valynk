@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Account\DevelopmentController as Dev;
+use App\Http\Controllers\Account\FamilyAccessController;
+use App\Http\Controllers\Account\FamilyLearningController;
+use App\Http\Controllers\Account\FamilyWorkspaceController;
 use App\Http\Controllers\Account\ParentJourneyController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,6 +14,9 @@ Route::post('/development/screens/{screen}', [ParentJourneyController::class, 's
 Route::get('/get-connected', [Dev::class, 'getConnected'])->name('get-connected');
 Route::get('/solutions/performance-confidence', [Dev::class, 'landing'])->name('development.landing');
 Route::get('/development/login', [Dev::class, 'login'])->name('development.login');
+Route::view('/development/family-demo', 'development.workspace.demo')->name('development.demo');
+Route::get('/development/family/{solution}', [FamilyAccessController::class, 'show'])->name('development.family.access');
+Route::post('/development/family/{solution}', [FamilyAccessController::class, 'store'])->middleware(['guest', 'throttle:5,1'])->name('development.family.store');
 Route::get('/development/access', [Dev::class, 'access'])->name('development.access');
 Route::get('/development/sample-report', [Dev::class, 'sample'])->name('development.sample');
 Route::get('/development/sample-report.pdf', [Dev::class, 'samplePdf'])->name('development.sample.pdf');
@@ -20,6 +26,19 @@ Route::middleware('guest')->group(function () {
     Route::post('/development/register', [Dev::class, 'storeAccount'])->middleware('throttle:5,1')->name('development.register.store');
 });
 Route::middleware('auth')->prefix('development')->name('development.')->group(function () {
+    Route::middleware('can:use-family-workspace')->prefix('workspace')->group(function () {
+        Route::get('/{section?}', [FamilyWorkspaceController::class, 'show'])->name('workspace');
+        Route::patch('/learning/{connection}', [FamilyLearningController::class, 'access'])->whereNumber('connection')->name('workspace.access');
+        Route::get('/learning/{connection}', [FamilyLearningController::class, 'show'])->whereNumber('connection')->name('workspace.learner');
+        Route::patch('/participation/{connection}/activities/{activity}', [FamilyLearningController::class, 'completeActivity'])->whereNumber(['connection', 'activity'])->name('workspace.activity');
+        Route::post('/progress/{connection}/notes', [FamilyLearningController::class, 'store'])->whereNumber('connection')->middleware('throttle:30,1')->name('workspace.notes');
+        Route::patch('/notifications/{notification}/read', [FamilyWorkspaceController::class, 'readNotification'])->whereUuid('notification')->name('workspace.notification');
+        Route::post('/children', [FamilyWorkspaceController::class, 'storeChild'])->name('workspace.children.store');
+        Route::patch('/children/{child}/profile', [FamilyWorkspaceController::class, 'updateProfile'])->whereNumber('child')->name('workspace.profile');
+        Route::patch('/children/{child}', [FamilyWorkspaceController::class, 'updateChild'])->whereNumber('child')->name('workspace.child');
+        Route::post('/progress/{connection}/rating', [FamilyWorkspaceController::class, 'rate'])->whereNumber('connection')->name('workspace.rate');
+        Route::patch('/notifications/read', [FamilyWorkspaceController::class, 'readNotifications'])->name('workspace.read');
+    });
     Route::get('/', [Dev::class, 'home'])->name('home');
     Route::get('/children/create', [Dev::class, 'child'])->name('child');
     Route::post('/children', [Dev::class, 'storeChild'])->name('child.store');

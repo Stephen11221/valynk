@@ -65,7 +65,41 @@ class SitePageTest extends TestCase
         $this->get(route('development.landing'))->assertOk()
             ->assertSee('Every child has a unique')
             ->assertSee('Our Flagship Program')
+            ->assertSee(asset('images/development-flagship.webp'))
+            ->assertSee(asset('images/development-academic-learning.webp'))
             ->assertSee('data-solution-open="solution-performance-confidence"', false);
+    }
+
+    public function test_child_development_dialogs_use_the_selected_solution_artwork_and_respect_custom_images(): void
+    {
+        SitePage::query()->create([
+            'slug' => 'solutions',
+            'title' => 'Solutions',
+            'content' => ['solutions' => [
+                'academic-learning' => array_replace(config('solutions.academic-learning'), ['image_url' => 'https://example.test/academic.jpg']),
+            ]],
+            'is_published' => true,
+        ]);
+
+        $document = HTMLDocument::createFromString($this->get(route('development.landing'))->assertOk()->getContent(), LIBXML_NOERROR);
+
+        foreach ([
+            'performance-confidence' => asset('images/development-flagship.webp'),
+            'academic-learning' => 'https://example.test/academic.jpg',
+            'career-discovery' => asset('images/development-career-discovery.webp'),
+            'talent-ability' => asset('images/development-talent-ability.webp'),
+            'leadership-life' => asset('images/development-leadership-life.webp'),
+            'digital-skills' => asset('images/development-digital-skills.webp'),
+            'specialised-support' => asset('images/development-specialised-support.webp'),
+        ] as $key => $image) {
+            $card = $document->querySelector('#solution-card-'.$key);
+            $button = $card?->querySelector('[data-solution-open]');
+            $dialog = $document->querySelector('#solution-'.$key);
+
+            $this->assertSame('solution-'.$key, $button?->getAttribute('data-solution-open'));
+            $this->assertSame($image, $dialog?->querySelector('.solution-dialog-image')?->getAttribute('src'));
+            $this->assertSame(route('development.family.access', $key), $dialog?->querySelector('.solution-connect-action a')?->getAttribute('href'));
+        }
     }
 
     public function test_the_homepage_omits_the_process_and_trust_sections(): void
@@ -108,6 +142,8 @@ class SitePageTest extends TestCase
             ->assertSee('Assessments, Therapy &amp; Specialised Support', false);
 
         $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+        $this->assertSame(6, $document->querySelectorAll('#solutions .program-grid article')->length);
+        $this->assertNotNull($document->querySelector('#solutions + .account-strip'));
         $cardIds = [];
         foreach ($document->querySelectorAll('article.solution-card') as $card) {
             $cardIds[] = $card->getAttribute('id');
@@ -119,9 +155,9 @@ class SitePageTest extends TestCase
             'solution-card-career-discovery',
             'solution-card-talent-ability',
             'solution-card-leadership-life',
-            'solution-card-wellbeing',
             'solution-card-digital-skills',
             'solution-card-specialised-support',
+            'solution-card-wellbeing',
         ], $cardIds);
 
         $dialogCtas = [];
@@ -134,14 +170,14 @@ class SitePageTest extends TestCase
         }
 
         $this->assertSame([
-            'solution-performance-confidence' => ['href' => route('register'), 'label' => 'Create Account'],
-            'solution-academic-learning' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-performance-confidence' => ['href' => route('development.family.access', 'performance-confidence'), 'label' => 'Create Account'],
+            'solution-academic-learning' => ['href' => route('development.family.access', 'academic-learning'), 'label' => 'Create Account'],
             'solution-career-discovery' => ['href' => route('contact'), 'label' => 'Contact Support'],
-            'solution-talent-ability' => ['href' => route('register'), 'label' => 'Create Account'],
-            'solution-leadership-life' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-talent-ability' => ['href' => route('development.family.access', 'talent-ability'), 'label' => 'Create Account'],
+            'solution-leadership-life' => ['href' => route('development.family.access', 'leadership-life'), 'label' => 'Create Account'],
             'solution-wellbeing' => ['href' => route('register'), 'label' => 'Create Account'],
-            'solution-digital-skills' => ['href' => route('register'), 'label' => 'Create Account'],
-            'solution-specialised-support' => ['href' => route('register'), 'label' => 'Create Account'],
+            'solution-digital-skills' => ['href' => route('development.family.access', 'digital-skills'), 'label' => 'Create Account'],
+            'solution-specialised-support' => ['href' => route('development.family.access', 'specialised-support'), 'label' => 'Create Account'],
         ], $dialogCtas);
     }
 
@@ -316,7 +352,7 @@ class SitePageTest extends TestCase
 
         $this->get(route('development.landing'))
             ->assertSee('Every child has a unique')
-            ->assertSee(asset('images/child-development-hero.webp'))
+            ->assertSee(asset('images/development-learners.webp'))
             ->assertSee(asset('images/child-development-students.webp'))
             ->assertSee('Support built around your family’s needs.');
     }

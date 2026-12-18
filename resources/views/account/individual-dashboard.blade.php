@@ -11,6 +11,7 @@
     <p class="mt-2 max-w-2xl text-sm text-slate-200">Welcome, {{ $user->name }}. Explore support that fits you and manage your account details.</p>
     <div class="mt-6 flex flex-wrap gap-3">
         <a href="{{ route('development.landing') }}#solutions" class="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-300">Explore Child Development →</a>
+        <a href="{{ route('development.workspace') }}" class="rounded-lg border border-slate-500 px-5 py-2.5 text-sm font-semibold text-white">Family Workspace</a>
         <a href="{{ route('account.profile.edit') }}" class="rounded-lg border border-slate-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Edit my profile</a>
     </div>
 </section>

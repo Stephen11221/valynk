@@ -12,6 +12,8 @@ class DevelopmentConnection extends Model
 
     public const SCHEDULABLE_STATES = ['Accepted', 'Upcoming', 'Active', 'In Progress'];
 
+    protected $hidden = ['family_progress_notes', 'learning_enabled_at'];
+
     protected $fillable = [
         'user_id', 'provider_profile_id', 'development_child_id', 'status', 'match_evidence',
         'engagement_scope', 'engagement_started_at', 'engagement_completed_at', 'provider_saved_at', 'client_rating',
@@ -45,6 +47,8 @@ class DevelopmentConnection extends Model
     protected function casts(): array
     {
         return [
+            'learning_enabled_at' => 'immutable_datetime',
+            'family_progress_notes' => 'encrypted:array',
             'match_evidence' => 'array', 'engagement_started_at' => 'immutable_datetime',
             'engagement_completed_at' => 'immutable_datetime', 'provider_saved_at' => 'immutable_datetime',
         ];

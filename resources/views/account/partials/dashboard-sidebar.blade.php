@@ -4,6 +4,7 @@
     <nav>
         @foreach([
             ['house', 'Overview', route('dashboard')],
+            ...($user->can('use-family-workspace') ? [['people-roof', 'Family Workspace', route('development.workspace')]] : []),
             ['compass', 'Available Solutions', route('dashboard').'#available-solutions'],
             ['people-group', 'My Children', route('development.home')],
             ['clipboard-list', 'Child Assessments', route('account.section', 'assessments')],

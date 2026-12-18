@@ -19,7 +19,7 @@ class DevelopmentAssessmentSectionsTest extends TestCase
             ->assertSee('class="home-support-action" href="'.route('parent-support').'"', false);
         $this->get(route('development.landing'))
             ->assertSee('development journey.')
-            ->assertSee('class="home-support-action" href="'.route('development.register', ['flow' => 'development']).'"', false)
+            ->assertSee('class="home-support-action" href="'.route('development.family.access', 'performance-confidence').'"', false)
             ->assertSee(route('development.landing').'#solutions');
         $this->get(route('development.access'))->assertSee(route('development.login'))->assertSee(route('development.register', ['flow' => 'development']));
         $this->get(route('development.register', ['flow' => 'development']))->assertSee('Create Your VALYNK Account');

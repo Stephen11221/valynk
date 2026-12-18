@@ -27,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('manage-admin', fn (User $user): bool => (bool) $user->is_admin);
+        Gate::define('use-family-workspace', fn (User $user): bool => ! $user->is_admin && in_array($user->account_type, ['Family', 'Individual', 'Individual / Family'], true));
         Gate::define('use-institution-inbox', fn (User $user): bool => ! $user->is_admin && in_array($user->account_type, ['Institution', 'Provider', 'Family'], true));
         Gate::define('manage-institution', fn (User $user): bool => $user->account_type === 'Institution' && ! $user->is_admin);
         Gate::define('manage-school-workspace', fn (User $user): bool => $user->can('manage-admin') || $user->can('manage-institution'));

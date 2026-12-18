@@ -1,5 +1,6 @@
+@php($inWorkspace = auth()->user()?->can('use-family-workspace'))
 @php($focusedAssessment = $step === 1)
-@php($usesFamilyDashboard = !$focusedAssessment && in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
+@php($usesFamilyDashboard = !$inWorkspace && !$focusedAssessment && in_array(auth()->user()?->account_type, ['Family', 'Partner / Other'], true))
 @php($checkoutPage = $checkoutPage ?? false)
 @php($plansPage = $plansPage ?? false)
 @php($journeyStage = $step === 5 ? 4 : ($step === 4 ? 3 : 2))
@@ -20,19 +21,25 @@
 <link rel="stylesheet" href="{{ asset('css/family-dashboard.css') }}?v={{ filemtime(public_path('css/family-dashboard.css')) }}">
 <script src="{{ asset('js/family-dashboard.js') }}?v={{ filemtime(public_path('js/family-dashboard.js')) }}" defer></script>
 @endif
+@if ($inWorkspace)
+    @include('development.workspace.assets')
+@endif
 </head>
-<body class="{{ $focusedAssessment ? 'focused-assessment-page' : '' }} {{ $usesFamilyDashboard ? 'family-dashboard family-assessment-page' : '' }} assessment-page {{ $step === 2 ? 'assessment-needs-page' : ($step >= 3 ? 'assessment-support-page'.($step === 4 ? ' assessment-child-page' : ($step === 5 ? ' assessment-review-page'.($plansPage ? ' assessment-plans-page'.($checkoutPage ? ' assessment-checkout-page' : '') : '') : '')) : '') }}">
+<body class="{{ $inWorkspace ? 'family-shell' : '' }} {{ $focusedAssessment ? 'focused-assessment-page' : '' }} {{ $usesFamilyDashboard ? 'family-dashboard family-assessment-page' : '' }} assessment-page {{ $step === 2 ? 'assessment-needs-page' : ($step >= 3 ? 'assessment-support-page'.($step === 4 ? ' assessment-child-page' : ($step === 5 ? ' assessment-review-page'.($plansPage ? ' assessment-plans-page'.($checkoutPage ? ' assessment-checkout-page' : '') : '') : '')) : '') }}">
 @include('partials.navbar')
-@if($usesFamilyDashboard)
+@if ($inWorkspace)
+    @include('development.workspace.navigation', ['activePage' => $checkoutPage ? 'payments' : ($plansPage ? 'subscription' : 'assessments')])
+@elseif ($usesFamilyDashboard)
 @include('partials.workspace-menu', ['toggleClass' => 'family-menu-toggle', 'sidebarId' => 'family-sidebar'])
 @include('account.partials.dashboard-sidebar')
 @endif
+
 <a class="connection-skip" href="#assessment-form">Skip to assessment</a>
 @if($focusedAssessment)
 @include('development.assessment-focused')
 @else
 <main class="connection-shell assessment-shell">
-    <a class="connection-close" href="{{ route('development.home') }}" aria-label="Close and return to your dashboard"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+    <a class="connection-close" href="{{ $inWorkspace ? route('development.workspace', $plansPage ? 'subscription' : 'assessments') : route('development.home') }}" aria-label="Close and return to your dashboard"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
     <aside class="connection-story assessment-story">
         <a class="connection-brand" href="{{ route('home') }}"><x-valynk-logo /></a>
         <div class="connection-story-copy">
@@ -111,7 +118,9 @@
 @if(!empty($registeredSolutionTitle))
     @include('development.account-ready')
 @endif
-@include('partials.authenticated-chat')
+@unless ($inWorkspace)
+    @include('partials.authenticated-chat')
+@endunless
 @include('partials.footer')
 </body>
 </html>

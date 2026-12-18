@@ -1,4 +1,4 @@
-@extends('layouts.account')
+@extends(auth()->user()?->can('use-family-workspace') ? 'development.workspace.flow' : 'layouts.account')
 @section('title', 'Personalised Development Starter Plan')
 @section('body-class', 'development-flow')
 @push('styles')
@@ -7,7 +7,7 @@
 @section('content')
 <div class="development-screen">
     <div class="development-plan-top">
-        <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Homepage</a><a href="{{ route('development.home') }}">My Children</a><a href="{{ route('development.report', $assessment) }}">Development Report</a><span>Starter Plan</span></nav>
+        <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Homepage</a><a href="{{ (auth()->user()?->can('use-family-workspace') ? route('development.workspace', 'children') : route('development.home')) }}">My Children</a><a href="{{ route('development.report', $assessment) }}">Development Report</a><span>Starter Plan</span></nav>
         <div class="development-heading">
             <div><p class="development-eyebrow">Suggested 12-week plan</p><h1>{{ $assessment->child->name }}’s Personalised Development Starter Plan</h1></div>
             <div class="development-actions">

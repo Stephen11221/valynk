@@ -1,4 +1,4 @@
-@extends('layouts.account')
+@extends(auth()->user()?->can('use-family-workspace') ? 'development.workspace.flow' : 'layouts.account')
 @section('title', $section === 4 ? 'Assessment Review' : 'Child Development Assessment')
 @section('body-class', 'development-flow')
 @push('styles')
@@ -12,10 +12,10 @@
     $completed = count($answers);
     $questionCount = array_sum(array_map(fn ($item) => count($item['questions']), $sections));
     $review = $section === 4;
-    $previous = $section > 1 ? route('development.sections', [$child, $section - 1]) : route('development.home');
+    $previous = $section > 1 ? route('development.sections', [$child, $section - 1]) : (auth()->user()?->can('use-family-workspace') ? route('development.workspace', 'children') : route('development.home'));
 @endphp
 <div class="development-screen">
-    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('development.home') }}">My Children</a><span>{{ $child->name }}</span><span>{{ $review ? 'Review' : 'Assessment' }}</span></nav>
+    <nav class="development-breadcrumb" aria-label="Breadcrumb"><a href="{{ (auth()->user()?->can('use-family-workspace') ? route('development.workspace', 'children') : route('development.home')) }}">My Children</a><span>{{ $child->name }}</span><span>{{ $review ? 'Review' : 'Assessment' }}</span></nav>
     <h1>{{ $review ? 'Assessment Review & Submission' : 'Mindset, Behaviour & Performance Assessment' }}</h1>
     <p>{{ $review ? 'Review your answers, choose your priorities and submit the assessment.' : 'Tell us what you observe about your child’s mindset, behaviour and learning habits.' }}</p>
 

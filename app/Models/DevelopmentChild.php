@@ -13,11 +13,11 @@ class DevelopmentChild extends Model
 {
     protected $fillable = ['user_id', 'name', 'age', 'grade', 'school', 'solution', 'pwd_status', 'pwd_details', 'support_notes'];
 
-    protected $hidden = ['pwd_status', 'pwd_details', 'support_notes'];
+    protected $hidden = ['learning_profile', 'pwd_status', 'pwd_details', 'support_notes'];
 
     protected function casts(): array
     {
-        return ['pwd_status' => 'encrypted', 'pwd_details' => 'encrypted', 'support_notes' => 'encrypted'];
+        return ['learning_profile' => 'encrypted:array', 'pwd_status' => 'encrypted', 'pwd_details' => 'encrypted', 'support_notes' => 'encrypted'];
     }
 
     /** @return HasMany<DevelopmentAssessment, $this> */
