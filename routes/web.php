@@ -36,6 +36,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SitePageController::class, 'show'])->defaults('slug', 'home')->name('home');
 
 Route::get('/about', [SitePageController::class, 'show'])->defaults('slug', 'about')->name('about');
+Route::view('/complimentary-child-development', 'complimentary-child-development')->name('complimentary-child-development');
+Route::view('/referrals-linkages', 'referrals-linkages')->name('referrals-linkages');
+Route::view('/our-theory-of-change', 'theory-of-change')->name('theory-of-change');
+Route::permanentRedirect('/how-it-works', '/our-theory-of-change')->name('how-it-works');
+Route::view('/knowledge-base', 'knowledge-base')->name('knowledge-base');
+Route::permanentRedirect('/pricing', '/knowledge-base#kb-topic-payments')->name('pricing');
 
 Route::permanentRedirect('/families', '/solutions/performance-confidence')->name('families');
 

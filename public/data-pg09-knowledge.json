@@ -1,0 +1,1080 @@
+{
+  "version": 3,
+  "topics": [
+    {
+      "id": "getting-started",
+      "title": "Getting started",
+      "description": "What VALYNK does, who it serves and where to begin.",
+      "icon": "compass",
+      "source": "PG-07; PG-08; CD-01–05",
+      "questions": [
+        {
+          "id": "getting-started-01",
+          "question": "What is VALYNK?",
+          "answer": "VALYNK connects children, parents, adults and institutions with suitable development programs and expertise. Its focus is connecting people to the right support, building capabilities and reviewing progress, rather than simply listing providers.",
+          "route": "/about"
+        },
+        {
+          "id": "getting-started-02",
+          "question": "Who can use VALYNK?",
+          "answer": "Parents and authorised guardians, adults seeking their own support, authorised school and organisation representatives, and eligible adult referral partners. Approved providers receive separate Admin-created accounts.",
+          "route": "/about#who-we-connect"
+        },
+        {
+          "id": "getting-started-03",
+          "question": "Where should I start as a parent?",
+          "answer": "Explore Child Development, review the flagship intervention, then create or sign into your own family account. Add the child, review consent and eligibility, and follow the appropriate development pathway.",
+          "route": "/#journeys"
+        },
+        {
+          "id": "getting-started-04",
+          "question": "What is the VALYNK LINK methodology?",
+          "answer": "Learn: understand needs. Identify: match the right program and expertise. Nurture: develop capabilities and reinforce practice. Keep Growing: review, adapt and progress. These four steps retain the detailed operational intervention workflow.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "getting-started-05",
+          "question": "Why is VALYNK different from a directory?",
+          "answer": "Discovery is followed by appropriate assessment, suitability review, program matching and structured delivery where applicable. Development progress is reviewed against agreed goals; matching does not guarantee results.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "getting-started-06",
+          "question": "Do I need an account to explore?",
+          "answer": "No. Public pages and knowledge articles can be explored without registration. Personal profiles, requests, assessment records, bookings, reports and earnings belong in the appropriate secure account.",
+          "route": "/account?mode=register"
+        },
+        {
+          "id": "getting-started-07",
+          "question": "Can I use more than one VALYNK pathway?",
+          "answer": "Yes, where suitable. A parent can seek child development and personal support, and eligible verified users can opt into referrals. Institutional and provider access requires separate authorisation; one role does not automatically grant another.",
+          "route": "/parent-adult-support"
+        },
+        {
+          "id": "getting-started-08",
+          "question": "Is VALYNK a school or an emergency service?",
+          "answer": "VALYNK is a development and matching platform, not a replacement for a school, urgent medical care or an emergency response service. It can help users explore suitable support within the scope of published programs.",
+          "route": "/about"
+        }
+      ]
+    },
+    {
+      "id": "child-development",
+      "title": "Child development & ages",
+      "description": "Flagship intervention, eligibility, school performance and family expectations.",
+      "icon": "child",
+      "source": "PG-00; PG-01A; CD-06–12; IR-01 catalogue",
+      "questions": [
+        {
+          "id": "child-development-01",
+          "question": "What is the flagship Mindset, Behaviour & Performance Development program?",
+          "answer": "The foundational pathway addresses the human capabilities behind learning and lifelong growth: mindset, habits, attention, confidence, emotional self-management, personal responsibility and healthy digital habits. It complements rather than replaces education.",
+          "route": "/#journeys",
+          "keywords": "mbp flagship underperforming"
+        },
+        {
+          "id": "child-development-02",
+          "question": "What ages are suitable for BrightStart?",
+          "answer": "BrightStart is the recorded VAL-01 flagship track for ages 5–11. Its age-appropriate focus is foundational attitudes, habits, confidence and self-management. Delivery details depend on the approved intake.",
+          "route": "/#journeys",
+          "keywords": "5 6 7 8 9 10 11 primary"
+        },
+        {
+          "id": "child-development-03",
+          "question": "What ages are suitable for Potential Unlocked?",
+          "answer": "Potential Unlocked is the recorded VAL-01 track for ages 12–18. It focuses on age-appropriate independence, responsibility, mindset and performance capabilities. The published intake must confirm eligibility and delivery details.",
+          "route": "/#journeys",
+          "keywords": "12 13 14 15 16 17 18 teenager adolescent"
+        },
+        {
+          "id": "child-development-04",
+          "question": "What if my child is 18?",
+          "answer": "Although Potential Unlocked includes age 18 in its catalogue age band, the guardian-led child profile and assessment are for people younger than 18. At 18, use an independent adult account and personal consent; confirm the appropriate intake and account pathway before payment.",
+          "route": "/contact",
+          "keywords": "adult eighteen birthday eligibility"
+        },
+        {
+          "id": "child-development-05",
+          "question": "Can children younger than five enroll?",
+          "answer": "The recorded flagship catalogue starts at age five; its guardian-led assessment has no validated pathway below five. Ask about age-appropriate support rather than enrolling an ineligible child.",
+          "route": "/contact",
+          "keywords": "under 5 preschool toddler"
+        },
+        {
+          "id": "child-development-06",
+          "question": "Does the program suit a child who performs well already?",
+          "answer": "It can support proactive capability development, not just academic difficulties. Suitability depends on the child's goals, age, context and the actual program scope.",
+          "route": "/#journeys"
+        },
+        {
+          "id": "child-development-07",
+          "question": "What if my child lacks focus, motivation or confidence?",
+          "answer": "Explore the flagship pathway for building helpful learning habits, self-belief, self-management and responsibility. A matching review helps identify suitable support; these concerns alone do not establish a diagnosis.",
+          "route": "/#journeys"
+        },
+        {
+          "id": "child-development-08",
+          "question": "Does my child need to change schools or take extra tuition?",
+          "answer": "Not necessarily. The flagship program addresses underlying development capabilities. Academic tutoring or specialist intervention may still be appropriate when indicated; consider these separately.",
+          "route": "/complimentary-child-development"
+        },
+        {
+          "id": "child-development-09",
+          "question": "Can siblings enroll together?",
+          "answer": "A family account can manage more than one eligible child. Each child has a separate profile, assessment and premium report unlock. Program enrollment and its charges are handled separately for each selected booking. See the report-unlocking discounts for families.",
+          "route": "#kb-q-payments-02"
+        },
+        {
+          "id": "child-development-10",
+          "question": "What is expected from my child?",
+          "answer": "Age-appropriate participation, attendance, respectful engagement and practice of agreed activities. Support and accessibility needs should inform the approach rather than treating all learners identically.",
+          "route": "#kb-topic-delivery"
+        },
+        {
+          "id": "child-development-11",
+          "question": "What is expected from a parent or guardian?",
+          "answer": "Provide accurate information, valid authority and consent; encourage participation and practical reinforcement, communicate concerns appropriately and review progress. Adult support is available as a complementary pathway.",
+          "route": "/parent-adult-support"
+        }
+      ]
+    },
+    {
+      "id": "complementary",
+      "title": "Complimentary child programs",
+      "description": "Six additional pathways, matching, suitability and specialist support.",
+      "icon": "layers",
+      "source": "PG-02 route contract and program cards",
+      "questions": [
+        {
+          "id": "complementary-01",
+          "question": "What are complimentary child development programs?",
+          "answer": "Six complementary pathways extend the flagship program to specific strengths and needs. They are not all free merely because the public navigation uses the name ‘Complimentary Child Development’. Each service has its own suitability and commercial terms.",
+          "route": "/complimentary-child-development"
+        },
+        {
+          "id": "complementary-02",
+          "question": "What is Academic, Learning & Excellence?",
+          "answer": "Support for targeted learning gaps, study techniques, academic understanding and effective learning practices. Relevant subjects, formats and fees depend on the selected service.",
+          "route": "/complimentary-child-development#academic-learning",
+          "keywords": "VAL-02 tuition homework study"
+        },
+        {
+          "id": "complementary-03",
+          "question": "What is Career Discovery, Education & Future Direction?",
+          "answer": "Age-appropriate exploration of interests, strengths, learning and education pathways to support informed future decisions.",
+          "route": "/complimentary-child-development#career-discovery",
+          "keywords": "VAL-03 career guidance"
+        },
+        {
+          "id": "complementary-04",
+          "question": "What is Talent & Ability Development?",
+          "answer": "Opportunities to discover, practise and nurture individual strengths and talents through suitable development experiences.",
+          "route": "/complimentary-child-development#talent-development",
+          "keywords": "VAL-04"
+        },
+        {
+          "id": "complementary-05",
+          "question": "What is Leadership & Life Capabilities?",
+          "answer": "Support for communication, responsibility, decision-making, teamwork and independence, appropriate to age and need.",
+          "route": "/complimentary-child-development#leadership-life-capabilities",
+          "keywords": "VAL-05"
+        },
+        {
+          "id": "complementary-06",
+          "question": "What is Digital & Future Skills?",
+          "answer": "Appropriate digital literacy, computational thinking, creativity, innovation and practical problem-solving opportunities. Actual content, equipment and ages are specified by the offering.",
+          "route": "/complimentary-child-development#digital-future-skills",
+          "keywords": "VAL-06 coding AI robotics"
+        },
+        {
+          "id": "complementary-07",
+          "question": "What is Assessments, Therapy & Specialised Support?",
+          "answer": "A pathway to appropriate professional assessment or individualised specialist support when needed. Qualified professionals determine scope, suitability and consent; the general VALYNK development assessment is not a clinical diagnosis.",
+          "route": "/complimentary-child-development#specialised-support",
+          "keywords": "VAL-07 therapist"
+        },
+        {
+          "id": "complementary-08",
+          "question": "Are the six programs suitable for every age?",
+          "answer": "No universal age limits have been confirmed for these six categories. The actual provider, offering and intake determine age, prerequisites and suitability. Review the specific program before booking.",
+          "route": "/complimentary-child-development"
+        },
+        {
+          "id": "complementary-09",
+          "question": "Must my child complete the flagship program first?",
+          "answer": "The flagship is the main foundational entry point, but complementary support should be recommended according to need, suitability and the relevant program rules. Do not delay necessary specialist support solely to complete another program.",
+          "route": "/complimentary-child-development"
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "Assessments, reports & matching",
+      "description": "Age-specific assessment, report access and recommendations.",
+      "icon": "clipboard",
+      "source": "CD-06–11; VAL01_review_matrix.json; coverage policy",
+      "questions": [
+        {
+          "id": "assessment-01",
+          "question": "Why is assessment useful?",
+          "answer": "It helps identify strengths, development priorities and starting points using appropriate information. Results guide discussion and matching; they do not replace professional judgment or prove a child's ability.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "assessment-02",
+          "question": "Who completes the guardian-led child assessment?",
+          "answer": "An authorised parent or guardian with current consent completes the age-appropriate form for an eligible child. The planned question bank uses 12 guardian items; assessment instrument and interpretation require production validation.",
+          "route": "/account?mode=register"
+        },
+        {
+          "id": "assessment-03",
+          "question": "What are the assessment age bands?",
+          "answer": "The guardian-led assessment design uses 5–7, 8–11, 12–14 and 15–17 years. At 18 the person must consent through their own adult account. The assessment bands are not separate flagship program tracks.",
+          "route": "#kb-topic-child-development",
+          "keywords": "age band ages 05-07 08-11 12-14 15-17"
+        },
+        {
+          "id": "assessment-04",
+          "question": "What information do I need to provide?",
+          "answer": "A child's identity and date of birth, your guardian relationship and current authority/consent, with appropriate education or support context. Optional contextual fields should not be used to collect unrelated sensitive information.",
+          "route": "/account?mode=register"
+        },
+        {
+          "id": "assessment-05",
+          "question": "Can I pause before completing an assessment?",
+          "answer": "The designed protected workflow supports saving and resuming one active draft for an eligible child; a submitted assessment is a preserved snapshot. The live account must confirm its current functionality.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "assessment-06",
+          "question": "Is the assessment a medical or psychological diagnosis?",
+          "answer": "No. General program assessment supports informed development decisions. It is not a validated clinical diagnostic test, clinical opinion or medical advice. Specialist assessment must be handled within a qualified professional's scope.",
+          "route": "/complimentary-child-development#specialised-support"
+        },
+        {
+          "id": "assessment-07",
+          "question": "What is the complimentary assessment preview?",
+          "answer": "A complimentary findings preview presents relevant development dimensions and observations. Each eligible child's full report can be unlocked separately after the assessment is submitted and the unlocking payment is confirmed. This is not a charge for booking a program.",
+          "route": "#kb-q-payments-02"
+        },
+        {
+          "id": "assessment-08",
+          "question": "What does the full report include?",
+          "answer": "The full child development report provides detailed assessment findings, a complete evidence-linked view of reported strengths and development priorities, relevant limitations and proposed practical development guidance. One paid unlock applies to the child's applicable submitted report without a recurring fee. Programme enrollment is a separate purchase.",
+          "route": "#kb-q-payments-03"
+        },
+        {
+          "id": "assessment-09",
+          "question": "Will my child receive an automatic program recommendation?",
+          "answer": "Unlocking a report gives access to a more informed development pathway. Matching considers age, relevant findings, evidence sufficiency, current consent and profile, appropriate review and available eligible options. A recommendation does not book or pay for a program.",
+          "route": "/#journeys"
+        },
+        {
+          "id": "assessment-10",
+          "question": "Can I take a new assessment later?",
+          "answer": "Where appropriate, reassessment supports progress review. Access to a different submitted full report requires a separate purchase when a new report is selected. The applicable fee for the new report is shown before purchase; there is no recurring charge for the report already unlocked.",
+          "route": "#kb-topic-delivery"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Report unlocking, payments & fees",
+      "description": "Child premium benefits, report-unlocking discounts, separate booking and payments.",
+      "icon": "wallet",
+      "source": "Owner PG-09 revision 2; CD-09–11 recoverable report and matching policy; CD-13–14; PG-03 private support",
+      "questions": [
+        {
+          "id": "payments-01",
+          "question": "Is it free to look around VALYNK?",
+          "answer": "Public browsing and the complimentary findings preview do not require a program booking. Adding a child creates a separate profile, not a payment or enrollment. A distinct unlocking charge applies when you choose to open that child's full assessment report. Paid programs and other services are booked separately.",
+          "route": "#kb-topic-assessment"
+        },
+        {
+          "id": "payments-02",
+          "question": "What does it cost to unlock a child's full report?",
+          "answer": "The first eligible student's full report costs KSh 150 to unlock. Each additional eligible student in the same family account costs KSh 100 to unlock one full report, including four or more children. This is a one-time child-specific report unlock, not a subscription or program enrollment. Only a newly purchased report creates another report charge.",
+          "route": "/account?mode=register",
+          "keywords": "premium child full report unlock family sibling discount one-time no annual subscription KES KSh 150 250 350 450 550 100",
+          "feeTable": {
+            "caption": "One-time full report unlocking fees",
+            "columns": [
+              "Children in the family",
+              "Total for one report each",
+              "Family saving"
+            ],
+            "rows": [
+              [
+                "1 child",
+                "KSh 150",
+                "—"
+              ],
+              [
+                "2 children",
+                "KSh 250",
+                "KSh 50"
+              ],
+              [
+                "3 children",
+                "KSh 350",
+                "KSh 100"
+              ],
+              [
+                "4 children",
+                "KSh 450",
+                "KSh 150"
+              ],
+              [
+                "5 children",
+                "KSh 550",
+                "KSh 200"
+              ]
+            ],
+            "note": "First child KSh 150; every additional child KSh 100, including six or more. Saves KSh 50 per additional child compared with KSh 150 individually. No recurring fee for an unlocked report; program booking is charged separately."
+          }
+        },
+        {
+          "id": "payments-03",
+          "question": "What benefits does the child premium account package unlock?",
+          "answer": "Each eligible student's one-time premium report unlock opens the child-specific full report and the informed development pathway linked to it. It does not buy enrollment or automatically authorise additional paid services. The child premium package includes:",
+          "route": "/account?mode=register",
+          "keywords": "premium account package benefits child full report access recommendations guidance",
+          "benefits": [
+            "One full detailed report for the selected child's applicable submitted assessment.",
+            "Complete reported strengths and development priorities, with relevant dimension findings and evidence links.",
+            "Development suggestions linked to reported priorities, with practical next steps for parents.",
+            "Clear limitations and context to support informed decisions rather than clinical diagnosis.",
+            "Secure owner-authorised report access, saved assessment history and a printable report, subject to applicable access terms.",
+            "Access to suitable program recommendations or next-step options when profile, consent, report entitlement, evidence, review and availability requirements are satisfied."
+          ]
+        },
+        {
+          "id": "payments-04",
+          "question": "How do report-unlocking discounts work as I add more children?",
+          "answer": "The family total for one full report per child is KSh 150 for the first child plus KSh 100 for each additional distinct eligible child, with no three-child cap. Two children total KSh 250, three KSh 350, four KSh 450 and five KSh 550. Each extra child saves KSh 50 versus an individual unlock. Previously paid reports are not charged again. A different or new report is purchased separately; its applicable fee must be confirmed before purchase.",
+          "route": "#kb-q-payments-02"
+        },
+        {
+          "id": "payments-05",
+          "question": "Where can I see the official child program fees?",
+          "answer": "Official program fees for BrightStart, Potential Unlocked and other child programs are displayed only during booking for the selected published intake or service. Review the fee, any applicable discount, included services and total before confirming. Unlocking a full report is a separate charge and does not include program enrollment.",
+          "route": "/#journeys",
+          "keywords": "program fee cost price booking tuition catalogue official"
+        },
+        {
+          "id": "payments-06",
+          "question": "Does an unlocked report pay for or reduce a program booking?",
+          "answer": "No. Report unlocking and program enrollment are separate purchases. Any applicable program family discount or offer is calculated and shown in the actual booking quote; it is not the report-unlocking discount. A valid full report does not automatically reserve a seat, pay tuition or confirm a booking.",
+          "route": "#kb-topic-delivery",
+          "keywords": "sibling discount family programme fees separate report unlock payment booking"
+        },
+        {
+          "id": "payments-07",
+          "question": "Can I pay a deposit or in installments?",
+          "answer": "No standard deposit or installment rule has been confirmed for this public release. Only use installment or reservation options explicitly offered in the approved intake and secure checkout.",
+          "route": "/contact"
+        },
+        {
+          "id": "payments-08",
+          "question": "Where do I see fees for complimentary child programs?",
+          "answer": "The official fee for a selected complementary program appears at its booking stage, after the appropriate offering, suitability, scope and availability are established. The name Complimentary Child Development describes complementary support; it does not imply every service is free.",
+          "route": "/complimentary-child-development"
+        },
+        {
+          "id": "payments-09",
+          "question": "What do masterclasses and specialised private support cost?",
+          "answer": "A Single Masterclass is KSh 200. The Growth Pass costs KSh 1,000 for six masterclass credits (one free credit, saving KSh 200 against six single bookings). Schools, employers and organisations may enquire about the Group Impact Pass for bulk credits. Specialised private support has no flat public rate: it is quoted by assessed intensity and agreed scope. Review and accept the quote before any payment.",
+          "route": "#kb-topic-webinars",
+          "keywords": "masterclasses webinars price fees KSh KES 200 1000 growth pass group impact pass personalised private special support intensity quote"
+        },
+        {
+          "id": "payments-10",
+          "question": "How are school and organisation fees confirmed?",
+          "answer": "Charges are based on the selected request, agreed delivery scope and proposal. The official amount is confirmed in the relevant institutional booking, authorised request or proposal, not published as a general public tariff.",
+          "route": "/contact"
+        },
+        {
+          "id": "payments-11",
+          "question": "Which payment methods are available?",
+          "answer": "Use only payment instructions presented by the verified VALYNK checkout or approved invoice. No live payment provider, paybill or banking details are asserted on this Knowledge Base. Never send funds to an unsolicited personal number.",
+          "route": "/account?mode=login",
+          "keywords": "M-Pesa mpesa bank card mobile money"
+        },
+        {
+          "id": "payments-12",
+          "question": "How is my payment confirmed?",
+          "answer": "A pending report-unlock order or program booking is not a confirmed payment. Payment verification must match the correct order reference, amount, currency and provider status. An approved report-unlock payment enables the relevant report entitlement; a verified program payment confirms enrollment only after the relevant reservation and eligibility checks.",
+          "route": "/account?mode=login",
+          "keywords": "receipt transaction reference pending separate unlock booking"
+        },
+        {
+          "id": "payments-13",
+          "question": "What if payment is pending, failed or duplicated?",
+          "answer": "Check the order in your account and retain the payment reference. Do not blindly pay again: ask support to reconcile the transaction against the intended order. Only confirmed payment establishes payment status.",
+          "route": "/contact"
+        },
+        {
+          "id": "payments-14",
+          "question": "Can I cancel, obtain a refund or transfer fees?",
+          "answer": "Review the cancellation and refund terms stated for the specific order or intake and submit an account support request. No blanket refund, credit or transfer entitlement is confirmed. Any approved adjustment must be reconciled to the original payment.",
+          "route": "/contact",
+          "keywords": "refund cancellation refund policy"
+        },
+        {
+          "id": "payments-15",
+          "question": "Does unlocking a full report create a recurring charge?",
+          "answer": "No. The full-report unlocking fee is a one-time purchase for the selected child's applicable report. There is no monthly or annual recurring charge for that same unlocked report. A new or reassessment report is purchased separately at the applicable confirmed fee. Account access and retention remain subject to the applicable service and privacy terms.",
+          "route": "/account?mode=login",
+          "keywords": "one-time report unlock no recurring renewal subscription annual reassessment"
+        },
+        {
+          "id": "payments-16",
+          "question": "Can approved referral commissions offset my child's program fee?",
+          "answer": "This is a planned redemption option alongside cash withdrawal. Only approved available earnings may be applied, subject to eligibility, terms and financial verification. Unapproved referrals do not reduce a bill.",
+          "route": "/referrals-linkages#referral-earnings"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Enrollment, delivery & progress",
+      "description": "Booking, confirmed intakes, attendance, IDP, completion and continuing growth.",
+      "icon": "calendar",
+      "source": "CD-11–20; PG-08",
+      "questions": [
+        {
+          "id": "delivery-01",
+          "question": "How do I enroll my child?",
+          "answer": "Sign in and add your eligible child. Complete the applicable assessment and, where the selected development pathway requires a full report, unlock it through a separate purchase before the applicable recommendation review. Select an approved published intake, review the official booking fee and terms, then confirm the separate payment. Wait for verified enrollment and delivery information.",
+          "route": "/account?mode=register"
+        },
+        {
+          "id": "delivery-02",
+          "question": "When and where are programs delivered?",
+          "answer": "The catalogue allows physical, online and hybrid delivery possibilities. Dates, venue, duration, reinforcement, capacity and mode are defined in the approved published intake. No live schedule is promised by this page.",
+          "route": "/#journeys",
+          "keywords": "location venue online date dates schedule duration"
+        },
+        {
+          "id": "delivery-03",
+          "question": "Can I book an intake that is not published or full?",
+          "answer": "No. Enrollment depends on a published, available, age-appropriate intake and verified reservation checks. Ask about other options instead of paying for unavailable seats.",
+          "route": "/contact"
+        },
+        {
+          "id": "delivery-04",
+          "question": "What should I check before paying?",
+          "answer": "Confirm the child, program, age and eligibility, mode, date/location, available seat, official booking fee, included support, cancellation terms and exact total. Report unlocking is not program tuition, and a quotation is not a confirmed booking.",
+          "route": "#kb-topic-payments"
+        },
+        {
+          "id": "delivery-05",
+          "question": "How will I receive booking confirmation?",
+          "answer": "The intended account workflow shows the verified enrollment and payment receipt. Delivery and joining information must correspond to the specific intake. Contact support if a payment is confirmed but no booking appears.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "delivery-06",
+          "question": "What is an Individual Development Plan (IDP)?",
+          "answer": "A structured plan linking agreed needs to practical, observable goals, support activities and relevant follow-up. Assigned authorised professionals and families use it where the service includes an IDP.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "delivery-07",
+          "question": "How is attendance and participation monitored?",
+          "answer": "The designed delivery workflow records actual sessions, attendance and relevant progress observations. Attendance alone does not establish improvement.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "delivery-08",
+          "question": "How will I know whether my child is progressing?",
+          "answer": "Review agreed indicators, participation, practical activities, observations and appropriate reassessment or feedback. The plan can adapt according to reviewed evidence; development outcomes differ between individuals.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "delivery-09",
+          "question": "Will my child receive a certificate or completion report?",
+          "answer": "Completion is based on the specific program's approved criteria and reviewed delivery records. The account can provide a completion summary or other approved documentation where offered. A certificate is not universally guaranteed.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "delivery-10",
+          "question": "What happens after completion?",
+          "answer": "A review considers next steps: continued practice, optional further development, reassessment or appropriate alternative support. Participation in additional services is voluntary and subject to suitability and applicable terms.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "delivery-11",
+          "question": "Can I change an intake or miss a session?",
+          "answer": "Notify the authorised program/support team through your account. Rescheduling, make-up sessions and attendance consequences depend on program terms, capacity and delivery arrangements.",
+          "route": "/contact"
+        },
+        {
+          "id": "delivery-12",
+          "question": "Are improved grades, behaviour or confidence guaranteed?",
+          "answer": "No. The methodology aims to support development, but progress depends on fit, participation, reinforcement, quality and context. Observed change does not prove that VALYNK caused it.",
+          "route": "/our-theory-of-change"
+        }
+      ]
+    },
+    {
+      "id": "adult-support",
+      "title": "Parent & adult support",
+      "description": "Personalised private guidance, suitability and the adult development pathway.",
+      "icon": "people",
+      "source": "PG-03; CD-21 adult journey",
+      "questions": [
+        {
+          "id": "adult-support-01",
+          "question": "What support does VALYNK offer parents and adults?",
+          "answer": "Two main pathways: Parenting & Personal Growth Masterclasses and Webinars, and Specialised Private Support. Both complement child development through adult capability, confidence and relationships.",
+          "route": "/parent-adult-support"
+        },
+        {
+          "id": "adult-support-02",
+          "question": "Do I need to enroll my child to access adult support?",
+          "answer": "No. Adults can use their own eligible account for their personal development interests. Child enrollment is not required to explore adult support.",
+          "route": "/sign-up?entry=adult"
+        },
+        {
+          "id": "adult-support-03",
+          "question": "What topics do masterclasses address?",
+          "answer": "Topics include learning barriers, effective communication, digital-age parenting, positive discipline, managing stress, personal growth and stronger relationships. Explore this dedicated masterclass and webinar category for access plans, recordings, expert questions and gifts.",
+          "route": "#kb-topic-webinars"
+        },
+        {
+          "id": "adult-support-04",
+          "question": "What is the difference between a masterclass and private support?",
+          "answer": "Masterclasses offer group learning around a defined topic. Choose a single event, Growth Pass or appropriate Group Impact Pass. Private support is tailored to an individual's situation and assessed intensity, with suitable professional matching and a distinct personalised quote.",
+          "route": "/parent-adult-support"
+        },
+        {
+          "id": "adult-support-05",
+          "question": "Can I attend live, watch later or ask questions?",
+          "answer": "Yes. The masterclass model supports live participation, a recording to watch later and questions to experts through your profile. The event details specify joining instructions, availability and any access window.",
+          "route": "#kb-topic-webinars"
+        },
+        {
+          "id": "adult-support-06",
+          "question": "How often are webinars held and can I gift a seat?",
+          "answer": "Published schedules tell you which webinars are available. A Single Masterclass includes one additional gifted person free; a Growth Pass includes one gifted person per masterclass. Group Impact Pass allocation follows its agreed group terms. See the dedicated webinar category.",
+          "route": "#kb-topic-webinars"
+        },
+        {
+          "id": "adult-support-07",
+          "question": "How do I access specialised private support?",
+          "answer": "Create or sign into your adult account, describe your own support needs through the protected workflow and review suitable professional options. Your quote is based on the assessed intensity and agreed support scope, including session arrangements and follow-up where applicable. Review the quote, privacy terms and confirmed appointment before committing.",
+          "route": "/parent-adult-support#private-parenting"
+        },
+        {
+          "id": "adult-support-08",
+          "question": "Can couples or families seek private support together?",
+          "answer": "Suitable services may include individual, couple or family guidance. Consent from appropriate participants, suitability review, provider scope and scheduling must be established first.",
+          "route": "/parent-adult-support#private-parenting"
+        },
+        {
+          "id": "adult-support-09",
+          "question": "Is private support a substitute for urgent clinical care?",
+          "answer": "No. Private support must match the provider's qualifications and the nature of the concern. If immediate safety or health is at risk, seek local emergency or appropriate professional assistance rather than waiting on a portal request.",
+          "route": "/contact"
+        }
+      ]
+    },
+    {
+      "id": "webinars",
+      "title": "Masterclasses & webinars",
+      "description": "Single Masterclass, Growth Pass, Group Impact Pass, gifted access, recordings and protected credits.",
+      "icon": "calendar",
+      "source": "Owner-supplied 5VALYNK Masterclass Booking Options.webp and confirmed PG-09 fee rules; PG-03 adult support",
+      "questions": [
+        {
+          "id": "webinars-01",
+          "question": "What are VALYNK Masterclasses and Webinars?",
+          "answer": "Expert-led group learning for parents and adults. The sessions focus on practical parenting, the human foundations of child performance, family relationships and personal growth. You can attend live, watch a recording when available and continue learning through questions.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "webinar masterclasses parenting live online"
+        },
+        {
+          "id": "webinars-02",
+          "question": "Who can participate in a masterclass?",
+          "answer": "Parents, caregivers and adults seeking personal development can participate through their own eligible account. You do not have to enroll a child in a VALYNK program or unlock a child report first. Schools, employers and organisations may also arrange sponsored participation.",
+          "route": "/sign-up?entry=adult",
+          "keywords": ""
+        },
+        {
+          "id": "webinars-03",
+          "question": "What access plans can I choose from?",
+          "answer": "Choose the Single Masterclass for one event, the Growth Pass for six masterclass credits, or the Group Impact Pass for sponsored groups. The three plans support practical learning, with group allocation governed by the agreed quotation.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "single masterclass growth pass group impact pass compare prices bulk KSh 200 1000",
+          "feeTable": {
+            "caption": "Compare masterclass access plans",
+            "columns": [
+              "Access plan",
+              "Fee / package",
+              "What it includes"
+            ],
+            "rows": [
+              [
+                "Single Masterclass",
+                "KSh 200",
+                "One masterclass; one additional person gifted free"
+              ],
+              [
+                "Growth Pass",
+                "KSh 1,000",
+                "6 credits; save KSh 200; one gift per masterclass"
+              ],
+              [
+                "Group Impact Pass",
+                "KSh 100–200 per bulk credit, quoted",
+                "For schools, employers and organisations; bulk allocation and reports"
+              ]
+            ],
+            "note": "Group pricing is volume-dependent and subject to the approved quote. These access plans do not include separate personalised private support or child programme enrollment."
+          }
+        },
+        {
+          "id": "webinars-04",
+          "question": "What does a Single Masterclass include?",
+          "answer": "Pay KSh 200 for one masterclass. Attend live or watch the recording later, gift one additional person free for that masterclass, and ask questions to the expert. Confirm the published event and recording access terms during booking.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "single 200 fee live replay gift one free"
+        },
+        {
+          "id": "webinars-05",
+          "question": "What is the Growth Pass and how much do I save?",
+          "answer": "Pay KSh 1,000 for six masterclass credits. Six single masterclasses would cost KSh 1,200, so you save KSh 200: pay for five, get six. The pass provides automatic registration for upcoming eligible sessions, one additional gifted person per masterclass, and credit protection until you actually attend or watch within the validity period.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "growth pass 1000 6 six credit pay 5 save 200 automatic registration"
+        },
+        {
+          "id": "webinars-06",
+          "question": "How long are Growth Pass credits valid?",
+          "answer": "Growth Pass credits are valid throughout the year, subject to the validity dates shown when purchasing the pass. The exact start and expiry calculation must be confirmed before purchase. Unused credits remain protected within the validity period; automatic registration does not consume them.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "validity expiration expiry 12 months calendar year unused credits"
+        },
+        {
+          "id": "webinars-07",
+          "question": "Is Growth Pass registration automatic?",
+          "answer": "Yes. The pass includes automatic registration for upcoming eligible masterclasses. The event must be published and eligible under your pass; account access and confirmed session details remain necessary. Automatic registration does not by itself deduct a credit.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "auto register upcoming webinar schedule"
+        },
+        {
+          "id": "webinars-08",
+          "question": "When is a masterclass credit deducted?",
+          "answer": "Credits are protected: a credit is deducted only when you actually attend live or watch the recording of an eligible masterclass. Buying credits or being automatically registered does not itself deduct a credit. The booking/account terms must define qualifying participation; the same person's access to the same event must not incur a duplicate live-and-replay debit.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "protected credits debit attendance watched replay duplicate"
+        },
+        {
+          "id": "webinars-09",
+          "question": "What happens if I miss the live webinar?",
+          "answer": "Where a recording is available, you can watch later. If you neither attend nor watch, the credit remains unused within its validity period. Missing a live session alone is not a credit deduction. Check recording availability and the event access window before the pass expires.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "no show missed session catch up replay"
+        },
+        {
+          "id": "webinars-10",
+          "question": "Can I watch an event recording after attending live?",
+          "answer": "The masterclass model includes live attendance or recording access for the same purchased event. Watch again within the applicable access period where available. A live session and its recording are one masterclass, not two separate purchases or credits for the same attendee.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "recording replay attend watch later double charge"
+        },
+        {
+          "id": "webinars-11",
+          "question": "Can I gift a masterclass to someone else for free?",
+          "answer": "Yes. A Single Masterclass includes one additional person free. A Growth Pass includes one additional gifted person per masterclass covered by the pass. Use the designated gift/invite option linked to the applicable event; a gifted seat is not a paid additional single booking.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "gift person free seat friend family invite growth pass"
+        },
+        {
+          "id": "webinars-12",
+          "question": "Do gifted participants need their own account?",
+          "answer": "The gift is intended for a separate eligible recipient, rather than sharing login details. Follow the event's verified invitation and registration steps. Confirm the recipient's joining instructions, privacy and eligibility through the supported account workflow.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "guest recipient gifted account invite"
+        },
+        {
+          "id": "webinars-13",
+          "question": "What if I gift the seat but only the recipient attends?",
+          "answer": "The gift is free with the eligible masterclass benefit; the treatment of gift-only attendance for credit redemption, replacement and cancellation requires the published gift terms. Do not assume an extra paid credit, a credit deduction before participation or an unrestricted transferable balance.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "gift recipient attendance credit redemption transfer cancellation"
+        },
+        {
+          "id": "webinars-14",
+          "question": "Can I ask questions during or after the masterclass?",
+          "answer": "Yes. Ask questions during a live session and use the relevant question feature in your profile to continue the conversation with the expert. Responses follow the subject and delivery terms; this is not unlimited private consultation or urgent clinical support.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "ask answers expert response profile"
+        },
+        {
+          "id": "webinars-15",
+          "question": "How do I book a webinar or pass?",
+          "answer": "Select an available masterclass, choose your access option, enter the required details, and review the confirmation and payment step. Once the booking/payment is verified, follow the event's joining instructions or recording access in your account. The public Knowledge Base does not create a booking.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "choose plan enter details confirm pay booking zoom"
+        },
+        {
+          "id": "webinars-16",
+          "question": "Where do I find the live link and recording?",
+          "answer": "In the appropriate signed-in account, open your confirmed masterclass registration and follow the event's joining instructions. Live events may use Zoom or another published delivery channel; recordings are accessed through the applicable event/account feature when available. Do not share private joining links.",
+          "route": "/account?mode=login",
+          "keywords": "zoom joining link replay recording password"
+        },
+        {
+          "id": "webinars-17",
+          "question": "Which topics are available, and how frequently are sessions scheduled?",
+          "answer": "Topics may include digital-age parenting, screen boundaries, communication, behaviour, motivation, positive discipline, relationships and personal growth. View the published masterclass schedule for actual dates, local time, delivery channel and facilitator; no fixed frequency is asserted.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "schedule date timing time EAT parenting digital age calendar"
+        },
+        {
+          "id": "webinars-18",
+          "question": "What is the Group Impact Pass?",
+          "answer": "An institutional access plan for schools, employers and organisations to sponsor masterclass participation for eligible employees, parents or members. It supports volume discounts, flexible group packages and centralised participant and reporting management within approved privacy and role limits.",
+          "route": "/organisations",
+          "keywords": "group impact pass corporate CSR school employer sponsor bulk"
+        },
+        {
+          "id": "webinars-19",
+          "question": "How much does the Group Impact Pass cost?",
+          "answer": "Bulk masterclass credits have an indicated range from KSh 200 down to KSh 100 per credit, based on volume. Packages may be arranged around 6, 12 or 24 sessions. Exact thresholds, group sizes, allocation, validity and final fees are confirmed through the authorised group quotation; no universal rate is assumed.",
+          "route": "/organisations#organisation-partnership",
+          "keywords": "group bulk 200 100 volume discount 6 12 24 sessions quote"
+        },
+        {
+          "id": "webinars-20",
+          "question": "How does a school or organisation arrange group access?",
+          "answer": "An authorised representative enquires, agrees the number and scope of sponsored sessions or participants, reviews the bulk-credit quotation and payment terms, and manages verified allocation from the appropriate institutional account. A school-only custom webinar is a separate request.",
+          "route": "/organisations#organisation-partnership",
+          "keywords": "school employer group inquiry centralised management bulk"
+        },
+        {
+          "id": "webinars-21",
+          "question": "What can group sponsors see in reports?",
+          "answer": "Central management and reporting can include authorised allocation, registration, participation and credit usage for the sponsored group. Access must be limited to approved purposes and privacy settings; it does not give a sponsor access to private participant questions, assessments or unrelated accounts.",
+          "route": "/organisations",
+          "keywords": "organisation reports sponsor attendance management data privacy"
+        },
+        {
+          "id": "webinars-22",
+          "question": "Can I use a Growth Pass or Group Impact Pass for private personalised support?",
+          "answer": "No. Masterclass credits are for eligible masterclasses under the chosen pass, not private appointments or a child's programme enrollment. Specialised private support is individually quoted according to assessed intensity and agreed scope.",
+          "route": "/parent-adult-support#private-parenting",
+          "keywords": "specialised private support credits redemption separate assessment fee"
+        },
+        {
+          "id": "webinars-23",
+          "question": "What if my payment, gift or credit balance seems incorrect?",
+          "answer": "Check the relevant registration and credit history in your account. Keep the payment or event reference and request verified support to review the discrepancy. Do not pay twice or assume a refund, credit transfer, replacement or extension before the applicable terms and payment records are reviewed.",
+          "route": "/contact",
+          "keywords": "failed payment duplicate balance refund credit ledger support"
+        },
+        {
+          "id": "webinars-24",
+          "question": "What can I expect from a parenting-in-the-digital-age masterclass?",
+          "answer": "An example topic explores how screen habits relate to behaviour and learning, practical boundaries, improving cooperation and reducing conflict, and building a realistic family digital-use plan. Check the published session for its exact topic, facilitator and availability. Learning goals are not a promise of individual outcomes.",
+          "route": "/parent-adult-support#masterclasses",
+          "keywords": "parenting in the digital age screen time digital use plan"
+        }
+      ]
+    },
+    {
+      "id": "schools",
+      "title": "Schools",
+      "description": "School partnership, training, ICT & AI, webinars and learner support.",
+      "icon": "school",
+      "source": "PG-04 route contract; approved school register-first workflow",
+      "questions": [
+        {
+          "id": "schools-01",
+          "question": "What school programs are available?",
+          "answer": "Mindset, Behaviour & Performance Development for learners; ICT, AI & Future Skills; exclusive school parent webinars; and further learner development support matched to school needs.",
+          "route": "/schools"
+        },
+        {
+          "id": "schools-02",
+          "question": "How does a school request a program?",
+          "answer": "An authorised school representative registers or signs in first. The dedicated school account is the intended place to request training, ICT/AI activities, webinars or learner support.",
+          "route": "/sign-up?entry=school"
+        },
+        {
+          "id": "schools-03",
+          "question": "Can a school tailor the topics or format?",
+          "answer": "Schools can request a scope appropriate to learner and parent needs, including an existing or tailored parent webinar topic. Schools can also enquire about the Group Impact Pass for sponsored masterclass credits and authorised central reporting. Tailored school-only delivery is a separate agreed request.",
+          "route": "/schools#school-parent-webinars"
+        },
+        {
+          "id": "schools-04",
+          "question": "What is expected from a school partner?",
+          "answer": "Agree a clear objective and scope, coordinate authorized participants and logistics, obtain appropriate permissions and consent, support delivery and review appropriate progress. Safeguarding and information-access limits apply.",
+          "route": "/schools#school-partnership"
+        },
+        {
+          "id": "schools-05",
+          "question": "Do schools have access to individual child assessment reports?",
+          "answer": "Not automatically. Access depends on an authorised purpose, consent where required, role and permissions. School-level reporting should not reveal private family records without suitable authority.",
+          "route": "/schools"
+        },
+        {
+          "id": "schools-06",
+          "question": "Can schools make referrals and earn rewards?",
+          "answer": "Approved and verified representatives may use the referral feature subject to eligibility and the applicable terms. School revenue-sharing or special partnership rewards were deferred and are not guaranteed.",
+          "route": "/referrals-linkages"
+        },
+        {
+          "id": "schools-07",
+          "question": "How do school fees and schedules work?",
+          "answer": "The scope, participant allocation, format, date, fee and payment terms are confirmed by proposal or approved request. No universal school tariff or schedule is asserted.",
+          "route": "/schools"
+        }
+      ]
+    },
+    {
+      "id": "organisations",
+      "title": "Organisations & sponsorship",
+      "description": "CSR, NGO, foundation and community partnerships, funding and accountability.",
+      "icon": "building",
+      "source": "PG-05 route contract and opportunities",
+      "questions": [
+        {
+          "id": "organisations-01",
+          "question": "Who can partner as an organisation?",
+          "answer": "Authorised representatives of NGOs, foundations, corporate CSR initiatives and community organisations can explore development partnerships aligned with their objectives and beneficiary needs.",
+          "route": "/organisations"
+        },
+        {
+          "id": "organisations-02",
+          "question": "What can an organisation sponsor?",
+          "answer": "Flagship learner development, sponsored parent webinars or specific complementary development pathways can be explored. For shared adult learning, the Group Impact Pass provides a route to sponsor eligible employees, parents or members with bulk masterclass credits. Tailored sponsorship remains subject to scope and agreed arrangements.",
+          "route": "/organisations"
+        },
+        {
+          "id": "organisations-03",
+          "question": "What sponsorship models are offered?",
+          "answer": "Individual, cohort, school, community and program sponsorship; parent webinar sponsorship; and strategic partnerships. Each requires agreement on objectives, eligible participants, scope and accountability.",
+          "route": "/organisations"
+        },
+        {
+          "id": "organisations-04",
+          "question": "Can an organisation enquire without registering?",
+          "answer": "Yes. The public organisation page offers a partnership enquiry route alongside registration/sign-in. Public discovery does not create an institutional account or a confirmed request until the secure submission workflow is connected.",
+          "route": "/organisations#organisation-partnership"
+        },
+        {
+          "id": "organisations-05",
+          "question": "How are sponsorship budgets and seats calculated?",
+          "answer": "Budget and estimated seats are intended to be explored in the organisation dashboard; actual funded seats, charges, allocation and reconciliation require a confirmed proposal. A budget estimate is not an official VALYNK quote.",
+          "route": "/organisations"
+        },
+        {
+          "id": "organisations-06",
+          "question": "How will a sponsor track participation?",
+          "answer": "Agreed authorised reporting can cover funding allocation, approved beneficiaries, delivery, attendance, completion and reviewed milestones. These are distinguished from demonstrated causal impact; private information is restricted.",
+          "route": "/organisations"
+        },
+        {
+          "id": "organisations-07",
+          "question": "Can a sponsor select an individual beneficiary?",
+          "answer": "An approved individual sponsorship model may support an eligible participant. Selection, consent, safeguarding, fairness and the actual funding arrangement must be reviewed.",
+          "route": "/organisations#individual-sponsorship"
+        },
+        {
+          "id": "organisations-08",
+          "question": "Can organisations get referral commissions?",
+          "answer": "Eligible authorised partners may opt into the referral programme where permitted. Sponsorship and referral arrangements remain distinct; the sponsorship agreement does not automatically create commission entitlement.",
+          "route": "/referrals-linkages"
+        }
+      ]
+    },
+    {
+      "id": "referrals",
+      "title": "Referrals, linkages & earnings",
+      "description": "Partner eligibility, tracked links, volume bands, commissions and redemption.",
+      "icon": "link",
+      "source": "PG-06 approved discovery; referral commercial terms pending",
+      "questions": [
+        {
+          "id": "referrals-01",
+          "question": "Can I become a referral partner without enrolling a child?",
+          "answer": "Yes. Specialised eligible adult referral partners may register independently, and eligible existing parent/adult or authorised institutional accounts can activate referrals without a duplicate account or a child's enrollment.",
+          "route": "/referrals-linkages#referral-join"
+        },
+        {
+          "id": "referrals-02",
+          "question": "How do referrals work?",
+          "answer": "Use your dedicated link or QR code when the verified account feature is available. Track uniquely attributed leads, registrations, eligible paid enrollments and approved earnings through Referrals & Earnings. Do not collect children's private information for referrals.",
+          "route": "/referrals-linkages#referral-how-it-works"
+        },
+        {
+          "id": "referrals-03",
+          "question": "What are the proposed commission bands?",
+          "answer": "The recorded proposed incremental schedule is 1–10 eligible paid enrollments: 10%; 11–30: 12%; 31–50: 14%; 51–100: 16%; 101+: 18%. Each band applies to the portion within that band, not retrospectively to every referral. Rates are subject to approved program margins and binding terms, not activated guarantees.",
+          "route": "/referrals-linkages#referral-categories",
+          "keywords": "10% 12% 14% 16% 18%"
+        },
+        {
+          "id": "referrals-04",
+          "question": "Do sign-ups or projected leads qualify for commission?",
+          "answer": "No automatic earnings arise from sign-ups or projections. Only qualifying uniquely attributed, eligible paid enrollments meeting the approved terms within the qualifying period count. Refunds, reversals or disputed attribution can affect earnings.",
+          "route": "/referrals-linkages#referral-categories"
+        },
+        {
+          "id": "referrals-05",
+          "question": "When can I withdraw commission?",
+          "answer": "Only approved available earnings can be considered for settlement. Withdrawal minimum, payout timing, eligible programs, margin rule, hold period, commission base and payout method remain subject to formal terms and financial approval.",
+          "route": "/referrals-linkages#referral-earnings"
+        },
+        {
+          "id": "referrals-06",
+          "question": "Can I redeem referral earnings for child program fees?",
+          "answer": "Yes, fee redemption and cash withdrawal are the recorded settlement choices, subject to approved available funds, applicable terms and financial verification. Earnings are not assumed before approval.",
+          "route": "/referrals-linkages#referral-earnings"
+        },
+        {
+          "id": "referrals-07",
+          "question": "What if my referral is missing or reversed?",
+          "answer": "Review referral status in your account, retain the relevant non-sensitive reference and request support review. Attribution windows, duplicate resolution and disputes follow approved rules, which still need final confirmation.",
+          "route": "/contact"
+        },
+        {
+          "id": "referrals-08",
+          "question": "Does referring someone affect their program recommendation?",
+          "answer": "No. The recommendation should be driven by suitability, evidence and participant choice rather than a referrer's reward. Referral accounts do not grant access to other people's assessment records.",
+          "route": "/our-theory-of-change"
+        },
+        {
+          "id": "referrals-09",
+          "question": "Is a referral partner the same as a service provider?",
+          "answer": "No. Referral partners connect people to opportunities; service providers deliver authorised support. Provider accounts are created and activated by VALYNK Admin and linked to assigned delivery responsibilities.",
+          "route": "/referrals-linkages"
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts, providers & access",
+      "description": "Registration, sign-in, family profiles, verified roles and dashboards.",
+      "icon": "user",
+      "source": "PG-01A, PG-03–06; PI-03; AD-01/03/09",
+      "questions": [
+        {
+          "id": "accounts-01",
+          "question": "How do I register or sign in?",
+          "answer": "Use Get Started to access the relevant account entry and Sign In if you already have one. In a live deployment follow the verified identity and account setup flow.",
+          "route": "/account?mode=register"
+        },
+        {
+          "id": "accounts-02",
+          "question": "Do I need a different login for every child?",
+          "answer": "No. An authorised guardian's family account is intended to manage separate eligible child profiles, assessments, bookings and progress records. Keep each child's details distinct.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "accounts-03",
+          "question": "Can I use my existing account for adult services or referrals?",
+          "answer": "Use your existing account where eligible and activate the appropriate supported pathway rather than opening unnecessary duplicate accounts. Separate institutional or provider privileges require role verification.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "accounts-04",
+          "question": "I forgot my password or cannot sign in. What should I do?",
+          "answer": "Use the verified login recovery process where available. Never share passwords or one-time codes. If recovery fails, use the official support channel to request identity-verified help.",
+          "route": "/account?mode=login",
+          "keywords": "password reset login email"
+        },
+        {
+          "id": "accounts-05",
+          "question": "What will each dashboard contain?",
+          "answer": "Family: separate child profiles, assessment and report history, individual report-unlock status, recommended options where eligible, enrollment, receipts, progress after appropriate delivery and eligible referrals. Adult: own support bookings, masterclass registrations, live or recorded access, questions, gifts and credit history where applicable. School/organisation: authorised requests, sponsored participant management and approved engagement reporting. Referrals: links and earnings. Providers: assigned delivery. Account roles do not automatically include paid services.",
+          "route": "/account?mode=login"
+        },
+        {
+          "id": "accounts-06",
+          "question": "How can a professional become a VALYNK provider?",
+          "answer": "Contact VALYNK to discuss suitability and the required credentials. Provider accounts are created and activated by Admin following applicable review, not through public referral registration.",
+          "route": "/contact"
+        },
+        {
+          "id": "accounts-07",
+          "question": "What can providers see and do?",
+          "answer": "Assigned providers receive only authorised enrollment, session, attendance, intervention, IDP or review information needed for their responsibilities. They cannot access unrestricted family records or approve their own unrelated commercial transactions.",
+          "route": "/contact"
+        },
+        {
+          "id": "accounts-08",
+          "question": "What does the VALYNK Admin Backend control?",
+          "answer": "Admin manages verified roles and permissions, users, catalogue and intakes, entitlements, finance, assignments, delivery, progress, support, safeguarding, audit and governance within authorised scopes. Admin is not a public signup role.",
+          "route": "/contact"
+        },
+        {
+          "id": "accounts-09",
+          "question": "How can I change my account details or correct a child profile?",
+          "answer": "Use the protected settings or authorised child-profile workflow. Current identity, guardian authority and consent must be maintained; corrections that affect eligibility may require review.",
+          "route": "/account?mode=login"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Privacy, safeguarding & help",
+      "description": "Confidential information, support requests, incidents and feedback.",
+      "icon": "shield",
+      "source": "PG-07/08; PI-03; AD-11/12; CD-17–20",
+      "questions": [
+        {
+          "id": "support-01",
+          "question": "Who can see my child's information?",
+          "answer": "Only appropriately authorised people should access relevant information for a defined purpose. A school, sponsor, referral partner or provider does not automatically have access to the entire family account.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-02",
+          "question": "Will my assessment data be shared publicly?",
+          "answer": "Private assessment records are not intended for public display. Reporting should respect permissions, confidentiality, consent and appropriate minimum disclosure; confirm the applicable published privacy notice before sharing information.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-03",
+          "question": "Can I ask for correction or removal of personal information?",
+          "answer": "Submit a verified support request. VALYNK should review the request, your authority, applicable obligations and record-retention requirements. Some information may need to be retained for legitimate recordkeeping; do not assume immediate deletion.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-04",
+          "question": "How do I report a safeguarding concern or inappropriate behaviour?",
+          "answer": "Use the verified VALYNK support or safeguarding contact and avoid exposing sensitive details on public pages. If anyone is in immediate danger, seek suitable local emergency assistance first; do not wait for an online reply.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-05",
+          "question": "Can I provide feedback or make a complaint?",
+          "answer": "Yes. Use the authorised account feedback or support route, provide a relevant reference and describe the concern. Feedback and independently reviewed outcomes are distinct.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-06",
+          "question": "What if I need accessibility or accommodation support?",
+          "answer": "Share relevant needs privately during the appropriate profile, intake or support process. Confirm reasonable arrangements, accessibility and suitability with the program team before enrollment.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-07",
+          "question": "Where do I check official terms and current information?",
+          "answer": "Review the specific published program, current account offer, checkout or approved partnership proposal, together with the applicable policies. The Knowledge Base explains the journey and does not override confirmed terms.",
+          "route": "/contact"
+        },
+        {
+          "id": "support-08",
+          "question": "What if I cannot find my question here?",
+          "answer": "Contact VALYNK with the subject of your question and a non-sensitive reference if relevant. Personal details, assessment records and payment evidence should be exchanged only through verified secure channels.",
+          "route": "/contact"
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@
         <main id="top">
             <section id="home-intro" class="home-intro home-frame" aria-labelledby="home-title">
                 <div class="home-intro-copy">
-                    <p class="eyebrow">{{ data_get($page, 'content.eyebrow', 'Evidence-backed matching that delivers') }}</p>
+                    <p class="eyebrow">{{ data_get($page, 'content.eyebrow', 'CONNECT · EMPOWER · TRANSFORM') }}</p>
                     <h1 id="home-title">
                         @if (data_get($page, 'content.heading', "The Right Connection.\nMeasurable Impact.") === "The Right Connection.\nMeasurable Impact.")
                             The Right Connection.<br> Measurable <span class="accent">{{ $copy['hero']['impact'] }}</span>
@@ -31,12 +31,13 @@
                             {!! nl2br(e(data_get($page, 'content.heading'))) !!}
                         @endif
                     </h1>
-                    <p>
-                        {{ data_get($page, 'content.intro', 'VALYNK connects people and organisations to the right expertise and opportunities through evidence-based matching, so every connection creates meaningful outcomes.') }}
+                    <p class="home-intro-lead">
+                        <strong>Is your child’s performance reflecting their true potential?</strong>
+                        {{ data_get($page, 'content.intro', 'A capable child can still struggle with focus, confidence, motivation or behaviour. VALYNK develops the mindset, habits and capabilities behind lasting performance, connects children to suitable opportunities through evidence-based matching, and empowers parents to nurture holistic growth—at school, at home and in life.') }}
                     </p>
                     <div class="home-intro-links">
-                        <a href="#child-development" class="home-intro-primary">{{ $copy['child_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                        <a href="#parent-adult-support" class="home-intro-secondary">{{ $copy['adult_support']['label'] }} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                        <a href="#child-development" class="home-intro-primary">Explore Child Programs <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                        <a href="#parent-adult-support" class="home-intro-secondary">Explore Parent &amp; Adult Programs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                         @can('manage-admin')
                             <a href="{{ route('admin.pages.edit', 'home') }}" class="home-intro-secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit homepage</a>
                         @endcan
@@ -46,7 +47,7 @@
             </section>
 
             <section id="home-support" class="home-support-section home-frame" aria-labelledby="home-support-title">
-                <h2 id="home-support-title">Find the Right Support</h2>
+                <h2 id="home-support-title">Child Development Programs <span>Find the Right Support</span></h2>
                 <div class="home-support-layout">
                     @include('partials.home-support', [
                         'panel' => $copy['child_support'],
@@ -73,6 +74,37 @@
                 </section>
 
             </div>
+
+            <section class="home-complementary" id="complementary-support" aria-labelledby="complementary-support-title">
+                <div class="home-frame">
+                    <header class="home-complementary-heading">
+                        <div>
+                            <p class="eyebrow">Complimentary Child Programs</p>
+                            <h2 id="complementary-support-title">Discover More Ways to <span>Develop Your Child</span></h2>
+                            <p>Strengthen your child’s learning, abilities and future readiness with the right specialist support.</p>
+                        </div>
+                        <a class="home-support-action" href="{{ route('complimentary-child-development') }}">Explore Complimentary Child Programs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </header>
+                    @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
+                </div>
+            </section>
+
+            <section class="home-values" aria-label="The VALYNK approach">
+                <div class="home-frame home-values-list">
+                    @foreach ([
+                        ['shield-halved', $copy['trust']['trusted_verified'], $copy['trust']['trusted_verified_description']],
+                        ['clock', $copy['trust']['save_time'], $copy['trust']['save_time_description']],
+                        ['arrow-trend-up', $copy['trust']['better_outcomes'], $copy['trust']['better_outcomes_description']],
+                        ['circle-nodes', $copy['trust']['wide_network'], $copy['trust']['wide_network_description']],
+                        ['star', $copy['trust']['proven_impact'], $copy['trust']['proven_impact_description']],
+                    ] as [$icon, $title, $description])
+                        <article>
+                            <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
+                            <div><strong>{{ $title }}</strong><span>{{ $description }}</span></div>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
 
             @if ($solutions || auth()->user()?->can('manage-admin'))
                 <section class="home-featured home-frame" id="featured-solutions" aria-labelledby="featured-solutions-title">

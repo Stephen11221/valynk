@@ -160,3 +160,132 @@ body > .valynk-workspace-menu {
 @media print {
     body > .site-header.valynk-nav, .valynk-workspace-menu { display: none !important; }
 }
+
+body > .site-header.valynk-nav.gateway-nav {
+    background: #00141b;
+    border-bottom-color: #ffffff20;
+    font: 700 14px/1.55 "DM Sans", system-ui, sans-serif;
+}
+
+.gateway-nav .valynk-nav-login {
+    color: #fff;
+    background: transparent;
+    border-color: #ffffff8a;
+}
+
+.gateway-nav .journey-register {
+    color: #00141b;
+    background: #f79e1b;
+    border-color: transparent;
+}
+
+.gateway-nav .valynk-nav-icon-button {
+    gap: 7px;
+    font-weight: 400;
+}
+
+.gateway-nav .stakeholder-nav a:is(:hover, [aria-current]) {
+    color: #f79e1b;
+    border-bottom-color: #f79e1b;
+}
+
+.gateway-mobile-register {
+    display: none;
+}
+
+@media (min-width: 1121px) {
+    body > .site-header.valynk-nav.gateway-nav {
+        height: 126px;
+    }
+
+    .gateway-nav .valynk-nav-inner {
+        width: min(1336px, calc(100% - 56px));
+        height: 76px;
+        gap: 26px;
+    }
+
+    .gateway-nav .valynk-nav-brand {
+        flex-basis: 220px;
+    }
+
+    .gateway-nav .valynk-nav-brand img {
+        height: 54px;
+    }
+
+    .gateway-nav .valynk-nav-links {
+        justify-content: flex-end;
+        gap: 22px;
+    }
+
+    .gateway-nav .valynk-nav-actions {
+        gap: 9px;
+    }
+
+    .gateway-nav .valynk-site-search {
+        margin-right: 17px;
+    }
+
+    .gateway-nav .valynk-nav .valynk-nav-button,
+    .gateway-nav .valynk-nav-button {
+        padding: 9px 15px;
+        line-height: 1.35;
+    }
+
+    .gateway-nav .valynk-nav-icon-button {
+        padding: 8px 12px;
+    }
+
+    .gateway-nav .stakeholder-nav {
+        position: absolute;
+        inset: 76px 0 auto;
+        border-top: 1px solid #ffffff20;
+    }
+
+    .gateway-nav .stakeholder-nav .wrap {
+        display: flex;
+        width: min(1336px, calc(100% - 56px));
+        min-height: 49px;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 15px;
+    }
+
+    .gateway-nav .stakeholder-nav a {
+        padding: 13px 0 10px;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 1120px) {
+    .gateway-nav .valynk-nav-links {
+        background: #00141b;
+    }
+
+    .gateway-nav .stakeholder-nav .wrap {
+        display: grid;
+        width: 100%;
+        gap: 0;
+    }
+
+    .gateway-nav .stakeholder-nav a {
+        padding: 10px 0;
+    }
+
+    .gateway-nav .valynk-nav-brand {
+        flex: 0 1 190px;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 580px) {
+    .gateway-nav .gateway-search-label,
+    .gateway-nav .journey-register {
+        display: none;
+    }
+
+    .gateway-nav .gateway-mobile-register {
+        display: block;
+        color: #f79e1b;
+    }
+}

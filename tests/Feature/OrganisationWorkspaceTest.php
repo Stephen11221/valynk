@@ -35,6 +35,19 @@ class OrganisationWorkspaceTest extends TestCase
         $this->assertDatabaseHas('organisation_profiles', $data);
     }
 
+    public function test_organisation_page_prompts_guests_to_register_but_not_signed_in_users(): void
+    {
+        $this->get(route('organisations'))
+            ->assertSee('organisation-registration-dialog', false)
+            ->assertSee('organisation-knowledge-quiz', false)
+            ->assertSee('organisation-registration-continue', false)
+            ->assertSee(route('register', ['account_type' => 'Organisation']));
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('organisations'))
+            ->assertDontSee('organisation-registration-dialog', false);
+    }
+
     public function test_organisations_can_create_read_edit_and_delete_drafts_in_each_request_module(): void
     {
         $profile = OrganisationProfile::factory()->create();

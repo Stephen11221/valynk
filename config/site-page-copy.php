@@ -18,8 +18,8 @@ return [
             'impact' => 'Impact.',
             'find_a_match' => 'Find a Match ',
             'for_institutions' => '  For Institutions',
-            'image_path' => 'images/home-hero.webp',
-            'image_description' => 'Professionals collaborating around a laptop',
+            'image_path' => 'images/valynk-family-hero.webp',
+            'image_description' => 'A family learning and growing together at home',
         ],
         'child_support' => [
             'label' => 'Child Development',

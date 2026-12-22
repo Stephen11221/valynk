@@ -230,10 +230,18 @@ class SitePageTest extends TestCase
         $this->assertSharedNavbarAndFooter(route('admin.content'), $links, $logo, route('admin.dashboard'));
     }
 
-    public function test_removed_public_pages_return_not_found(): void
+    public function test_legacy_public_pages_redirect_to_canonical_gateways(): void
     {
-        $this->get('/how-it-works')->assertNotFound();
-        $this->get('/pricing')->assertNotFound();
+        $this->get('/how-it-works')->assertRedirect('/our-theory-of-change');
+        $this->get('/pricing')->assertRedirect('/knowledge-base#kb-topic-payments');
+    }
+
+    public function test_new_public_gateway_pages_are_available(): void
+    {
+        $this->get('/complimentary-child-development')->assertOk();
+        $this->get('/referrals-linkages')->assertOk();
+        $this->get('/our-theory-of-change')->assertOk();
+        $this->get('/knowledge-base')->assertOk();
     }
 
     public function test_an_admin_can_edit_monthly_and_masterclass_prices_without_changing_existing_bookings(): void
@@ -300,7 +308,7 @@ class SitePageTest extends TestCase
     private function navbarLinks(HTMLDocument $document): array
     {
         $links = [];
-        foreach ($document->querySelectorAll('#primary-links a') as $link) {
+        foreach ($document->querySelectorAll('#primary-links a:not(.gateway-mobile-register)') as $link) {
             $links[] = [$link->getAttribute('href'), trim($link->textContent)];
         }
 
