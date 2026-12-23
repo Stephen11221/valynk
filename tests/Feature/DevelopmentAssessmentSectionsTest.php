@@ -15,8 +15,8 @@ class DevelopmentAssessmentSectionsTest extends TestCase
     public function test_a_parent_can_continue_from_account_access_through_report_and_programme_enquiry(): void
     {
         $this->get(route('home'))
-            ->assertSee('class="home-support-action" href="'.route('development.landing').'"', false)
-            ->assertSee('class="home-support-action" href="'.route('parent-support').'"', false);
+            ->assertSee('href="'.route('development.landing').'"', false)
+            ->assertSee('href="'.route('parent-support').'"', false);
         $this->get(route('development.landing'))
             ->assertSee('development journey.')
             ->assertSee('class="home-support-action" href="'.route('development.family.access', 'performance-confidence').'"', false)
@@ -74,8 +74,8 @@ class DevelopmentAssessmentSectionsTest extends TestCase
     {
         $response = $this->actingAs(User::factory()->create())->get(route('home'));
 
-        $response->assertSee('class="home-support-action" href="'.route('development.landing').'"', false)
-            ->assertSee('class="home-support-action" href="'.route('parent-support').'"', false)
+        $response->assertSee('href="'.route('development.landing').'"', false)
+            ->assertSee('href="'.route('parent-support').'"', false)
             ->assertDontSee(route('development.register', ['flow' => 'development']));
         $this->get(route('development.landing'))
             ->assertSee('class="home-support-action" href="'.route('development.home').'"', false)

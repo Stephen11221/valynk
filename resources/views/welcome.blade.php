@@ -15,94 +15,127 @@
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/marketing.css') }}?v={{ filemtime(public_path('css/marketing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}?v={{ filemtime(public_path('css/home.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/home-gateway.css') }}?v={{ filemtime(public_path('css/home-gateway.css')) }}">
 </head>
 <body class="marketing-page home-page">
     @include('partials.navbar')
 
     <div class="home-sheet">
-        <main id="top">
-            <section id="home-intro" class="home-intro home-frame" aria-labelledby="home-title">
-                <div class="home-intro-copy">
-                    <p class="eyebrow">{{ data_get($page, 'content.eyebrow', 'CONNECT · EMPOWER · TRANSFORM') }}</p>
-                    <h1 id="home-title">
-                        @if (data_get($page, 'content.heading', "The Right Connection.\nMeasurable Impact.") === "The Right Connection.\nMeasurable Impact.")
-                            The Right Connection.<br> Measurable <span class="accent">{{ $copy['hero']['impact'] }}</span>
-                        @else
-                            {!! nl2br(e(data_get($page, 'content.heading'))) !!}
-                        @endif
-                    </h1>
-                    <p class="home-intro-lead">
-                        <strong>Is your child’s performance reflecting their true potential?</strong>
-                        {{ data_get($page, 'content.intro', 'A capable child can still struggle with focus, confidence, motivation or behaviour. VALYNK develops the mindset, habits and capabilities behind lasting performance, connects children to suitable opportunities through evidence-based matching, and empowers parents to nurture holistic growth—at school, at home and in life.') }}
-                    </p>
-                    <div class="home-intro-links">
-                        <a href="#child-development" class="home-intro-primary">Explore Child Programs <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                        <a href="#parent-adult-support" class="home-intro-secondary">Explore Parent &amp; Adult Programs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        @can('manage-admin')
-                            <a href="{{ route('admin.pages.edit', 'home') }}" class="home-intro-secondary"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit homepage</a>
-                        @endcan
+        <main id="main">
+            @php
+                $heroImage = $copy['hero']['image_path'];
+                $heroImageDescription = $copy['hero']['image_description'];
+                if ($heroImage === 'images/home-hero.webp' && $heroImageDescription === 'Professionals collaborating around a laptop') {
+                    $heroImage = 'images/valynk-family-hero.webp';
+                    $heroImageDescription = 'A family learning and growing together at home';
+                }
+            @endphp
+            <section class="hero" id="home-hero" aria-labelledby="hero-title">
+                <img class="hero-family-description" src="{{ asset($heroImage) }}" alt="{{ $heroImageDescription }}" fetchpriority="high" decoding="async">
+                <div class="wrap hero-stage">
+                    <div class="hero-copy">
+                        @php
+                            $eyebrow = data_get($page, 'content.eyebrow');
+                            $heading = data_get($page, 'content.heading');
+                            $intro = data_get($page, 'content.intro');
+                        @endphp
+                        <p class="hero-kicker">{{ $eyebrow && $eyebrow !== config('site-pages.home.content.eyebrow') ? $eyebrow : 'Connect · Empower · Transform' }}</p>
+                        <h1 id="hero-title">
+                            @if ($heading && $heading !== config('site-pages.home.content.heading'))
+                                {!! nl2br(e($heading)) !!}
+                            @else
+                                The Right Connection.<br><em>Measurable {{ $copy['hero']['impact'] }}</em>
+                            @endif
+                        </h1>
+                        <p class="hero-hook">Is your child’s performance reflecting their true potential?</p>
+                        <p class="lead">{{ $intro && $intro !== config('site-pages.home.content.intro') ? $intro : 'A capable child can still struggle with focus, confidence, motivation or behaviour. VALYNK develops the mindset, habits and capabilities behind lasting performance, connects children to suitable opportunities through evidence-based matching, and empowers parents to nurture holistic growth—at school, at home and in life.' }}</p>
+                        <div class="hero-actions">
+                            <a class="button btn-yellow hero-action" href="#journeys">Explore Child Programs <span aria-hidden="true">↓</span></a>
+                            <a class="button btn-header-outline hero-action hero-parent-action" href="{{ route('parent-support') }}">Explore Parent &amp; Adult Programs <span aria-hidden="true">→</span></a>
+                            @can('manage-admin')
+                                <a class="button btn-header-outline hero-action" href="{{ route('admin.pages.edit', 'home') }}">Edit homepage</a>
+                            @endcan
+                        </div>
                     </div>
                 </div>
-                <img class="home-intro-image" src="{{ asset($copy['hero']['image_path']) }}" alt="{{ $copy['hero']['image_description'] }}" fetchpriority="high" decoding="async">
             </section>
 
-            <section id="home-support" class="home-support-section home-frame" aria-labelledby="home-support-title">
-                <h2 id="home-support-title">Child Development Programs <span>Find the Right Support</span></h2>
-                <div class="home-support-layout">
-                    @include('partials.home-support', [
-                        'panel' => $copy['child_support'],
-                        'panelId' => 'child-development',
-                        'summaryIcon' => 'bullseye',
-                        'actionUrl' => route('development.landing'),
-                    ])
-                    @include('partials.home-support', [
-                        'panel' => $copy['adult_support'],
-                        'panelId' => 'parent-adult-support',
-                        'summaryIcon' => 'seedling',
-                        'actionUrl' => route('parent-support'),
-                    ])
-                </div>
-            </section>
-
-            <div class="home-information home-frame">
-                <section class="home-category-strip" id="other-child-development" aria-labelledby="home-category-title">
-                    <h2 id="home-category-title">{{ $copy['child_categories']['heading'] }}</h2>
-                    @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
-                    <a class="home-support-action" href="{{ route('development.landing') }}#solutions">
-                        {{ $copy['child_categories']['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </section>
-
-            </div>
-
-            <section class="home-complementary" id="complementary-support" aria-labelledby="complementary-support-title">
-                <div class="home-frame">
-                    <header class="home-complementary-heading">
-                        <div>
-                            <p class="eyebrow">Complimentary Child Programs</p>
-                            <h2 id="complementary-support-title">Discover More Ways to <span>Develop Your Child</span></h2>
-                            <p>Strengthen your child’s learning, abilities and future readiness with the right specialist support.</p>
-                        </div>
-                        <a class="home-support-action" href="{{ route('complimentary-child-development') }}">Explore Complimentary Child Programs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    </header>
-                    @include('partials.child-support-categories', ['categories' => $copy['child_categories']])
-                </div>
-            </section>
-
-            <section class="home-values" aria-label="The VALYNK approach">
-                <div class="home-frame home-values-list">
-                    @foreach ([
-                        ['shield-halved', $copy['trust']['trusted_verified'], $copy['trust']['trusted_verified_description']],
-                        ['clock', $copy['trust']['save_time'], $copy['trust']['save_time_description']],
-                        ['arrow-trend-up', $copy['trust']['better_outcomes'], $copy['trust']['better_outcomes_description']],
-                        ['circle-nodes', $copy['trust']['wide_network'], $copy['trust']['wide_network_description']],
-                        ['star', $copy['trust']['proven_impact'], $copy['trust']['proven_impact_description']],
-                    ] as [$icon, $title, $description])
-                        <article>
-                            <i class="fa-solid fa-{{ $icon }}" aria-hidden="true"></i>
-                            <div><strong>{{ $title }}</strong><span>{{ $description }}</span></div>
+            <section class="section" id="child-programs" aria-labelledby="journeys">
+                <div class="wrap">
+                    <h2 id="journeys" class="section-title" tabindex="-1">Child Development Programs</h2>
+                    <div class="paths">
+                        <article class="path child">
+                            <div class="path-body">
+                                <span class="path-label">Child Development</span>
+                                <h3>Mindset, Behaviour &amp; <span class="accent">Performance Development</span></h3>
+                                <p>Our flagship program builds the human foundation behind academic achievement and lifelong success.</p>
+                                <div class="image-text">
+                                    <div class="art-photo child-photo" role="img" aria-label="Two smiling school children"></div>
+                                    <div><b>Our flagship development program</b><p>For children and teens aged 5–18, irrespective of school or family background.</p>
+                                        <ul class="topic-list"><li>Mindset, confidence and resilience</li><li>Focus, discipline and study habits</li><li>Emotional intelligence and responsibility</li></ul>
+                                    </div>
+                                </div>
+                                <p class="flagship-notice"><strong>More tuition. More punishment. Another school.</strong> These alone may not address the underlying mindset, behavioural and emotional challenges affecting your child’s performance.</p>
+                                <div class="concerns">
+                                    <h4>Does your child struggle with any of these?</h4>
+                                    <dl class="pairs visible-pairs">
+                                        <div class="pair"><dt>Underperformance despite potential</dt><dd>Address learning barriers and build effective study and academic habits.</dd></div>
+                                        <div class="pair"><dt>Negative mindset and self-limiting attitude</dt><dd>Develop a growth mindset and a positive, can-do attitude.</dd></div>
+                                        <div class="pair"><dt>Distraction and difficulty focusing</dt><dd>Build focus, self-discipline and concentration.</dd></div>
+                                        <div class="pair"><dt>Low confidence and fear of failure</dt><dd>Build self-belief, resilience and courage.</dd></div>
+                                    </dl>
+                                    <details class="child-disclosure" id="child-more-concerns">
+                                        <summary><span class="disclosure-open">View 4 more concerns and interventions</span><span class="disclosure-close">Show fewer concerns</span><span class="disclosure-icon" aria-hidden="true">+</span></summary>
+                                        <dl class="pairs extra-pairs">
+                                            <div class="pair"><dt>Emotional outbursts or difficulty managing emotions</dt><dd>Develop emotional intelligence and healthy emotion management.</dd></div>
+                                            <div class="pair"><dt>Lack of responsibility and inconsistent habits</dt><dd>Build ownership, accountability and consistent routines.</dd></div>
+                                            <div class="pair"><dt>Excessive screen time and digital distractions</dt><dd>Develop healthy digital habits and time management.</dd></div>
+                                            <div class="pair"><dt>Low motivation or lack of clear goals</dt><dd>Build self-drive, goal-setting and a sense of purpose.</dd></div>
+                                        </dl>
+                                    </details>
+                                </div>
+                            </div>
+                            <div class="path-action">
+                                <a class="button btn-yellow integrated-cta" href="{{ route('development.landing') }}"><span class="cta-motto">Right support. Right age. Right time.</span><span class="cta-label">Explore for my Child <span class="cta-arrow" aria-hidden="true">→</span></span></a>
+                            </div>
                         </article>
-                    @endforeach
+
+                        <article class="path complimentary-path">
+                            <div class="path-body">
+                                <span class="path-label">Complimentary Child Programs</span>
+                                <h3>Discover More Ways to <span class="accent">Develop Your Child</span></h3>
+                                <p>Strengthen your child’s learning, abilities and future readiness with the right specialist support.</p>
+                                <div class="image-text">
+                                    <div class="art-photo complimentary-photo" role="img" aria-label="Two school-age children learning through a hands-on technology project"></div>
+                                    <div><b>Support beyond the flagship</b><p>Find programs suited to your child’s individual goals, strengths and specific needs.</p>
+                                        <ul class="topic-list"><li>Discover strengths and interests</li><li>Build practical capabilities</li><li>Access specialist expertise</li></ul>
+                                    </div>
+                                </div>
+                                <ul class="complimentary-list" aria-label="Six complimentary child development programs">
+                                    @foreach ([
+                                        ['academic', '▤', 'Close learning gaps, strengthen subject mastery and build confidence in learning.'],
+                                        ['career', '◎', 'Discover strengths and interests; make purposeful education and career choices.'],
+                                        ['talent', '★', 'Nurture natural talents and turn interests into meaningful abilities.'],
+                                        ['leadership', '♟', 'Develop communication, sound judgement, responsibility and independence.'],
+                                        ['digital', '▣', 'Build digital confidence, creativity and problem-solving for a changing world.'],
+                                        ['specialised', '✚', 'Find qualified professionals for specific learning, behavioural and developmental needs.'],
+                                    ] as [$category, $icon, $defaultDescription])
+                                        @php
+                                            $descriptionKey = $category.'_description';
+                                            $description = $copy['child_categories'][$descriptionKey];
+                                        @endphp
+                                        <li class="complimentary-item">
+                                            <div class="mini-program-heading"><span class="complimentary-icon" aria-hidden="true">{{ $icon }}</span><h4>{{ $copy['child_categories'][$category.'_title'] }}</h4></div>
+                                            <p>{{ $description !== config('site-page-copy.home.child_categories.'.$descriptionKey) ? $description : $defaultDescription }}</p>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="path-action">
+                                <a class="button btn-teal integrated-cta" href="{{ route('complimentary-child-development') }}"><span class="cta-motto">Right expertise. Right opportunity. Right direction.</span><span class="cta-label">Explore Complimentary Child Programs <span class="cta-arrow" aria-hidden="true">→</span></span></a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </section>
 
@@ -139,22 +172,14 @@
                 </section>
             @endif
 
-            <section id="home-impact" class="home-impact home-frame" aria-labelledby="home-impact-title">
-                <h2 id="home-impact-title">{{ $copy['impact']['stronger'] }} {{ $copy['impact']['outcomes'] }} {{ $copy['impact']['together'] }}</h2>
-                <dl class="home-impact-list">
-                    @foreach ([
-                        'successful_matches' => ['successful', 'matches'],
-                        'verified_providers' => ['verified', 'providers'],
-                        'institutions_connected' => ['institutions', 'connected'],
-                        'sectors_served' => ['sectors', 'served'],
-                        'client_satisfaction_rate' => ['client_satisfaction', 'rate'],
-                    ] as $metric => [$first, $second])
-                        <div>
-                            <dt>{{ $copy['impact'][$first] }} {{ $copy['impact'][$second] }}</dt>
-                            <dd><strong>{{ $copy['impact'][$metric] }}</strong></dd>
-                        </div>
-                    @endforeach
-                </dl>
+            <section class="value-strip" aria-label="VALYNK approach">
+                <div class="wrap values">
+                    <div class="value"><span class="value-mark" aria-hidden="true">✓</span><div><strong>Trusted expertise</strong><small>Quality and reliability matter.</small></div></div>
+                    <div class="value"><span class="value-mark" aria-hidden="true">◷</span><div><strong>Save time</strong><small>Discover relevant development options.</small></div></div>
+                    <div class="value"><span class="value-mark" aria-hidden="true">↗</span><div><strong>Better outcomes</strong><small>Support aligned to development needs.</small></div></div>
+                    <div class="value"><span class="value-mark" aria-hidden="true">◎</span><div><strong>Connected network</strong><small>Expertise across multiple areas.</small></div></div>
+                    <div class="value"><span class="value-mark" aria-hidden="true">★</span><div><strong>Meaningful impact</strong><small>Development with a clear purpose.</small></div></div>
+                </div>
             </section>
         </main>
     </div>

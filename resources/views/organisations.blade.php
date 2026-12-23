@@ -23,7 +23,7 @@
                     <p>Partner with VALYNK to expand access to structured human development for learners and families, with transparent funding and meaningful progress reporting.</p>
                     <div class="school-actions">
                         @guest
-                            <a class="school-button" href="{{ route('register', ['account_type' => 'Organisation']) }}" data-organisation-register>Register Your Organisation</a>
+                            <a class="school-button" href="{{ route('register', ['account_type' => 'Organisation']) }}">Register Your Organisation</a>
                             <a class="school-button school-button-light" href="{{ route('organisations.workspace') }}">Sign In</a>
                         @else
                             @can('manage-organisation')
@@ -307,45 +307,6 @@
                 <a class="school-button" href="{{ route('contact', ['subject' => 'Organisation partnerships']) }}#message-form">Start a partnership enquiry</a>
             </div>
         </section>
-        @guest
-            <dialog class="org-registration-dialog" id="organisation-registration-dialog" aria-labelledby="organisation-registration-title">
-                <div class="org-registration-dialog-content">
-                    <p class="org-label">Organisation registration</p>
-                    <h2 id="organisation-registration-title">Ready to partner with VALYNK?</h2>
-                    <p>Answer all three questions correctly to unlock organisation registration.</p>
-                    <form class="org-registration-quiz" id="organisation-knowledge-quiz">
-                        <fieldset>
-                            <legend>1. How does an organisation begin a partnership?</legend>
-                            <label><input type="radio" name="starting" value="enquiry" required> Submit an enquiry</label>
-                            <label><input type="radio" name="starting" value="payment"> Pay a fee immediately</label>
-                            <label><input type="radio" name="starting" value="activation"> Activate beneficiaries immediately</label>
-                        </fieldset>
-                        <fieldset>
-                            <legend>2. What happens during verification?</legend>
-                            <label><input type="radio" name="verification" value="identity" required> Institutional identity and representatives are confirmed</label>
-                            <label><input type="radio" name="verification" value="automatic"> The partnership is automatically accepted</label>
-                            <label><input type="radio" name="verification" value="assessments"> Sponsors receive private assessments</label>
-                        </fieldset>
-                        <fieldset>
-                            <legend>3. Does an enquiry commit your organisation to funding?</legend>
-                            <label><input type="radio" name="funding" value="no" required> No. Scope, quotation and agreement are approved separately</label>
-                            <label><input type="radio" name="funding" value="yes"> Yes, as soon as the enquiry is submitted</label>
-                            <label><input type="radio" name="funding" value="report"> Only after receiving an impact report</label>
-                        </fieldset>
-                        <p class="org-registration-quiz-result" id="organisation-quiz-result" role="status" aria-live="polite" hidden></p>
-                        <button class="school-button" type="submit">Check my answers</button>
-                    </form>
-                    <div class="org-registration-actions">
-                        <a class="school-button" id="organisation-registration-continue" href="{{ route('register', ['account_type' => 'Organisation']) }}" hidden>Register Your Organisation</a>
-                        <a class="school-link" href="{{ route('login') }}">Already have an account? Sign in</a>
-                    </div>
-                    <form method="dialog">
-                        <button class="org-registration-dismiss" type="submit">Maybe later</button>
-                    </form>
-                </div>
-            </dialog>
-            <script src="{{ asset('js/organisation-knowledge-quiz.js') }}" defer></script>
-        @endguest
     </main>
     @include('partials.footer')
     <script src="{{ asset('js/organisation-planner.js') }}" defer></script>

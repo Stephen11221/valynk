@@ -35,12 +35,11 @@ class OrganisationWorkspaceTest extends TestCase
         $this->assertDatabaseHas('organisation_profiles', $data);
     }
 
-    public function test_organisation_page_prompts_guests_to_register_but_not_signed_in_users(): void
+    public function test_organisation_page_links_guests_directly_to_registration_without_a_popup(): void
     {
         $this->get(route('organisations'))
-            ->assertSee('organisation-registration-dialog', false)
-            ->assertSee('organisation-knowledge-quiz', false)
-            ->assertSee('organisation-registration-continue', false)
+            ->assertDontSee('organisation-registration-dialog', false)
+            ->assertDontSee('organisation-knowledge-quiz', false)
             ->assertSee(route('register', ['account_type' => 'Organisation']));
 
         $this->actingAs(User::factory()->create())

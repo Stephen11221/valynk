@@ -56,10 +56,41 @@ class SitePageTest extends TestCase
             ->assertDontSee(route('families'));
     }
 
+    public function test_homepage_uses_the_gateway_design_and_retains_custom_hero_content(): void
+    {
+        $page = SitePage::query()->create([
+            'slug' => 'home',
+            'title' => 'VALYNK',
+            'is_published' => true,
+            'content' => ['copy' => ['hero' => [
+                'image_path' => 'images/home-hero.webp',
+                'image_description' => 'Professionals collaborating around a laptop',
+            ]]],
+        ]);
+
+        $document = HTMLDocument::createFromString($this->get(route('home'))->getContent(), LIBXML_NOERROR);
+
+        $this->assertSame(asset('images/valynk-family-hero.webp'), $document->querySelector('#home-hero img')?->getAttribute('src'));
+        $this->assertSame(6, $document->querySelectorAll('.complimentary-list > li')->length);
+        $this->assertSame(route('complimentary-child-development'), $document->querySelector('.complimentary-path .integrated-cta')?->getAttribute('href'));
+        $this->assertNotNull($document->querySelector('#child-more-concerns summary'));
+
+        $page->update(['content' => [
+            'heading' => 'A custom heading',
+            'intro' => 'A custom introduction.',
+            'copy' => ['hero' => ['image_path' => 'images/families-hero.webp', 'image_description' => 'A family']],
+        ]]);
+
+        $this->get(route('home'))
+            ->assertSee('A custom heading')
+            ->assertSee('A custom introduction.')
+            ->assertSee(asset('images/families-hero.webp'));
+    }
+
     public function test_child_development_design_is_only_on_the_child_development_page(): void
     {
         $this->get(route('home'))->assertOk()
-            ->assertSee('Find the Right Support')
+            ->assertSee('Child Development Programs')
             ->assertDontSee('Our Flagship Program');
 
         $this->get(route('development.landing'))->assertOk()

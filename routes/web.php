@@ -33,7 +33,67 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [SitePageController::class, 'show'])->defaults('slug', 'home')->name('home');
+Route::get('/', function () {
+    $html = file_get_contents(public_path('valynk-integrated.html'));
+    $footer = view('partials.footer')->render();
+
+    $payloadStart = '<script id="cd10-payload" type="application/json">';
+    $payloadStartIndex = strpos($html, $payloadStart);
+    if ($payloadStartIndex !== false) {
+        $jsonStart = $payloadStartIndex + strlen($payloadStart);
+        $depth = 0;
+        $inString = false;
+        $escaped = false;
+        $payloadEndIndex = false;
+
+        for ($index = $jsonStart; $index < strlen($html); $index++) {
+            $character = $html[$index];
+            if ($inString) {
+                if ($escaped) {
+                    $escaped = false;
+                } elseif ($character === '\\') {
+                    $escaped = true;
+                } elseif ($character === '"') {
+                    $inString = false;
+                }
+
+                continue;
+            }
+            if ($character === '"') {
+                $inString = true;
+            } elseif ($character === '{') {
+                $depth++;
+            } elseif ($character === '}') {
+                $depth--;
+                if ($depth === 0) {
+                    $payloadEndIndex = $index + 1;
+                    break;
+                }
+            }
+        }
+
+        if ($payloadEndIndex === false) {
+            abort(500, 'Unable to parse the integrated homepage payload.');
+        }
+
+        $payload = json_decode(substr($html, $jsonStart, $payloadEndIndex - $jsonStart), true, 512, JSON_THROW_ON_ERROR);
+        $payload['footerHtml'] = $footer;
+        $json = json_encode(
+            $payload,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT,
+        );
+        $html = substr($html, 0, $jsonStart).$json.substr($html, $payloadEndIndex);
+    }
+    $html = str_replace(
+        'let s=hydrate(pages.get(path));',
+        "let s=hydrate(pages.get(path));if(payload.footerHtml)s=s.replace('</body>',payload.footerHtml+'</body>');",
+        $html,
+    );
+
+    return response($html, 200, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+})->name('home');
 
 Route::get('/about', [SitePageController::class, 'show'])->defaults('slug', 'about')->name('about');
 Route::view('/complimentary-child-development', 'complimentary-child-development')->name('complimentary-child-development');
